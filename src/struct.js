@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { kit, TAU } from './kit.js';
 import { scatter } from './assets/props.js';
+import { ledWall } from './assets/ledwall.js';
 const CELL = 8;
 class Solids { // ตารางช่องสำหรับถามว่า ณ จุด (u,v) มีของทึบช่วงความสูงไหนบ้าง
   constructor() { this.g = new Map(); }
@@ -70,12 +71,18 @@ export class Builder {
   // ของจากคลังแอสเซต
   put(id, u, v, z = 0, a = 0, o = {}) { this.items.push({ id, x: u, y: z, z: -v, a, ...o }); if (o.r) this.block(u - o.r, u + o.r, v - o.r, v + o.r, z, z + (o.h || 1)); }
   add(o) { if (this.m) this.extra.push(o); }
+  // งานแสดง (ดู look/fair.js): ดวงไฟ พื้นที่แสง เงาใต้รถ ของเรืองแสงที่สะท้อนบนตัวรถ และรายการรถ
+  get fair() { return this._fair ||= { spots: [], areas: [], boxes: [], cones: [], shades: [], cars: [], bikes: [], stands: [] }; }
+  // จอ LED จากคลังภาพ (assets/ledwall.js): kind ชื่อฉาก, q = มุมล่างซ้าย ล่างขวา บนขวา บนซ้าย
+  art(kind, q, o = {}) { (this.arts ||= []).push({ kind, q, o }); }
+  // กล่องทึบเอียงตามมุม a: ครึ่งกว้าง hw ครึ่งยาว hl
+  blockRot(u, v, hw, hl, a, z0, z1) { const c = Math.cos(a), k = Math.sin(a), R = Math.hypot(hw, hl); this.s?.put({ u0: u - R, u1: u + R, v0: v - R, v1: v + R, f: (x, y) => { const p = (x - u) * c + (y - v) * k, q = -(x - u) * k + (y - v) * c; return Math.abs(p) < hl && Math.abs(q) < hw ? [z0, z1] : null; } }); }
   lamp(c, r, power, at, fill = .5) { this.lamps.push({ c: [c[0], c[2], -c[1]], r, power, fill, at: at.map(p => [p[0], p[2], -p[1]]) }); }
 }
 // ป้ายตัวหนังสือ รวมหลายป้ายไว้ในภาพเดียว: b.sign(ข้อความ, [มุมล่างซ้าย, ล่างขวา, บนขวา, บนซ้าย], {bg, fg})
-class Signs { constructor() { this.L = []; } mesh() { if (typeof document === 'undefined' || !this.L.length) return null; const W = 2048, H = 80, N = Math.ceil(this.L.length / 4), hh = Math.min(4096, 2 ** Math.ceil(Math.log2(N * H))), row = Math.min(H, hh / N), cv = document.createElement('canvas'); cv.width = W; cv.height = hh; const g = cv.getContext('2d'), P = [], U = [], n = this.L.length; this.L.forEach((s, i) => { const x = i % 4 * 512, y = Math.floor(i / 4) * row; g.fillStyle = s.o.bg || '#fff'; g.fillRect(x, y, 512, row); g.fillStyle = s.o.fg || '#222'; const q = s.q, asp = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]) / Math.max(.01, Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1], q[3][2] - q[0][2])); const lines = s.t.split('\n'), lh = row / lines.length; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((t, k) => { g.save(); g.translate(x + 256, y + lh * (k + .54)); const sx = 512 / (asp * row); g.font = `${s.o.w || 700} ${lh * .74}px "Sukhumvit Set","Noto Sans Thai","Loma",Arial,sans-serif`; const w = g.measureText(t).width, m = Math.min(1, asp * row * .92 / w); g.scale(sx * m, m); g.fillText(t, 0, 0); g.restore(); });
+class Signs { constructor() { this.L = []; } mesh(glow = .12) { if (typeof document === 'undefined' || !this.L.length) return null; const W = 2048, H = 80, N = Math.ceil(this.L.length / 4), hh = Math.min(4096, 2 ** Math.ceil(Math.log2(N * H))), row = Math.min(H, hh / N), cv = document.createElement('canvas'); cv.width = W; cv.height = hh; const g = cv.getContext('2d'), P = [], U = [], n = this.L.length; this.L.forEach((s, i) => { const x = i % 4 * 512, y = Math.floor(i / 4) * row; g.fillStyle = s.o.bg || '#fff'; g.fillRect(x, y, 512, row); g.fillStyle = s.o.fg || '#222'; const q = s.q, asp = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]) / Math.max(.01, Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1], q[3][2] - q[0][2])); const lines = s.t.split('\n'), lh = row / lines.length; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((t, k) => { g.save(); g.translate(x + 256, y + lh * (k + .54)); const sx = 512 / (asp * row); g.font = `${s.o.w || 700} ${lh * .74}px "Sukhumvit Set","Noto Sans Thai","Loma",Arial,sans-serif`; const w = g.measureText(t).width, m = Math.min(1, asp * row * .92 / w); g.scale(sx * m, m); g.fillText(t, 0, 0); g.restore(); });
     const u0 = (x + 1) / W, u1 = (x + 511) / W, v1 = 1 - (y + .5) / hh, v0 = 1 - (y + row - .5) / hh, f = p => [p[0], p[2], -p[1]]; P.push(...f(q[0]), ...f(q[1]), ...f(q[2]), ...f(q[0]), ...f(q[2]), ...f(q[3])); U.push(u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1); });
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.computeVertexNormals(); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: .6, name: 'signs', side: THREE.FrontSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .12 })); m.name = 'signs'; m.userData.noBake = true; m.receiveShadow = true; return m; } }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.computeVertexNormals(); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: .6, name: 'signs', side: THREE.FrontSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: glow })); m.name = 'signs'; m.userData.noBake = true; m.receiveShadow = true; return m; } }
 Builder.prototype.sign = function (t, q, o = {}) { this.signs?.L.push({ t, q, o }); };
 // ป้ายตั้งบนผนังด้านที่หันไปทาง face ('e','w','n','s') กึ่งกลางที่ (u,v,z)
 Builder.prototype.signOn = function (t, face, u, v, z, w, h, o) { const a = w / 2, b = h / 2, d = { e: [0, 1], w: [0, -1], n: [-1, 0], s: [1, 0] }[face], p = (s, k) => [u + d[0] * a * s, v + d[1] * a * s, z + b * k]; this.sign(t, [p(-1, -1), p(1, -1), p(1, 1), p(-1, 1)], o); };
@@ -86,7 +93,7 @@ Builder.prototype.screen = function (face, u, v, z, w, h, draw, px = 512) { if (
 // สถานที่หนึ่งแห่ง: main = ตัวอาคาร, events = {id: fn} ผังงานที่สลับได้
 export function structure(mats, main, events = {}) {
   let solids = null; const ev = {}; let cur = null;
-  const run = (fn, geo) => { const s = new Solids(), K = geo ? kit(mats()) : null, b = new Builder(K?.m, s); if (geo) b.signs = new Signs(); fn(b); if (!geo) return { s, b }; const g = new THREE.Group(); K.add(g); if (b.items.length) g.add(scatter(b.items)); for (const z of b.zones) { const h = scatter(z.items, 'zone'); h.userData.show = z.show; g.add(h); } for (const e of b.extra) g.add(e); const sg = b.signs.mesh(); if (sg) g.add(sg); return { s, b, g, M: K.M }; };
+  const run = (fn, geo) => { const s = new Solids(), K = geo ? kit(mats()) : null, b = new Builder(K?.m, s); if (geo) b.signs = new Signs(); fn(b); if (!geo) return { s, b }; const g = new THREE.Group(); K.add(g); if (b.items.length) g.add(scatter(b.items)); for (const z of b.zones) { const h = scatter(z.items, 'zone'); h.userData.show = z.show; g.add(h); } for (const e of b.extra) g.add(e); const sg = b.signs.mesh(b._fair ? 1.15 : .12); if (sg) g.add(sg); if (b.arts) { const w = ledWall(b.arts); if (w) g.add(w); } if (b._fair) g.userData.fair = b._fair; return { s, b, g, M: K.M }; };
   const need = () => solids ||= run(main, false).s;
   const need2 = id => ev[id] ||= run(events[id], false).s;
   return {

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { unzlibSync } from 'three/addons/libs/fflate.module.js';
 import { LIGHT } from './surface.js';
+import { un85 } from './b85.js';
 const C = THREE.ShaderChunk; // แดดดวงเดียวแต่มีเงาสองระยะ: ดวงที่สองใช้เฉพาะแผนที่เงา
 if (!C.lights_fragment_begin.includes('sunShadow')) {
   C.tonemapping_fragment = C.fog_fragment + '\n' + C.tonemapping_fragment; C.fog_fragment = ''; // หมอกต้องผสมก่อนปรับโทน สีจึงต่อกับขอบฟ้าพอดี
@@ -26,8 +27,8 @@ export function createSun(scene, center, half, big = 4096) {
     follow(cam, fwd, h) { const s = Math.max(42, Math.min(130, h * 1.5)); q.copy(cam).addScaledVector(fwd, s * .55); q.y = Math.max(0, Math.min(cam.y - 2, 40)); if (Math.abs(near.shadow.camera.right - s) > s * .3) { Object.assign(near.shadow.camera, { left: -s, right: s, top: s, bottom: -s }); near.shadow.camera.updateProjectionMatrix(); } else if (q.distanceTo(at) < near.shadow.camera.right * .22) return false; at.copy(q); place(near, q); return true; } };
 }
 // ---------- แสงที่คำนวณไว้ ----------
-let cpu = null; export function loadLight(b64) {
-  const z = unzlibSync(Uint8Array.from(atob(b64), c => c.charCodeAt(0))), hl = new DataView(z.buffer, z.byteOffset).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(z.subarray(4, 4 + hl))); let o = 4 + hl;
+let cpu = null; export function loadLight(b) {
+  const z = unzlibSync(un85(b)), hl = new DataView(z.buffer, z.byteOffset).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(z.subarray(4, 4 + hl))); let o = 4 + hl;
   const vol = ([x, y, w]) => { const n = x * y * w, d = new Uint8Array(n * 4); for (let c = 0; c < 4; c++) { let p = 0; for (let i = 0; i < n; i++) { p = (p + z[o++]) & 255; d[i * 4 + c] = p; } } const t = new THREE.Data3DTexture(d, x, y, w); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return { t, d, n: [x, y, w] }; };
   const A = vol(H.a), B = vol(H.b); LIGHT.uVolA.value = A.t; LIGHT.uVolB.value = B.t; LIGHT.uVolMin.value.set(...H.min); LIGHT.uVolSize.value.set(...H.size); LIGHT.uVolOn.value = 1; cpu = { A, B, H };
 }

@@ -18,6 +18,9 @@
 | `src/assets/buildings.js` | ตึก 8 แบบ (`STYLES`) | `building('shophouse', [[0,0],[16,0],[16,12],[0,12]], {floors: 4, seed: 3})` ผังเป็นเมตร รูปร่างใดก็ได้, หลายหลัง `town([...])` |
 | `src/assets/props.js` | รถ ไฟ ป้าย ของริมทาง โครงสร้าง ของในอาคาร (`PROPS`) | `prop('bench')`, หลายชิ้น `scatter([{id, x, y, z, a, c}])` |
 | `src/assets/skins.js` | ผิววัสดุ (`SKINS`) | `skin('plaza', {color: 0x888888})` ลายปูเป็นเมตร ไม่ต้องทำ UV |
+| `src/assets/booth.js`, `src/assets/ledwall.js` | บูธงานแสดง: พื้น เวที จอ โครงไฟ และภาพบนจอ | `showroom(b, {n, r, look, cars}, z)` |
+| `src/assets/wind.js` | ลม: ธง ป้ายผ้า ใบไม้ | ใส่ `Clay.cloth()` ตอนปั้น หรือ `cloth(s)`/`sway(s)` ในวัสดุ |
+| `src/vehicles/` | รถ 202 รุ่น มอเตอร์ไซค์ 6 ทรง | ดู `docs/vehicles.md` |
 | `src/assets/export.js` | แปลงเป็น GLB พร้อม UV และภาพผิว | `toGLB(group)` |
 
 แกน: x ตะวันออก, y ขึ้น, z ใต้ หน่วยเมตร จุดวางอยู่ที่พื้นกลางชิ้น

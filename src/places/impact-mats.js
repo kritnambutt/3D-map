@@ -1,3 +1,4 @@
+import { mirrorPatch } from '../look/mirror.js';
 // วัสดุที่ตึกในอิมแพ็คใช้ร่วมกัน (สีดูจาก Street View ผิวจากคลัง src/assets/skins.js)
 export const MATS = () => ({
   floor: [0x9fa09b, { roughness: .32 }, 'terrazzo', { stain: .7 }], conc: [0xb5b2a8, {}, 'concrete'], tan: [0xb9a88c, {}, 'concrete', { streak: .8 }], colc: [0xc9c7c1, { roughness: .55 }, 'concrete', { streak: .25, macro: .15, stain: 0, vary: .3 }],
@@ -8,6 +9,8 @@ export const MATS = () => ({
   granite: [0x2b2c2f, { roughness: .18 }, 'terrazzo', { stain: .2 }], step: [0x9d968a, {}, 'steps'], nose: [0xd98a3a, { roughness: .8 }], blue: [0x2f86c8, { roughness: .4, emissive: 0x1a5f98, emissiveIntensity: .25 }], red: [0xb5342c, { roughness: .6 }], yellow: [0xe3b23a, { roughness: .8 }],
   lampW: [0xffffff, { emissive: 0xfff1dc, emissiveIntensity: 2.2 }], door: [0x7c5a3c, { roughness: .5 }], doorG: [0x9aa2a6, { roughness: .5, metalness: .3 }], porcelain: [0xf4f4f2, { roughness: .15 }], wtile: [0xd9dcd9, {}, 'walltile'], asphalt: [0x5b5c5e, {}, 'asphalt'], hedge: [0x6d8638, {}, 'lawn'], glassS: [0x1c2a2c, { roughness: .06, envMapIntensity: 1.6, transparent: true, opacity: .8, depthWrite: false }], blueW: [0x2f62b8, { roughness: .5, metalness: .15 }, 'alu', { jointColor: 0x244d92 }], solar: [0x1d2c42, { roughness: .12, metalness: .3 }], water: [0x2f4a4c, { roughness: .05, metalness: .1, envMapIntensity: 1.6 }], brick: [0x9a5b44, {}, 'paving'],
   fabricW: [0xf4f2ec, { roughness: .9 }], led: [0xffffff, { emissive: 0xffffff, emissiveIntensity: .55, vertexColors: true, roughness: .5 }], paint: [0xffffff, { roughness: .6 }], fabric: [0xffffff, { roughness: .95 }], gloss: [0xf5f5f3, { roughness: .12 }],
+  // งานแสดง: พื้นเงา ไวนิล ไม้ (ย้อมสีได้) และเส้นไฟ
+  shine: [0xffffff, { roughness: .24, userData: { mirror: 1 } }], vinyl: [0xffffff, { roughness: .4, userData: { mirror: .5 } }], plank: [0xffffff, { roughness: .4 }, 'court', { vary: .5, macro: .08, ...mirrorPatch(.55) }], neon: [0xffffff, { emissive: 0xffffff, emissiveIntensity: 3.2, userData: { glow: true } }], sod: [0x5f8a3c, {}, 'lawn'],
 });
 // ห้องน้ำสำเร็จรูป: แถวโถและอ่างในกรอบ (u0,u1,v0,v1) ที่ระดับ z
 export function wc(b, u0, u1, v0, v1, z) { const L = u1 - u0 > v1 - v0; b.box('wtile', u0 + .1, u1 - .1, v0 + .1, v1 - .1, z, z + .015, { faces: 't', solid: false });

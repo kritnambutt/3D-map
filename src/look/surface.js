@@ -37,7 +37,7 @@ export const cloudNoise = () => cache._n || (cache._n = (() => { const L = [fbm(
 
 // ---------- แสงที่คำนวณไว้ล่วงหน้า (ดู tools/bake.mjs) ----------
 const v3 = (...a) => new THREE.Vector3(...a);
-export const LIGHT = { uVolA: { value: null }, uVolB: { value: null }, uVolMin: { value: v3(0, 0, 0) }, uVolSize: { value: v3(1, 1, 1) }, uVolOn: { value: 0 }, uSkyUp: { value: new THREE.Color(.78, .94, 1.2) }, uSkySide: { value: new THREE.Color(.95, 1.05, 1.15) }, uBounce: { value: 1 }, uLamp: { value: new THREE.Color(1, .93, .82) }, uGround: { value: new THREE.Color(.42, .38, .32) }, uNoise: { value: null }, uTime: { value: 0 } };
+export const LIGHT = { uVolA: { value: null }, uVolB: { value: null }, uVolMin: { value: v3(0, 0, 0) }, uVolSize: { value: v3(1, 1, 1) }, uVolOn: { value: 0 }, uSkyUp: { value: new THREE.Color(.78, .94, 1.2) }, uSkySide: { value: new THREE.Color(.95, 1.05, 1.15) }, uBounce: { value: 1 }, uLamp: { value: new THREE.Color(1, .93, .82) }, uGround: { value: new THREE.Color(.42, .38, .32) }, uNoise: { value: null }, uTime: { value: 0 }, uShow: { value: null }, uShowM: { value: new THREE.Matrix4() }, uShowK: { value: new THREE.Vector4(0, 1, 1, 0) } };
 
 const VERT = ['#include <common>\nvarying vec3 vWP; varying vec3 vWN;', `#include <project_vertex>
 { vec4 wp_ = vec4( transformed, 1.0 ); vec3 wn_ = objectNormal;
@@ -47,7 +47,7 @@ wp_ = instanceMatrix * wp_; wn_ = mat3( instanceMatrix ) * wn_;
 vWP = ( modelMatrix * wp_ ).xyz; vWN = mat3( modelMatrix ) * wn_; }`];
 const PARS = `#include <common>
 varying vec3 vWP; varying vec3 vWN;
-uniform highp sampler3D uVolA, uVolB; uniform vec3 uVolMin, uVolSize, uSkyUp, uSkySide, uLamp, uGround; uniform float uVolOn, uBounce;
+uniform highp sampler3D uVolA, uVolB; uniform vec3 uVolMin, uVolSize, uSkyUp, uSkySide, uLamp, uGround; uniform float uVolOn, uBounce; uniform sampler2D uShow; uniform mat4 uShowM; uniform vec4 uShowK;
 #ifdef SURF
 uniform sampler2D uSurf, uNR, uNoise; uniform vec4 uS, uD; uniform vec4 uJ; uniform vec3 uJC; uniform float uRough;
 #endif
@@ -57,8 +57,12 @@ void ambient( vec3 p, vec3 n, vec3 rdir, out vec3 E, out float spec ) {
   float vn = .5 + .5 * n.y, vm = 1. - vn, vr = smoothstep( -.25, .35, rdir.y ); vec3 b = uGround * uBounce; float lamp = 0.;
   if ( inB > 0. ) { vec4 a = texture( uVolA, q ); vec3 d = a.yzw * 2. - 1.; vec4 c = texture( uVolB, q ); c *= c;
     vn = mix( vn, clamp( a.x + dot( d, n ), 0., 1.05 ), inB ); vm = mix( vm, clamp( a.x - dot( d, n ), 0., 1. ), inB ); vr = mix( vr, clamp( a.x + 1.3 * dot( d, rdir ), 0., 1. ), inB ); b = mix( b, c.rgb * 2. * uBounce, inB ); lamp = c.a * 4. * inB; }
-  E = mix( uSkySide, uSkyUp, .5 + .5 * n.y ) * vn + b * 2. * ( vm + .12 ) / ( vn + vm + .24 ) + uLamp * lamp * ( .84 + .16 * n.y ) + vec3( .09, .095, .10 ) * uBounce;
-  spec = clamp( vr + dot( b, vec3( .12 ) ) + lamp * .12, 0., 1. ); }`;
+  // ไฟงานแสดง (ดู look/fair.js): แผนที่แสงที่ตกลงพื้นฮอลล์ rgb = รากของความสว่าง, a = เงาใต้รถ   ไฟเพดานเดิมของฮอลล์หรี่ลง
+  float show = 0.; vec3 se = vec3( 0. ); if ( uShowK.x > 0. ) { vec3 h = ( uShowM * vec4( p, 1. ) ).xyz; vec2 ed = min( h.xy, 1. - h.xy ); if ( min( ed.x, ed.y ) > 0. && h.z > -.4 && h.z < 26. ) {
+    show = uShowK.x; vec4 L = texture2D( uShow, h.xy + ( mat3( uShowM ) * vec3( n.x, 0., n.z ) ).xy * 1.1 ); float ao = mix( L.a, 1., smoothstep( .1, .75, h.z ) ), up = n.y;
+    se = L.rgb * L.rgb * uShowK.z * ( up > 0. ? .42 + .58 * up : .42 + .26 * up ) * ( 1. - .86 * smoothstep( 4.5, 11., h.z ) ) * ao; lamp *= mix( 1., uShowK.y * ao, show ); vn *= mix( 1., .5, show ); b *= mix( 1., .4, show ); } }
+  E = mix( uSkySide, uSkyUp, .5 + .5 * n.y ) * vn + b * 2. * ( vm + .12 ) / ( vn + vm + .24 ) + uLamp * lamp * ( .84 + .16 * n.y ) + vec3( .09, .095, .10 ) * uBounce * mix( 1., .5, show ) + se * show;
+  spec = mix( clamp( vr + dot( b, vec3( .12 ) ) + lamp * .12, 0., 1. ), 1., show ); }`;
 const ALBEDO = `#include <map_fragment>
 wN = normalize( vWN ) * ( gl_FrontFacing ? 1. : -1. );
 #ifdef SURF
@@ -103,7 +107,7 @@ export function real(mat, name, o = {}) {
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n#ifdef SURF\nroughnessFactor = clamp( roughnessFactor + ( sN.b - .5 ) * uRough, .04, 1. );\n#endif')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (name ? 'normal = normalize( mat3( viewMatrix ) * wN );' : '') + (o.normalCode || ''))
       .replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
-{ vec3 nW = normalize( ( vec4( normal, 0. ) * viewMatrix ).xyz ), vW = normalize( cameraPosition - vWP ); vec3 amb; float sp; ambient( vWP, normalize( vWN ) * ( gl_FrontFacing ? 1. : -1. ) * .6 + nW * .4, reflect( - vW, nW ), amb, sp ); iblIrradiance = vec3( 0. ); irradiance = amb; radiance *= sp; }`);
+{ vec3 nW = normalize( ( vec4( normal, 0. ) * viewMatrix ).xyz ), vW = normalize( cameraPosition - vWP ); vec3 amb; float sp; ambient( vWP, normalize( vWN ) * ( gl_FrontFacing ? 1. : -1. ) * .6 + nW * .4, reflect( - vW, nW ), amb, sp ); iblIrradiance = vec3( 0. ); irradiance = amb; radiance *= sp;\n#ifdef USE_CLEARCOAT\nclearcoatRadiance *= sp;\n#endif\n}`);
     o.patch?.(s);
   };
   mat.customProgramCacheKey = () => 'real' + (name ? 1 : 0) + (rot ? 1 : 0) + (o.key || ''); return mat;

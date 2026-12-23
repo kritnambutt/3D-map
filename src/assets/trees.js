@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Mesher } from '../mesher.js';
 import { real } from '../look/surface.js';
+import { sway } from './wind.js';
 const DOM = typeof document !== 'undefined', TAU = Math.PI * 2;
 export const rng = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 // form: round พุ่มกลม · wide แผ่กว้างแบบจามจุรี · tall สูงเรียว · layer เป็นชั้นแบบหูกระจง · weep ใบห้อย · palm ปาล์ม · fan ตาล/ปาล์มพัด · clump กอไผ่ · banana กล้วย · shrub ไม้พุ่ม · hedge รั้วไม้
@@ -37,7 +38,7 @@ const leafTex = {}; function leaf(kind) { if (!DOM) return null; if (leafTex[kin
   // เติมสีเขียวใต้ส่วนโปร่ง กันขอบขาวเมื่อมองไกล
   const im = g.getImageData(0, 0, N, N), d = im.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3] < 20) { d[i] = 120; d[i + 1] = 130; d[i + 2] = 100; } g.putImageData(im, 0, 0);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.premultiplyAlpha = false; return leafTex[kind] = t; }
-const mats = {}; export function leafMaterial(kind) { return mats[kind] ||= real(new THREE.MeshStandardMaterial({ name: 'leaf-' + kind, color: 0xffffff, map: leaf(kind), vertexColors: true, roughness: .72, side: THREE.DoubleSide, alphaTest: DOM ? .42 : 0 }), null, { key: 'leaf', patch: s => { s.fragmentShader = s.fragmentShader.replace('#include <alphatest_fragment>', '{ vec2 q = vMapUv * 512.; float l = max( 0., .5 * log2( max( dot( dFdx( q ), dFdx( q ) ), dot( dFdy( q ), dFdy( q ) ) ) + 1e-6 ) ); diffuseColor.a *= 1. + l * .22; }\n#include <alphatest_fragment>').replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = emissive;').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directDiffuse += diffuseColor.rgb * vec3( .95, 1.05, .45 ) * directionalLights[ 0 ].color * .05;'); } }); }
+const mats = {}; export function leafMaterial(kind) { return mats[kind] ||= real(new THREE.MeshStandardMaterial({ name: 'leaf-' + kind, color: 0xffffff, map: leaf(kind), vertexColors: true, roughness: .72, side: THREE.DoubleSide, alphaTest: DOM ? .42 : 0 }), null, { key: 'leaf', patch: s => { sway(s); s.fragmentShader = s.fragmentShader.replace('#include <alphatest_fragment>', '{ vec2 q = vMapUv * 512.; float l = max( 0., .5 * log2( max( dot( dFdx( q ), dFdx( q ) ), dot( dFdy( q ), dFdy( q ) ) ) + 1e-6 ) ); diffuseColor.a *= 1. + l * .22; }\n#include <alphatest_fragment>').replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = emissive;').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directDiffuse += diffuseColor.rgb * vec3( .95, 1.05, .45 ) * directionalLights[ 0 ].color * .05;'); } }); }
 export const barkMaterial = () => mats.bark ||= real(new THREE.MeshStandardMaterial({ name: 'bark', color: 0x7a6a58, roughness: .95 }), 'bark', { tile: 1.4, bump: 1, vary: .8, macro: .2, foot: .3 });
 export const palmMaterial = () => mats.palm ||= real(new THREE.MeshStandardMaterial({ name: 'palm-bark', color: 0x9a9284, roughness: .95 }), 'palmbark', { tile: 1.2, bump: .9, vary: .7, macro: .2, foot: .3 });
 
