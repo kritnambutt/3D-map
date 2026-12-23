@@ -1,0 +1,4 @@
+// รวมทุกอย่างเป็นไฟล์เดียว เปิดด้วยดับเบิลคลิกได้: dist/index.html (แผนที่) และ dist/assets.html (คลังแอสเซต)
+import { build } from 'esbuild'; import fs from 'node:fs'; fs.mkdirSync('dist/map', { recursive: true });
+for (const f of fs.readdirSync('data/map')) if (f.endsWith('.webp')) fs.copyFileSync('data/map/' + f, 'dist/map/' + f); // ภาพของหน้าเปิด อยู่ข้างไฟล์หลัก
+for (const [js, html, out] of [['src/main.js', 'src/index.html', 'dist/index.html'], ['src/gallery.js', 'src/gallery.html', 'dist/assets.html']]) { const r = await build({ entryPoints: [js], bundle: true, minify: !process.env.DEV, format: 'iife', write: false, target: 'es2022', loader: { '.json': 'json', '.bin': 'base64', '.webp': 'dataurl' }, charset: 'utf8' }); const t = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'); fs.writeFileSync(out, fs.readFileSync(html, 'utf8').replace('/*APP*/', () => t)); console.log(out, (t.length / 1e6).toFixed(2), 'MB'); }

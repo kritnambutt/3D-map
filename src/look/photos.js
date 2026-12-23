@@ -1,0 +1,21 @@
+// สร้างโดย tools/skins.py: ภาพผิวจาก Meshy (CC0) [สี, นูน+ความด้าน]
+import aggregateC from '../../data/skins/aggregate.webp'; import aggregateN from '../../data/skins/aggregate.n.webp';
+import asphaltC from '../../data/skins/asphalt.webp'; import asphaltN from '../../data/skins/asphalt.n.webp';
+import barkC from '../../data/skins/bark.webp'; import barkN from '../../data/skins/bark.n.webp';
+import blocksC from '../../data/skins/blocks.webp'; import blocksN from '../../data/skins/blocks.n.webp';
+import concreteC from '../../data/skins/concrete.webp'; import concreteN from '../../data/skins/concrete.n.webp';
+import dirtC from '../../data/skins/dirt.webp'; import dirtN from '../../data/skins/dirt.n.webp';
+import lawnC from '../../data/skins/lawn.webp'; import lawnN from '../../data/skins/lawn.n.webp';
+import palmbarkC from '../../data/skins/palmbark.webp'; import palmbarkN from '../../data/skins/palmbark.n.webp';
+import panelC from '../../data/skins/panel.webp'; import panelN from '../../data/skins/panel.n.webp';
+import pavingC from '../../data/skins/paving.webp'; import pavingN from '../../data/skins/paving.n.webp';
+import plasterC from '../../data/skins/plaster.webp'; import plasterN from '../../data/skins/plaster.n.webp';
+import poollineC from '../../data/skins/poolline.webp'; import poollineN from '../../data/skins/poolline.n.webp';
+import pooltileC from '../../data/skins/pooltile.webp'; import pooltileN from '../../data/skins/pooltile.n.webp';
+import rooftileC from '../../data/skins/rooftile.webp'; import rooftileN from '../../data/skins/rooftile.n.webp';
+import sandC from '../../data/skins/sand.webp'; import sandN from '../../data/skins/sand.n.webp';
+import sheetC from '../../data/skins/sheet.webp'; import sheetN from '../../data/skins/sheet.n.webp';
+import terrazzoC from '../../data/skins/terrazzo.webp'; import terrazzoN from '../../data/skins/terrazzo.n.webp';
+import turfC from '../../data/skins/turf.webp'; import turfN from '../../data/skins/turf.n.webp';
+import woodC from '../../data/skins/wood.webp'; import woodN from '../../data/skins/wood.n.webp';
+export const PHOTOS = { aggregate: [aggregateC, aggregateN], asphalt: [asphaltC, asphaltN], bark: [barkC, barkN], blocks: [blocksC, blocksN], concrete: [concreteC, concreteN], dirt: [dirtC, dirtN], lawn: [lawnC, lawnN], palmbark: [palmbarkC, palmbarkN], panel: [panelC, panelN], paving: [pavingC, pavingN], plaster: [plasterC, plasterN], poolline: [poollineC, poollineN], pooltile: [pooltileC, pooltileN], rooftile: [rooftileC, rooftileN], sand: [sandC, sandN], sheet: [sheetC, sheetN], terrazzo: [terrazzoC, terrazzoN], turf: [turfC, turfN], wood: [woodC, woodN] };

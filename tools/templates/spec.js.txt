@@ -1,0 +1,12 @@
+// ตัวเลขทั้งหมดของ {{NAME}} หน่วยเป็นเมตร แก้ที่นี่ที่เดียว
+// แกนของสถานที่: u = ตะวันออก, v = เหนือ, z = สูง (หมุนตาม tiltDeg รอบจุด center)
+export const SPEC = {
+  id: '{{SLUG}}',
+  center: { e: {{E}}, n: {{N}} }, // เทียบจุดอ้างอิงของย่าน {{AREA}}
+  tiltDeg: 0,
+  // เพิ่มขนาดที่นี่ เช่น height: 82,
+};
+// ที่มาของทุกค่าใน SPEC (ยกเว้น id, center, tiltDeg)  basis: 'measured' | 'source' | 'estimate'
+export const SOURCES = {
+  // height: { basis: 'source', from: 'https://...' },
+};

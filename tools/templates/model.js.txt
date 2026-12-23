@@ -1,0 +1,17 @@
+import * as THREE from 'three';
+import { SPEC as S } from './spec.js';
+import { kit } from '../../kit.js'; // ตัวต่อผิว: kit({ wall: [0xe8e4da, {}, 'concrete'] }) ช่องที่สามคือชื่อผิวใน src/assets/skins.js
+// ผิว ต้นไม้ ตึก และของริมทาง หยิบจาก src/assets/ (วิธีใช้ docs/assets.md) ขาดชิ้นไหนให้เพิ่มในคลัง ตัวอย่างการใช้: src/places/pool-huamark/model.js
+// {{NAME}}  แกนใน three.js: x = u, y = z, z = -v
+
+// ตัวโมเดลในแกนของสถานที่เอง (main.js เป็นคนวางตำแหน่งและหมุน)
+export function build() {
+  const g = new THREE.Group(); g.name = S.id;
+  return g;
+}
+
+// ของแข็งที่จุด (u, v): ช่วงความสูง [ล่าง, บน] ใช้กับโหมดเดิน
+export function solids(u, v) { return []; }
+
+// จุดชม  at และ look = [มุมรอบสถานที่°, รัศมี, สูง]
+export const SPOTS = [];

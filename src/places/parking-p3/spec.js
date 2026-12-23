@@ -1,0 +1,4 @@
+// อาคารจอดรถ P3 ของอิมแพ็ค (เมตร, องศา)
+export const SPEC = { id: 'parking-p3', center: { e: 247.82, n: -23.9 }, tiltDeg: -20.5, half: [46, 25.7], levels: 7, h: 3.5, ramps: [[-34, -6], [6, 34]], rv: [-3.2, 3.2], fires: [[-45, -37, 21.4, 24.8], [37, 45, -24.8, -21.4]], bridge: [-46, -13.4] };
+const osm = 'OSM way 443457051', est = 'จำนวนชั้นคำนวณจากความจุ 1,330 คันหารด้วยพื้นที่ชั้น ความสูงประมาณจาก Street View (±15%)';
+export const SOURCES = { center: { basis: 'measured', from: osm }, tiltDeg: { basis: 'measured', from: osm }, half: { basis: 'measured', from: osm }, levels: { basis: 'estimate', from: est }, h: { basis: 'estimate', from: est }, ramps: { basis: 'estimate', from: 'ไม่มีแปลนเผยแพร่' }, rv: { basis: 'estimate', from: 'ไม่มีแปลนเผยแพร่' }, fires: { basis: 'estimate', from: 'ไม่มีแปลนเผยแพร่' }, bridge: { basis: 'measured', from: 'แนวสะพานไปอารีน่าใน OSM' } };

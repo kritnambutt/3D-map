@@ -1,0 +1,4 @@
+// Cosmo Bazaar: ห้างกับอาคารจอดรถ หอโค้งสองหอทางตะวันตก (เมตร, องศา)
+export const SPEC = { id: 'cosmo-bazaar', center: { e: 468.57, n: 68.23 }, tiltDeg: -20.5, body: { u: [-33, 66.8], v: [-65.6, 65.6] }, west: { u: [-66, -33], v: [32, 65] }, drums: [[-44.5, -47, 18.2], [-44.5, 3.6, 18.2]], z: [.2, 5.25], park: { z0: 10.5, n: 5, h: 3.5 }, mall: { u: [-6, 8], void: [[-2, 4, -40, -14], [-2, 4, 14, 40]] } };
+const osm = 'OSM way 780662656', photo = 'ประมาณจาก Street View (±15%)', none = 'ไม่มีแปลนเผยแพร่ จัดผังเองตามหน้าตึกที่เห็น';
+export const SOURCES = { center: { basis: 'measured', from: osm }, tiltDeg: { basis: 'measured', from: osm }, body: { basis: 'measured', from: osm }, west: { basis: 'measured', from: osm }, drums: { basis: 'measured', from: osm }, z: { basis: 'estimate', from: photo }, park: { basis: 'estimate', from: 'ความจุ 2,200 คันตามเว็บอิมแพ็ค จำนวนชั้น' + photo }, mall: { basis: 'estimate', from: none } };

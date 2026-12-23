@@ -1,0 +1,62 @@
+// รายชื่อสถานที่ของแต่ละย่าน เพิ่มสถานที่ใหม่ที่นี่ (ย่านเองอยู่ใน src/areas.js)
+// แต่ละที่มี: จุดศูนย์กลาง+มุมเอียง, build() สร้างโมเดล, solids(u,v) สำหรับเดิน, spots จุดชม, view มุมมองรอบอาคาร
+import { SPEC as RAJ } from './spec.js';
+import { solids as rajSolids, buildSeats } from './bowl.js';
+import { buildStadium } from './stadium.js';
+import * as indoor from './places/indoor-huamark/model.js';
+import { SPEC as INDOOR } from './places/indoor-huamark/spec.js';
+import * as pool from './places/pool-huamark/model.js';
+import { SPEC as POOL } from './places/pool-huamark/spec.js';
+import * as arena from './places/impact-arena/model.js';
+import { SPEC as ARENA } from './places/impact-arena/spec.js';
+import * as p3 from './places/parking-p3/model.js';
+import { SPEC as P3 } from './places/parking-p3/spec.js';
+import * as outlet from './places/outlet-square/model.js';
+import { SPEC as OUTLET } from './places/outlet-square/spec.js';
+import * as cosmo from './places/cosmo-bazaar/model.js';
+import { SPEC as COSMO } from './places/cosmo-bazaar/spec.js';
+import * as forum from './places/impact-forum/model.js';
+import { SPEC as FORUM } from './places/impact-forum/spec.js';
+import * as portal from './places/the-portal/model.js';
+import { SPEC as PORTAL } from './places/the-portal/spec.js';
+import * as exhib from './places/impact-exhibition/model.js';
+import { SPEC as EXHIB } from './places/impact-exhibition/spec.js';
+import * as chal from './places/impact-challenger/model.js';
+import { SPEC as CHAL } from './places/impact-challenger/spec.js';
+import * as rooms from './places/hua-mak-rooms.js';
+// ห้องในโถงเติมเข้าไปในโมเดลเดิม: รวมรูปทรงและพื้นที่ชน
+const withRooms = (build, solids, R) => ({ build: () => { const g = build(), r = R.build(); r.name = 'rooms'; g.add(r); return g; }, solids: (u, v) => { const a = solids(u, v), b = R.solids(u, v); return b.length ? [...a, ...b] : a; } });
+// จุดชม: ตำแหน่งในแกนสนาม [มุมรอบสนาม°, รัศมี, สูง] และมุมที่หันไปมอง
+const RAJ_SPOTS = [
+  { id: 'pitch', name: 'กลางสนามหญ้า', mode: 'walk', at: [0, 8, 0], look: [180, 60, 20] },
+  { id: 'east', name: 'อัฒจันทร์ตะวันออก ชั้นบน', mode: 'walk', at: [2.8, 124, 34], look: [180, 40, 4] },
+  { id: 'west', name: 'อัฒจันทร์ตะวันตก ใต้หลังคา', mode: 'walk', at: [160.5, 91, 20], look: [350, 60, 8] },
+  { id: 'track', name: 'ลู่วิ่งหน้าอัฒจันทร์เหนือ', mode: 'walk', at: [80, 84, 0], look: [235, 90, 14] },
+  { id: 'arch', name: 'โถงใต้ซุ้มโค้ง', mode: 'walk', at: [14, 113.5, 4.5], look: [40, 112, 9] },
+  { id: 'plaza', name: 'ลานหน้าสนาม', mode: 'walk', at: [33, 178, 0], look: [24, 110, 22] },
+  { id: 'roof', name: 'บินเหนือหลังคา', mode: 'drone', at: [214, 175, 78], look: [20, 40, 8] },
+];
+// reach = รัศมีที่ต้องคำนวณพื้นและกำแพง, pin = ความสูงหมุด, seatsWithin = ระยะที่เริ่มวาดที่นั่ง, view = [มุมมองกล้อง, จุดที่มอง] แบบ [มุม°, รัศมี, สูง]
+export const HUA_MAK = [
+  { id: 'rajamangala', name: 'ราชมังคลากีฬาสถาน', sub: 'หัวหมาก บางกะปิ กรุงเทพฯ', center: RAJ.center, tiltDeg: RAJ.tiltDeg, reach: 170, pin: 62, spots: RAJ_SPOTS, view: [[38, 330, 165], [0, 0, 8]],
+    ...withRooms(() => buildStadium({ seatsData: buildSeats() }), rajSolids, rooms.rajRooms), plan: rooms.RAJ_PLAN, facts: g => [['ที่นั่งในโมเดล', g.userData.seats.seats.length], ['เปิดใช้งาน', 'พ.ศ. 2541'], ['ขอบอัฒจันทร์สูงสุด', '≈ 38 ม.'], ['หอไฟ', '≈ 58 ม.']] },
+  { id: 'indoor-huamark', name: 'อินดอร์สเตเดียม หัวหมาก', sub: 'ศูนย์กีฬาหัวหมาก บางกะปิ กรุงเทพฯ', center: INDOOR.center, tiltDeg: INDOOR.tiltDeg, reach: 84, pin: 40, seatsWithin: 62, spots: indoor.SPOTS, view: [[118, 165, 78], [0, 0, 10]],
+    ...withRooms(indoor.build, indoor.solids, rooms.indoorRooms), plan: rooms.INDOOR_PLAN, facts: g => [['ที่นั่งในโมเดล', g.userData.seats], ['เปิดใช้งาน', 'พ.ศ. 2509'], ['ความจุตามข้อมูล', '6,000–8,000'], ['ยอดหลังคา', '≈ 32 ม.']] },
+  { id: 'pool-huamark', name: 'สระว่ายน้ำ กกท.', sub: 'ศูนย์กีฬาหัวหมาก บางกะปิ กรุงเทพฯ', center: POOL.center, tiltDeg: POOL.tiltDeg, reach: 82, pin: 32, seatsWithin: 260, spots: pool.SPOTS, view: [[62, 135, 62], [0, 0, 6]],
+    ...withRooms(pool.build, pool.solids, rooms.poolRooms), plan: rooms.POOL_PLAN, facts: g => [['ที่นั่งในโมเดล', g.userData.seats], ['ความจุตามข่าว', '3,000'], ['สระแข่งขัน', '50 × 25 ม. 10 ลู่'], ['ยอดหลังคา', '≈ 22 ม.']] },
+];
+// ---------- อิมแพ็ค เมืองทองธานี ----------
+// จุดชมของตึกอิมแพ็คบอกเป็นแกนอาคาร uv: [ตะวันออก, เหนือ, สูง] แล้วแปลงเป็น [มุม, รัศมี, สูง]
+const pol = ([u, v, z]) => [Math.atan2(v, u) * 180 / Math.PI, Math.hypot(u, v), z], uv = L => L.map(s => ({ ...s, at: pol(s.uv), look: pol(s.to) }));
+// events = ผังงานที่สลับได้, plan = แปลนแต่ละชั้น, event = งานที่เปิดไว้ตอนแรก
+const imp = (m, S, o) => ({ id: S.id, center: S.center, tiltDeg: S.tiltDeg, spots: uv(m.SPOTS), build: m.build, solids: m.solids, plan: m.PLAN, events: m.EVENTS, setSolids: m.setEvent, event: m.EVENTS?.[0]?.id, sub: 'อิมแพ็ค เมืองทองธานี', ...o, view: (o.view || []).map(pol) });
+export const MUANG_THONG = [
+  imp(arena, ARENA, { name: 'อิมแพ็ค อารีน่า', reach: 112, pin: 40, seatsWithin: 130, view: [[-110, -190, 92], [0, 0, 8]], facts: () => [['อัฒจันทร์ถาวร', arena.seatCount().toLocaleString('en') + ' ที่นั่ง'], ['ห้อง VIP', '24 ห้อง 522 ที่นั่ง'], ['คอนเสิร์ตจุได้', '11,695 ถึง 12,112 ที่นั่ง'], ['พื้นราบ', '71 × 45 ม. สูง 21 ม.'], ['เปิดใช้งาน', 'ธ.ค. 2541']] }),
+  imp(chal, CHAL, { name: 'อิมแพ็ค ชาเลนเจอร์ 1-3', reach: 290, pin: 34, eventWithin: 300, view: [[330, -330, 190], [0, 0, 8]], facts: () => [['พื้นที่ 3 ฮอลล์', '60,000 ตร.ม.'], ['ขนาดต่อฮอลล์', '131 × 153 ม.'], ['สูงโล่ง', '10-25.75 ม.'], ['ที่จอดใต้ฮอลล์', '2,000 คัน'], ['เปิดใช้งาน', '2549']] }),
+  imp(exhib, EXHIB, { name: 'อิมแพ็ค ฮอลล์ 5-12', reach: 280, pin: 30, seatsWithin: 200, eventWithin: 300, view: [[-330, -300, 180], [0, 0, 8]], facts: () => [['ฮอลล์ 5-8', '4 × 5,000 ตร.ม. ไร้เสา'], ['สูงโล่งฮอลล์ 5-8', '21 ม.'], ['ฮอลล์ 9-12', '27,000 ตร.ม.'], ['สูงโล่งฮอลล์ 9-12', '10-16 ม.']] }),
+  imp(forum, FORUM, { name: 'อิมแพ็ค ฟอรั่ม (ฮอลล์ 4)', reach: 190, pin: 28, seatsWithin: 160, eventWithin: 160, view: [[-260, -190, 110], [0, 0, 6]], facts: () => [['ฮอลล์ 4', '105.6 × 115.6 ม.'], ['พื้นที่ฮอลล์ 4', '11,165 ตร.ม.'], ['ที่จอด P2', '2,200 คัน'], ['โนโวเทล', '380 ห้อง']] }),
+  imp(portal, PORTAL, { name: 'เดอะ พอร์ทัล', reach: 62, pin: 30, view: [[-80, 80, 52], [0, 0, 8]], facts: () => [['จำนวนชั้น', '4'], ['พื้นที่', 'กว่า 8,000 ตร.ม.'], ['เชื่อมกับ', 'อารีน่า ฮอลล์ 5-12 ชาเลนเจอร์']] }),
+  imp(cosmo, COSMO, { name: 'คอสโม บาซาร์', reach: 100, pin: 36, view: [[-150, -110, 74], [0, 0, 10]], facts: () => [['ที่จอดรถ', '2,200 คัน'], ['ชั้นในโมเดล', '7 (ประมาณ)']] }),
+  imp(outlet, OUTLET, { name: 'เอาต์เล็ต สแควร์ และ คอสโม วอล์ก', reach: 200, pin: 18, view: [[120, -150, 74], [-10, 30, 3]], facts: () => [['ความยาวเอาต์เล็ต', '257 ม.'], ['ร้านในโมเดล', '45 (ประมาณ)']] }),
+  imp(p3, P3, { name: 'อาคารจอดรถ P3 และลาน P5', reach: 60, pin: 30, view: [[-90, -80, 56], [0, 0, 8]], facts: () => [['P3', '1,330 คัน'], ['P5', '510 คัน']] }),
+];

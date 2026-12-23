@@ -1,0 +1,93 @@
+{
+ "subject": "the-portal",
+ "units": "metres",
+ "axes": "u=ตะวันออก v=เหนือ z=สูง รอบ center",
+ "spec": {
+  "id": "the-portal",
+  "center": {
+   "e": -38.59,
+   "n": -10.13
+  },
+  "tiltDeg": -20.5,
+  "r": 14,
+  "straight": 37,
+  "z": [
+   0.3,
+   6,
+   11,
+   15.5
+  ],
+  "top": 20.8,
+  "shell": {
+   "z0": 4.2,
+   "bulge": 2.6,
+   "slot": 0.42
+  },
+  "esc": [
+   [
+    29,
+    "e"
+   ],
+   [
+    32,
+    "w"
+   ],
+   [
+    35,
+    "e"
+   ]
+  ],
+  "bridges": {
+   "exhibition": [
+    6.6,
+    52
+   ],
+   "arena": [
+    14.1,
+    30.9
+   ],
+   "challenger": [
+    -8.6,
+    -48
+   ]
+  }
+ },
+ "sources": {
+  "center": {
+   "basis": "measured",
+   "from": "OSM way 780667748"
+  },
+  "tiltDeg": {
+   "basis": "measured",
+   "from": "OSM way 780667748"
+  },
+  "r": {
+   "basis": "measured",
+   "from": "OSM way 780667748"
+  },
+  "straight": {
+   "basis": "measured",
+   "from": "OSM way 780667748"
+  },
+  "z": {
+   "basis": "estimate",
+   "from": "มี 4 ชั้นตาม impact.co.th ความสูงแต่ละชั้นประมาณจาก Street View (±15%)"
+  },
+  "top": {
+   "basis": "estimate",
+   "from": "ประมาณจาก Street View (±15%)"
+  },
+  "shell": {
+   "basis": "estimate",
+   "from": "ประมาณจาก Street View (±15%)"
+  },
+  "esc": {
+   "basis": "estimate",
+   "from": "แปลนชั้น 1-4 ของ The Portal บน impact.co.th (ภาพเฉียง)"
+  },
+  "bridges": {
+   "basis": "source",
+   "from": "แปลนชั้น 1-4 ของ The Portal บน impact.co.th (ภาพเฉียง) และแนวสะพานใน OSM"
+  }
+ }
+}

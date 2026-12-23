@@ -1,0 +1,11 @@
+// รายชื่อย่าน: เปิดทีละย่าน แต่ละย่านมีจุดอ้างอิง ผังถนน แสง และรายชื่อสถานที่ของตัวเอง
+import huaMakOsm from '../data/hua-mak.osm.json';
+import muangThongOsm from '../data/muang-thong.osm.json';
+import { HUA_MAK, MUANG_THONG } from './places.js';
+import { HUA_MAK_CTX } from './places/hua-mak-ctx.js';
+import { MUANG_THONG_CTX } from './places/muang-thong-ctx.js';
+// home = [จุดมอง x, z, ระยะกล้องจอตั้ง, จอนอน], sun = [ศูนย์กลางเงา x, z, ครึ่งความกว้าง], reach = โดรนไปได้ไกลจากศูนย์กลางเท่าไร
+export const AREAS = [
+  { id: 'hua-mak', name: 'ราชมังคลากีฬาสถาน', sub: 'หัวหมาก บางกะปิ กรุงเทพฯ', osm: huaMakOsm, places: HUA_MAK, ctx: HUA_MAK_CTX, home: [75, -85, 1080, 640], sun: [45, -95, 330], center: [0, 0], reach: 1100 },
+  { id: 'muang-thong', name: 'อิมแพ็ค เมืองทองธานี', sub: 'ปากเกร็ด นนทบุรี', osm: muangThongOsm, places: MUANG_THONG, ctx: MUANG_THONG_CTX, home: [85, -90, 1500, 900], sun: [85, -110, 520], center: [80, -100], reach: 1200 },
+];

@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.transfer/
+.claude/
+
+# สร้างใหม่ได้: npm run build
+dist/
+# สร้างใหม่ได้: node tools/export.mjs และ node tools/assets.mjs
+export/**/*.glb
+
+# ภาพจาก Google ใช้ดูและวัดเท่านั้น ห้ามเผยแพร่
+refs/
