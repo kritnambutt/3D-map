@@ -1,117 +1,154 @@
-# แผนที่ 3D
+# 3D Map
 
-v0.6 มี 2 ย่าน เปิดมาเป็นแผนที่ เลือกย่านจากรายชื่อก่อน แล้วเลือกตึกหรือจุดที่จะเข้าไปเดิน
+A 3D map of real places in Thailand that runs in the browser. Pick a place, walk around inside it, or fly through it with a drone.
 
-## ราชมังคลากีฬาสถานและรอบๆ (หัวหมาก)
+v0.6 covers two areas. The app opens on a map: choose an area from the list first, then the building or spot you want to enter. The app's interface is in Thai, so this README gives the Thai button names in brackets where they help.
 
-1. **ราชมังคลากีฬาสถาน** เดินได้ถึงอัฒจันทร์ชั้น 3
-2. **อินดอร์สเตเดียม หัวหมาก** กันสาดพับจีบ กลีบตาข่าย และอัฒจันทร์ภายใน 2 ชั้น
-3. **สระว่ายน้ำ กกท.** หลังคาโค้งโครงถัก สระ 50 ม. แท่นกระโดดน้ำ และสระฝึกด้านตะวันตก
+## Rajamangala National Stadium and surroundings (Hua Mak, Bangkok)
 
-อาคารระดับรายละเอียดปานกลาง: หอพักนักกีฬา เวโลโดรม โรงฝึกในร่ม สมาคมมวย ลานหน้าอินดอร์ สนามฟุตบอลชายหาด
+1. **Rajamangala National Stadium**: walkable up to the third tier of the stands
+2. **Indoor Stadium Huamark**: pleated canopy, mesh petals, and two tiers of seating inside
+3. **SAT Swimming Pool** (Sports Authority of Thailand): arched truss roof, 50 m pool, diving platforms, and the training pool on the west side
 
-## ย่านอิมแพ็ค เมืองทองธานี
-1. **อารีน่า** 4 ชั้น หลังเวที ผังที่นั่งรายโซน (59 โซนในไฟล์จอง) สลับคอนเสิร์ต 11,695 ที่ / 12,112 ที่ และแบดมินตัน
-2. **ชาเลนเจอร์ 1-3** ฮอลล์ จูปิเตอร์ รอยัลจูบิลี ที่จอดรถใต้ฮอลล์ ผังมอเตอร์โชว์และ THAIFEX
-3. **ฮอลล์ 5-12** ห้องฟีนิกซ์ วีนัส แอมเบอร์ ผังบ้านและสวนแฟร์และ THAIFEX
-4. **ฟอรั่ม (ฮอลล์ 4)** ห้องจัดเลี้ยง แกรนด์ไดมอนด์ ที่จอดรถ P2 และโนโวเทล (ภายนอก) ผัง THAIFEX
-5. **เดอะ พอร์ทัล** 4 ชั้น
-6. **คอสโม บาซาร์** ร้านค้า 2 ชั้น ที่จอดรถ 5 ชั้น
-7. **เอาต์เล็ต สแควร์ และ คอสโม วอล์ก**
-8. **อาคารจอดรถ P3 และลาน P5**
+Buildings with a medium level of detail: the athletes' dormitory, velodrome, indoor training hall, boxing association, the plaza in front of the Indoor Stadium, and the beach soccer pitch.
 
-ทุกแห่งทั้งสองย่านมีปุ่ม **แปลน** แยกตามชั้น: ห้อง ห้องน้ำ บันไดหนีไฟ บันไดเลื่อน ทางเข้า แตะห้องแล้วไปยืนตรงนั้นได้ ช่องลายจุดคือค่าประมาณ ฮอลล์ที่จัดงานมีปุ่มสลับผังงาน
+## IMPACT Muang Thong Thani
 
-**เข้าไปดูงานข้างใน** แตะชื่องาน (เช่น Motor Expo 2026 หรือ บ้านและสวนแฟร์) แล้วเข้าไปยืนในฮอลล์เลย ของข้างในเปลี่ยนตามงาน ถ้ายืนอยู่ในฮอลล์แล้วจะอยู่ที่เดิมและเปลี่ยนเฉพาะงาน
+1. **Arena**: 4 floors, backstage, and seating by zone (59 zones in the booking file). Switch between the 11,695-seat concert, the 12,112-seat concert, and badminton
+2. **Challenger 1-3**: the halls, Jupiter, Royal Jubilee, and the parking under the halls. Layouts for Motor Expo, Motor Show, and THAIFEX
+3. **Halls 5-12**: the Phoenix, Venus, and Amber rooms. Layouts for the Baan Lae Suan Fair and THAIFEX
+4. **Forum (Hall 4)**: banquet halls, Grand Diamond Ballroom, P2 parking building, and the Novotel (exterior only). THAIFEX layout
+5. **The Portal**: 4 floors
+6. **Cosmo Bazaar**: 2 floors of shops and 5 floors of parking
+7. **Outlet Square and Cosmo Walk**
+8. **P3 parking building and P5 parking lot**
 
-**แมปย่อ** ตอนเดินและบินโดรนมีแมปมุมขวาบน ลูกศรแดงคือตำแหน่งและทิศที่หัน ข้างใต้บอกชื่อโซนหรือห้องที่อยู่ แตะแมป (หรือกด M) เพื่อเปิดแปลนเต็มจอ แล้วแตะบูธเพื่อไปยืนตรงนั้น นอกอาคารเป็นผังถนน แตะเพื่อย่อหรือขยาย
+**Floor plans** (แปลน): every place in both areas has a plan for each floor, showing rooms, toilets, fire stairs, escalators, and entrances. Tap a room to go and stand there. Dashed outlines mark estimates. Halls that host events have buttons to switch the event layout.
 
-## เปิดดู
-โค้ดที่โหลดจาก GitHub ยังไม่มี `dist/` ให้สร้างก่อนครั้งแรก (ต้องมี Node.js 20 ขึ้นไป):
+**Walking into an event**: tap an event name, such as Motor Expo 2026 or บ้านและสวนแฟร์ (Baan Lae Suan Fair), to go straight into the hall. What is inside changes with the event. If you are already standing in the hall, you stay where you are and only the event changes.
+
+**Minimap**: while you walk or fly the drone, a small map stays in the top right corner. The red arrow shows where you are and which way you face, and the text below it names the zone or room. Tap the map, or press M, to open the full-screen plan, then tap a booth to go and stand there. Outdoors it shows the streets, and tapping it zooms in or out.
+
+## Running it
+
+The code on GitHub does not include `dist/`, so build it once first. You need Node.js 20 or later:
 
 ```
 npm install
 npm run build
 ```
 
-ไฟล์ที่ไม่อยู่ใน GitHub: `dist/` และ `export/**/*.glb` สร้างใหม่ได้ด้วย `npm run build` `node tools/export.mjs` และ `node tools/assets.mjs` ส่วน `refs/` มีภาพจาก Google จึงเก็บไว้ในเครื่องเท่านั้น
+Then double-click `dist/index.html`. It works on phones and computers and needs no server. Click a pin to choose a place.
 
-ดับเบิลคลิก `dist/index.html` ได้เลย ไม่ต้องติดตั้งอะไร ใช้ได้ทั้งมือถือและคอมพิวเตอร์ คลิกหมุดเพื่อเลือกสถานที่
+Files that are not on GitHub:
+- `dist/` and `export/**/*.glb` can be rebuilt with `npm run build`, `node tools/export.mjs`, and `node tools/assets.mjs`
+- `refs/` contains images from Google, so it is kept on the local machine only
 
-| | บนจอ (นิ้วหรือเมาส์) | คีย์บอร์ด |
+### Controls
+
+| | On screen (finger or mouse) | Keyboard |
 |---|---|---|
-| เดินหน้า ถอย ซ้าย ขวา | จอยซ้าย | W S A D หรือลูกศร |
-| โดรนขึ้น / ลง | กดค้างปุ่ม ขึ้น / ลง | E / Q |
-| หันมอง | ลากบนภาพ | ลากเมาส์ |
-| ความเร็ว | ปุ่ม เร็ว (โดรน) หรือ วิ่ง (เดิน) | Shift, ล้อเมาส์ |
+| Move forward, back, left, right | Left joystick | W S A D or arrow keys |
+| Drone up / down | Hold ขึ้น (up) / ลง (down) | E / Q |
+| Look around | Drag on the view | Drag with the mouse |
+| Speed | เร็ว (drone speed) or วิ่ง (run) | Shift, mouse wheel (drone) |
+| Open or close the full-screen plan | Tap the minimap | M |
 
-โดรนเดินหน้าในแนวราบเสมอ ความสูงเปลี่ยนด้วยปุ่มขึ้น/ลงเท่านั้น และบินทะลุโมเดลได้
+The drone always moves forward horizontally. Its height changes only with the up and down buttons, and it can fly through the models.
 
-## ไฟล์
-| ที่ | คืออะไร |
+## Files
+
+`<slug>` is the name of a place, such as `impact-arena`. `<area>` is `hua-mak` or `muang-thong`.
+
+| Path | What it is |
 |---|---|
-| `dist/index.html` + `dist/map/` | เว็บพร้อมใช้ ต้องอยู่คู่กัน (`map/` คือภาพแผนที่หน้าแรก) |
-| `dist/assets.html` | หน้ารวมคลังแอสเซต ดูทีละชิ้น เปิดปิดชั้นโครงสร้าง/ผิว/ของตกแต่ง และบันทึก GLB |
-| `export/assets/` | แอสเซตแยกชิ้นเป็น GLB พร้อม `index.json` |
-| `export/*.glb` | โมเดลแยกแต่ละสถานที่ สำหรับ Blender หรือ game engine (เก้าอี้ใช้ส่วนขยาย EXT_mesh_gpu_instancing) |
-| `export/seats.json` | ผังที่นั่งราชมังคลา 51,437 ที่ มีโซน แถว เลขที่ พิกัด |
-| `export/arena-seats.json` | ผังที่นั่งอิมแพ็ค อารีน่า 2 แบบ: โซน จำนวน แถว ทางเข้า พิกัดทุกตัว เผื่อต่อระบบจอง สร้างใหม่ด้วย `node tools/arena-seats.mjs` |
-| `src/places.js` | รายชื่อสถานที่บนแผนที่ เพิ่มที่ใหม่ที่นี่ |
-| `src/places/<slug>/spec.js` | ตัวเลขขนาดของแต่ละอาคาร และที่มาของตัวเลข (`SOURCES`) |
-| `src/places/<slug>/model.js` | สร้างโมเดล (`build`) พื้น/กำแพงสำหรับเดิน (`solids`) และจุดชม (`SPOTS`) |
-| `src/spec.js`, `src/bowl.js`, `src/stadium.js` | ราชมังคลากีฬาสถาน |
-| `src/assets/` | คลังแอสเซต: ต้นไม้ ตึก ของริมทาง ของในอาคาร ผิววัสดุ (วิธีใช้ใน `docs/assets.md`) |
-| `src/look/` | แสง เงา ท้องฟ้า และการปูผิว |
-| `src/area.js` | ประกอบทั้งย่าน ใช้ทั้งในเว็บและตอนคำนวณแสง |
-| `data/skins/` | ภาพผิวจาก Meshy ที่ย่อแล้ว |
-| `src/areas.js` | รายชื่อย่าน เพิ่มย่านใหม่ที่นี่ |
-| `src/places/impact-mats.js`, `impact-parts.js` | วัสดุและชิ้นส่วนที่ตึกอิมแพ็คใช้ร่วมกัน |
-| `src/places/hua-mak-rooms.js` | ห้องและแปลนของ 3 แห่งในหัวหมาก |
-| `src/struct.js`, `src/plan.js` | ตัวช่วยสร้างอาคารหลายชั้น และหน้าแปลน |
-| `src/minimap.js` | แมปย่อตอนเดินและบินโดรน `whereIn` บอกว่าอยู่ชั้นไหน ห้องไหน โซนไหน |
-| `data/<ย่าน>.light.bin` | แสงฟ้าและแสงสะท้อนที่คำนวณไว้ล่วงหน้า |
-| `src/pad.js` | จอยและปุ่มบังคับบนจอ |
-| `src/landing.js`, `data/map/` | หน้าแรกแบบแผนที่ ต้องเลือกสถานที่จากรายชื่อก่อน ภาพย่านสร้างใหม่ด้วย `node tools/landing.cjs` |
-| `src/places/impact-arena/seating.js` | ชื่อโซน แถว และตำแหน่งที่นั่งของอารีน่า (ไม่พึ่ง Three.js) |
-| `src/places/impact-motorexpo.js` | ผังบูธ Motor Expo 2026 |
-| `src/places/hua-mak-around.js`, `src/context.js` | อาคาร ลาน ถนน ต้นไม้รอบๆ |
-| `data/<ย่าน>.osm.json` | ผังตึกและถนนจาก OpenStreetMap |
-| `data/hua-mak.extra.json` | ผังที่วัดเพิ่มจากภาพมุมบน |
-| `refs/compare-board.jpg`, `plans/` | ภาพจริงเทียบโมเดล และขนาดของราชมังคลา |
+| `dist/index.html` + `dist/map/` | The finished web page. Keep the two together (`map/` holds the images for the opening map) |
+| `dist/assets.html` | The asset library page: view parts one at a time, toggle the structure, skin, and dressing layers, and save as GLB |
+| `export/assets/` | Individual assets as GLB, with an `index.json` |
+| `export/*.glb` | A model of each place for Blender or a game engine (seats use the EXT_mesh_gpu_instancing extension) |
+| `export/seats.json` | Rajamangala seating: 51,437 seats with zone, row, number, and coordinates |
+| `export/arena-seats.json` | The two IMPACT Arena seating layouts: zones, counts, rows, entrances, and coordinates for every seat, ready for a future booking system. Rebuild with `node tools/arena-seats.mjs` |
+| `src/places.js` | The list of places on the map. Add new places here |
+| `src/areas.js` | The list of areas. Add new areas here |
+| `src/area.js` | Assembles a whole area, for both the web page and the light bake |
+| `src/places/<slug>/spec.js` | Each building's dimensions and where they come from (`SOURCES`) |
+| `src/places/<slug>/model.js` | Builds the model (`build`), the floors and walls for walking (`solids`), and the viewpoints (`SPOTS`) |
+| `src/spec.js`, `src/bowl.js`, `src/stadium.js` | Rajamangala National Stadium |
+| `src/places/hua-mak-rooms.js` | Rooms and floor plans of the three Hua Mak places |
+| `src/places/hua-mak-around.js`, `src/context.js` | Surrounding buildings, plazas, roads, and trees |
+| `src/places/impact-mats.js`, `src/places/impact-parts.js` | Materials and parts shared by the IMPACT buildings |
+| `src/places/impact-arena/seating.js` | Arena zone names, rows, and seat positions (does not depend on Three.js) |
+| `src/places/impact-motorexpo.js` | Motor Expo 2026 booth layout |
+| `src/struct.js`, `src/plan.js` | Helpers for multi-floor buildings, and the floor plan screen |
+| `src/minimap.js` | The minimap for walking and flying. `whereIn` tells which floor, room, and zone you are in |
+| `src/landing.js`, `data/map/` | The opening map, where a place must be chosen from the list first. Rebuild the area images with `node tools/landing.cjs` |
+| `src/pad.js` | On-screen joystick and buttons |
+| `src/assets/` | Asset library: trees, buildings, street props, interior props, and surface materials (see `docs/assets.md`, in Thai) |
+| `src/look/` | Light, shadow, sky, and surface mapping |
+| `data/skins/` | Downsized surface textures from Meshy |
+| `data/<area>.light.bin` | Precomputed sky light and bounce light |
+| `data/<area>.osm.json` | Building and road outlines from OpenStreetMap |
+| `data/hua-mak.extra.json` | Extra outlines measured from aerial images |
+| `plans/` | Survey notes and dimensions of each place |
+| `refs/` | Boards comparing real photos with the models (local only) |
 
-ทดสอบ: `tools/ui.cjs` (ปุ่มและจุดชม), `tools/touch.cjs` (นิ้วบนมือถือ), `tools/walkplace.mjs` (เดินถึงไหนบ้าง), `tools/view.cjs` (ถ่ายภาพโมเดล), `tools/list.cjs` (รายการย่าน ตึก แปลน และผังงาน), `tools/check-plan.mjs` (ทุกจุดในแปลนยืนได้จริง), `tools/stand.cjs` (วางกล้องที่พิกัดเดียวกับ Street View), `tools/compare-board.py` (กระดานเทียบของจริงกับโมเดล)
+### Tests
 
-## แก้แล้วสร้างใหม่
-`npm install` แล้ว `npm run build` (ไฟล์ GLB: `node tools/export.mjs [slug ...]` และ `node tools/assets.mjs` ต้องมี Playwright)
+| Script | What it checks |
+|---|---|
+| `tools/ui.cjs` | Buttons and viewpoints |
+| `tools/touch.cjs` | Finger controls on a phone |
+| `tools/list.cjs` | The lists of areas and buildings, floor plans, and event layouts |
+| `tools/check-plan.mjs` | Every spot on the floor plans can be stood on |
+| `tools/walkplace.mjs` | Which parts can be reached on foot |
+| `tools/view.cjs` | Takes pictures of the model |
+| `tools/stand.cjs` | Puts the camera at the same coordinates as a Street View shot |
+| `tools/compare-board.py` | Makes a board comparing the real place with the model |
 
-ถ้าย้ายหรือเพิ่มอาคาร ต้องคำนวณแสงใหม่ก่อน build: `node tools/bake.mjs <ย่าน> <python>` (Python ต้องมี `embreex numpy` ใช้เวลาราว 4 นาที) ไม่อย่างนั้นเงาฟุ้งและแสงสะท้อนจะยังอยู่ที่ตำแหน่งเดิม
+## Editing and rebuilding
 
-## ความแม่นยำ
-**อิมแพ็ค เมืองทองธานี**
-- กรอบอาคารจาก OSM ขนาดฮอลล์ จำนวนประตู และชื่อห้องจากคู่มืออาคารและแปลนบน impact.co.th ความสูงส่วนใหญ่ประมาณจาก Street View ราว ±15%
-- แปลนฟอรั่มและเดอะ พอร์ทัลเผยแพร่เป็นภาพเฉียง ขนาดห้องย่อยจึงเป็นค่าประมาณ
-- คอสโม บาซาร์ เอาต์เล็ต คอสโม วอล์ก P2 และ P3 ไม่มีแปลนเผยแพร่ ผังข้างในเป็นค่าประมาณทั้งหมด
-- ผังมอเตอร์โชว์และบ้านและสวนอ่านจากผังบูธที่ผู้จัดเผยแพร่ ผัง THAIFEX รู้แค่ว่าฮอลล์ไหนจัดหมวดอะไร ตำแหน่งบูธจัดเอง ชื่อแบรนด์บนบูธเป็นตัวอักษรธรรมดา ไม่ใช่โลโก้
-- Motor Expo 2026 (ชาเลนเจอร์ 1-3) อ่านจากผังบูธที่เผยแพร่ใน autolifethailand.tv เทียบกับวิดีโอเดินชมงาน บูธที่อ่านชื่อไม่ออกใช้รหัสบูธ หน้าตาบูธทำแบบทั่วไป
-- ที่นั่งอารีน่า: ชื่อโซน จำนวนต่อโซน ตัวอักษรแถว แนวบันได และผังเก้าอี้พื้นราบ มาจากหน้า 6 ของ Facility Guide (27 ส.ค. 2025) ส่วนจำนวนต่อแถว เลขที่นั่ง และชื่อบล็อก F1-F8 เป็นค่าของโมเดล ต้องเทียบกับผังขายตั๋วจริงก่อนใช้จอง
-- ภาพแผนที่หน้าแรก: Copernicus Sentinel-2 วันที่ 1 ธ.ค. 2025 ตำแหน่งป้ายชื่อเขตเป็นการประมาณ
-- ห้องรับรองชั้น 2 ของอารีน่า (A3-A8) ยังไม่ได้ปั้น ข้างในโนโวเทลและตึกรอบๆ เข้าไม่ได้
-- รายละเอียดว่าด้านไหนยังไม่ได้ไปยืนดูใน Street View อยู่ในข้อ 2 ของ `plans/<slug>.survey.md`
+Run `npm install`, then `npm run build`. For the GLB files, run `node tools/export.mjs [slug ...]` and `node tools/assets.mjs`, which need Playwright.
 
-**หัวหมาก** ห้องในแปลนทั้ง 3 แห่งเป็นการจัดผังโดยประมาณ ไม่พบแปลนเผยแพร่
+After moving or adding a building, recompute the light before building: `node tools/bake.mjs <area> <python>`. Python needs `embreex` and `numpy`, and it takes about 4 minutes. Otherwise the soft shadows and bounce light stay in the old positions.
 
-- ผังวัดจากภาพมุมบนและ OSM คลาดเคลื่อนราว ±3 ม.
-- ความสูงทุกอาคารประมาณจากภาพถ่าย ราว ±15% ยังไม่มีแปลนอาคารจริง
-- จำนวนที่นั่งคำนวณจากขนาดอัฒจันทร์ ไม่ใช่ผังจริง แหล่งข้อมูลระบุ 49,722 ถึง 51,522 ที่ รหัสโซนเป็นรหัสชั่วคราว
-- โถงใต้อัฒจันทร์ บันไดภายใน ทางลงสนาม และบันไดใหญ่ฝั่งใต้/ตะวันตก ออกแบบขึ้นเองเพื่อให้เดินได้ ยังไม่มีภาพอ้างอิง
-- อินดอร์สเตเดียม: รูปทรงภายนอกและเพดานเทียบจากภาพถ่าย แต่ขนาดอัฒจันทร์ ทางเข้า อุโมงค์ และทิศของสนามเป็นค่าประมาณ โมเดลมี 7,787 ที่นั่ง (ข้อมูลระบุ 6,000–8,000)
-- สระว่ายน้ำ: ขนาดสระแข่ง 50×25 ม. 10 ลู่มาจากแผนในข่าวปี 2566 ตำแหน่งสระ จำนวนแถวที่นั่ง (2,620 ที่ ข่าวระบุ 3,000) และขนาดสระกระโดดน้ำเป็นค่าประมาณ
-- หอพักนักกีฬาจัดผังปีกอาคารโดยประมาณ
-- ความสูงตึกรอบๆ ส่วนใหญ่ประมาณตามชนิดอาคาร ชนิดหน้าตาตึกเลือกตามประเภทใน OSM ไม่ได้ลอกหน้าตึกจริงทีละหลัง
-- ต้นไม้ รถ เสาไฟ ป้าย ร้านรถเข็น วางตามกฎ ไม่ใช่ตำแหน่งจริงทีละชิ้น
-- ตึกไกลๆ นอกรัศมีราว 500 ม. เป็นกล่องสุ่มเพื่อให้เส้นขอบฟ้าไม่ว่าง ไม่ใช่ตึกจริง
-- แดดตั้งไว้ราว 9 โมงครึ่งช่วงเช้า
-- ตราบนป้ายเป็นวงกลมแบบย่อ ไม่ได้ลอกตราจริง
+## Accuracy
 
-## ที่มา
-ภาพดาวเทียมหน้าแรก: contains modified Copernicus Sentinel data 2025 · ภาพผิววัสดุ: Meshy free texture library (https://www.meshy.ai/textures) ซึ่งนำมาจาก ambientCG เป็นต้น สัญญาอนุญาต CC0 1.0 · ผังตึกและถนน © OpenStreetMap contributors (ODbL 1.0) · ภาพถ่ายอ้างอิงจาก Wikimedia Commons ตามเครดิตใน `refs/compare-board.jpg` และภาพ "Outside view of Hua Mak Indoor Stadium (2026)", "Indoor Stadium Huamark on July 2, 2023", "Dormitory in Sports Authority of Thailand Complex Bangkok (2026)" · คู่มืออาคารและแปลนจาก impact.co.th, ผังบูธจาก autolifethailand.tv และ baanlaesuan.com, ข้อมูลฮอลล์จาก thaifex-anuga.com ใช้อ่านขนาดและตำแหน่งเท่านั้น · Google Maps ใช้ดูอ้างอิงและวัดสัดส่วนเท่านั้น ไม่มีภาพของ Google อยู่ในโมเดลหรือเว็บ
+### IMPACT Muang Thong Thani
+
+- Building outlines come from OSM. Hall sizes, door counts, and room names come from the facility guides and plans on impact.co.th. Most heights are estimated from Street View, to about ±15%.
+- The Forum and The Portal plans are published only as angled drawings, so the sizes of their smaller rooms are estimates.
+- No plans are published for Cosmo Bazaar, Outlet Square, Cosmo Walk, P2, or P3. Their interiors are entirely estimated.
+- The Motor Show and Baan Lae Suan layouts were read from published booth plans. For THAIFEX, only which hall holds which category is known, and the booth positions are our own arrangement. Brand names on booths are plain text, not logos.
+- Motor Expo 2026 (Challenger 1-3) was read from the booth plan published on autolifethailand.tv and compared with a walkthrough video. Booths whose names could not be read use their booth codes. Booth designs are generic.
+- Arena seating: zone names, seats per zone, row letters, aisles, and the floor seating layout come from page 6 of the Facility Guide (27 Aug 2025). Seats per row, seat numbers, and the block names F1-F8 are the model's own values. Check them against the real ticketing plan before using them for booking.
+- Opening map image: Copernicus Sentinel-2, 1 Dec 2025. District label positions are approximate.
+- The Arena's second-floor suites (A3-A8) are not modelled yet. The Novotel and the surrounding buildings cannot be entered.
+- Section 2 of each `plans/<slug>.survey.md` (in Thai) lists the sides that have not been checked in Street View.
+
+### Hua Mak
+
+- The rooms in all three floor plans are estimated arrangements. No published plans were found.
+- Outlines were measured from aerial images and OSM, to about ±3 m.
+- All building heights are estimated from photos, to about ±15%. No real building plans are available yet.
+- The number of Rajamangala seats is calculated from the size of the stands, not from a real seating plan. Sources give 49,722 to 51,522 seats. Zone codes are provisional.
+- The concourses under the stands, internal stairs, pitch access, and the large south and west stairs were designed by us to make the stadium walkable. There are no reference images for them yet.
+- Indoor Stadium: the exterior shape and ceiling were compared with photos, but the stand sizes, entrances, tunnels, and court direction are estimates. The model has 7,787 seats (sources give 6,000-8,000).
+- Swimming pool: the 50 × 25 m, 10-lane competition pool comes from a plan in a 2023 news report. The pool position, number of seating rows (2,620 seats, while the news report says 3,000), and diving pool size are estimates.
+- The wings of the athletes' dormitory are arranged approximately.
+
+### Both areas
+
+- Most surrounding building heights are estimated from the building type. Their appearance is chosen from the OSM type and does not copy each real facade.
+- Trees, cars, lamp posts, signs, and food stalls are placed by rule, not at their real individual positions.
+- Buildings beyond about 500 m are random boxes that fill the skyline, not real buildings.
+- The sun is set to about 9:30 in the morning.
+- Emblems on signs are simplified circles, not copies of the real ones.
+
+## Credits
+
+- **Opening map satellite image**: contains modified Copernicus Sentinel data 2025
+- **Surface textures**: [Meshy free texture library](https://www.meshy.ai/textures), sourced from ambientCG and others, CC0 1.0
+- **Building and road outlines**: © OpenStreetMap contributors (ODbL 1.0)
+- **Reference photos**: Wikimedia Commons, credited in `refs/compare-board.jpg`, plus "Outside view of Hua Mak Indoor Stadium (2026)", "Indoor Stadium Huamark on July 2, 2023", and "Dormitory in Sports Authority of Thailand Complex Bangkok (2026)"
+- **Facility guides, plans, and booth layouts**: impact.co.th, autolifethailand.tv, baanlaesuan.com, and thaifex-anuga.com, used only to read sizes and positions
+- **Google Maps**: used only for visual reference and measuring proportions. No Google images are in the models or the web page
