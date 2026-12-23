@@ -2,7 +2,7 @@
 
 A 3D map of real places in Thailand that runs in the browser. Pick a place, walk around inside it, or fly through it with a drone.
 
-v0.7.1 covers two areas. The app opens on a map: choose an area from the list first, then the building or spot you want to enter. The app's interface is in Thai, so this README gives the Thai button names in brackets where they help.
+v0.7.2 covers two areas. The app opens on a map: choose an area from the list first, then the building or spot you want to enter. The app's interface is in Thai, so this README gives the Thai button names in brackets where they help.
 
 ## Rajamangala National Stadium and surroundings (Hua Mak, Bangkok)
 
@@ -35,21 +35,21 @@ Buildings with a medium level of detail: the athletes' dormitory, velodrome, ind
 
 ## Running it
 
-The code on GitHub does not include `dist/`, so build it once first. You need Node.js 20 or later.
+The code on GitHub does not include `dist/`, so build it once first. You need Node.js 20 or later and [pnpm](https://pnpm.io/installation). If you don't have pnpm, run `npm install -g pnpm` once.
 
 The shared assets (surfaces, trees, buildings, cars, and lighting) live in a separate repository, [3D-engine](https://github.com/kritnambutt/3D-engine). Keep the two folders side by side:
 
 ```
 git clone https://github.com/kritnambutt/3D-engine
 git clone https://github.com/kritnambutt/3D-map
-cd 3D-engine && npm install
-cd ../3D-map && npm install && npm run build
+cd 3D-engine && pnpm install
+cd ../3D-map && pnpm install && pnpm run build
 ```
 
 Then double-click `dist/index.html`. It works on phones and computers and needs no server. Click a pin to choose a place.
 
 Files that are not on GitHub:
-- `dist/` and `export/**/*.glb` can be rebuilt with `npm run build` and `node tools/export.mjs`
+- `dist/` and `export/**/*.glb` can be rebuilt with `pnpm run build` and `node tools/export.mjs`
 - `refs/` contains images from Google, so it is kept on the local machine only
 
 ### Controls
@@ -113,7 +113,7 @@ The drone always moves forward horizontally. Its height changes only with the up
 
 ## Editing and rebuilding
 
-Run `npm install`, then `npm run build`. For the GLB files, run `node tools/export.mjs [slug ...]`, which needs Playwright. Assets and cars are exported from 3D-engine.
+Run `pnpm install`, then `pnpm run build`. For the GLB files, run `node tools/export.mjs [slug ...]`, which needs Playwright. Assets and cars are exported from 3D-engine.
 
 After moving or adding a building, recompute the light before building: `node tools/bake.mjs <area> <python>`. Python needs `embreex` and `numpy`, and it takes about 4 minutes. Otherwise the soft shadows and bounce light stay in the old positions.
 

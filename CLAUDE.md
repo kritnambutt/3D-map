@@ -25,7 +25,7 @@
 | `src/area.js` | ประกอบทั้งย่าน ใช้ทั้งในเว็บและตอนคำนวณแสง |
 | `docs/` | ขั้นตอนทำงาน |
 | `export/<slug>*.glb` | ไฟล์สำหรับ Blender หรือเกม |
-| `dist/index.html` | เว็บพร้อมใช้ สร้างด้วย `npm run build` ไม่แก้ด้วยมือ ต้องส่งคู่กับ `dist/map/` |
+| `dist/index.html` | เว็บพร้อมใช้ สร้างด้วย `pnpm run build` ไม่แก้ด้วยมือ ต้องส่งคู่กับ `dist/map/` |
 | `src/landing.js`, `data/map/` | หน้าแรกแบบแผนที่ เพิ่มย่านใหม่ต้องรัน `node tools/landing.cjs` หลัง build แล้ว build อีกครั้ง |
 | `src/places/<slug>/seating.js` | สถานที่ที่มีที่นั่ง: โซนและตำแหน่งที่นั่งเป็นข้อมูลล้วน ใช้ร่วมกันทั้งโมเดล แปลน และไฟล์จอง |
 
@@ -49,4 +49,4 @@
 - `README.md` เขียนเป็นภาษาอังกฤษเสมอ ชื่อปุ่มในเว็บใส่ภาษาไทยไว้ได้
 
 ## คำสั่ง
-`npm install` ครั้งแรก ทั้งใน `../3D-engine` และที่นี่ (สองโฟลเดอร์ต้องอยู่ข้างกัน) · `node tools/bake.mjs <ย่าน> <python>` คำนวณแสง (Python ต้องมี `embreex numpy` ราว 4 นาที) · `npm run build` สร้างเว็บ · `npm start` เปิดที่ localhost:5173 · `node tools/check-place.mjs <slug> survey|model|done` ตรวจแต่ละขั้น · `node tools/check-plan.mjs` ตรวจว่าทุกจุดในแปลนยืนได้
+ใช้ pnpm ไม่ใช้ npm (ไม่สร้าง `package-lock.json` และ `3d-engine` ต้องเป็น `link:` ไม่ใช่ `file:`) · `pnpm install` ครั้งแรก ทั้งใน `../3D-engine` และที่นี่ (สองโฟลเดอร์ต้องอยู่ข้างกัน) · `node tools/bake.mjs <ย่าน> <python>` คำนวณแสง (Python ต้องมี `embreex numpy` ราว 4 นาที) · `pnpm run build` สร้างเว็บ · `pnpm start` เปิดที่ localhost:5173 · `node tools/check-place.mjs <slug> survey|model|done` ตรวจแต่ละขั้น · `node tools/check-plan.mjs` ตรวจว่าทุกจุดในแปลนยืนได้

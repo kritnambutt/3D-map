@@ -1,8 +1,9 @@
 {
   "name": "3d-map",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "build": "node tools/build.mjs",
     "start": "node tools/serve.mjs",
@@ -10,7 +11,7 @@
     "bake:impact": "node tools/bake.mjs muang-thong"
   },
   "dependencies": {
-    "3d-engine": "file:../3D-engine",
+    "3d-engine": "link:../3D-engine",
     "three": "^0.180.0"
   },
   "devDependencies": {

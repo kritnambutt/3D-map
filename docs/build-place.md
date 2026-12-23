@@ -54,7 +54,7 @@ node tools/check-place.mjs <slug> model   # เขียน plans/<slug>.plan.js
    - แปลนและผังงาน: `PLAN` `EVENTS` และ `setEvent` ใน `model.js` ดูตัวอย่าง `src/places/impact-challenger/` แล้วตรวจด้วย `node tools/check-plan.mjs`
 4. **คำนวณแสงใหม่ก่อน build** ทุกครั้งที่เพิ่ม ย้าย หรือแก้รูปทรงอาคาร ไม่อย่างนั้นเงาและแสงสะท้อนจะอยู่ที่เดิม ใช้ Python ที่ลง `embreex numpy` ราว 4 นาที สถานที่ต้องอยู่ใน `lightBox` ของย่าน ถ้าเลยออกไปให้ขยายกล่องใน `data/<ย่าน>.extra.json` ก่อน
    ```bash
-   node tools/bake.mjs <ย่าน> <python> && npm run build
+   node tools/bake.mjs <ย่าน> <python> && pnpm run build
    ```
 5. ทดสอบ: `tools/ui.cjs` ปุ่มและหมุดเก่าทุกอัน · `tools/list.cjs` รายการย่าน แปลน และผังงาน · `tools/touch.cjs` นิ้วบนมือถือ · `tools/walkplace.mjs` เดินจากข้างนอกถึงข้างในได้จริง · `tools/view.cjs` ถ่ายภาพโมเดล ดูว่าไม่มีผิวกะพริบเมื่อมองไกล
 6. ทำภาพเทียบของจริงกับโมเดลมุมเดียวกันอย่างน้อย 4 มุม แก้จุดที่ต่างชัด แล้วทำใหม่ วางกล้องในโมเดลที่พิกัดและทิศเดียวกับ Street View ได้เลย
