@@ -1,5 +1,5 @@
 // อิมแพ็ค ฟอรั่ม: ลิ่มกระจกในสระน้ำ ห้องจัดเลี้ยงชั้น 1 ฮอลล์ 4 กับแกรนด์ไดมอนด์บอลรูมชั้น 2 อาคารจอดรถ P2 และโนโวเทล
-import { structure } from '../../struct.js';
+import { structure } from '3d-engine/struct.js';
 import { MATS } from '../impact-mats.js';
 import { bridge } from '../impact-arena/model.js';
 import { R, fireStair, fireHole, rowRooms, rowPlan, curtain, parking, grid } from '../impact-parts.js';

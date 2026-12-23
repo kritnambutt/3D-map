@@ -1,8 +1,8 @@
 // สระว่ายน้ำ กกท. หัวหมาก: หลังคาโค้งโครงถัก เปิดหัวท้าย อัฒจันทร์สองฝั่ง แท่นกระโดดน้ำ และสระฝึกหลังคาแบนด้านตะวันตก
 import * as THREE from 'three';
 import { SPEC as S } from './spec.js';
-import { water, skin } from '../../assets/skins.js';
-import { kit, canvasTex, plane, seatGroup } from '../../kit.js';
+import { water, skin } from '3d-engine/assets/skins.js';
+import { kit, canvasTex, plane, seatGroup } from '3d-engine/kit.js';
 const { roof: R, stands: T, deck: Z, annex: A } = S, H = Math.PI / 2;
 const zRoof = u => R.edge + (R.crown - R.edge) * (1 - (u / R.half) ** 2), vEnd = u => R.len + R.bow * (1 - (u / R.half) ** 2);
 const COLV = Array.from({ length: S.columns.n }, (_, i) => -R.len + .8 + i * (2 * R.len - 1.6) / (S.columns.n - 1));

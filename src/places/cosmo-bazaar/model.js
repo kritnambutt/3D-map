@@ -1,5 +1,5 @@
 // Cosmo Bazaar: ร้านค้าสองชั้นล่าง ที่จอดรถชั้นบน หอทางลาดวน 2 หอหุ้มแถบโลหะลอนคลื่น
-import { structure } from '../../struct.js';
+import { structure } from '3d-engine/struct.js';
 import { MATS } from '../impact-mats.js';
 import { R, curtain, rowRooms, shopFit, garage, tent, grid, fireStair, fireHole } from '../impact-parts.js';
 import { SPEC as S } from './spec.js';

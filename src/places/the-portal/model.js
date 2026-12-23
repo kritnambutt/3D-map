@@ -1,5 +1,5 @@
 // The Portal: เปลือกอะลูมิเนียมสามเหลี่ยมโป่งออก ข้างในมี 4 ชั้น ร้านอาหาร ทางเดินเลื่อน และบอลรูมชั้นบน
-import { structure } from '../../struct.js';
+import { structure } from '3d-engine/struct.js';
 import { MATS } from '../impact-mats.js';
 import { R as RC, fireStair, fireHole, rowRooms, rowPlan, curtain, grid } from '../impact-parts.js';
 import { bridge } from '../impact-arena/model.js';

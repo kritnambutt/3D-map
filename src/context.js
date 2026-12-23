@@ -1,10 +1,10 @@
 // พื้นที่รอบๆ สถานที่: พื้น ถนน ตึก ต้นไม้ ของริมทาง  ตำแหน่งถนน/ตึก/สนามมาจาก OSM ส่วนต้นไม้ รถ เสาไฟ วางตามกฎ (ไม่ได้สำรวจทีละต้น)
 import * as THREE from 'three';
-import { skin, plain } from './assets/skins.js';
-import { town, buildingHeight, STYLES } from './assets/buildings.js';
-import { forest } from './assets/trees.js';
-import { scatter } from './assets/props.js';
-import { Mesher } from './mesher.js';
+import { skin, plain } from '3d-engine/assets/skins.js';
+import { town, buildingHeight, STYLES } from '3d-engine/assets/buildings.js';
+import { forest } from '3d-engine/assets/trees.js';
+import { scatter } from '3d-engine/assets/props.js';
+import { Mesher } from '3d-engine/mesher.js';
 const DEG = 180 / Math.PI;
 // H = กฎเฉพาะของย่าน (ดู src/places/hua-mak-ctx.js และ muang-thong-ctx.js):
 //   name, half (ครึ่งความกว้างที่ใส่รายละเอียด), ring (จุดศูนย์กลางวงแหวนรอบสนาม ถ้ามี), around() ของที่ปั้นเอง, replaced (ตึก OSM ที่มีโมเดลแล้ว),

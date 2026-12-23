@@ -1,5 +1,5 @@
 // ฮอลล์ 5-12: ฮอลล์ 5-8 ไร้เสา สูง 21 ม. และฮอลล์ 9-12 มีเสาสองแถว พร้อมโถง กันสาดปีก แท่นหินดำ ห้องประชุม และลานขนของ
-import { structure } from '../../struct.js';
+import { structure } from '3d-engine/struct.js';
 import { MATS } from '../impact-mats.js';
 import { bridge } from '../impact-arena/model.js';
 import { R, fireStair, fireHole, rowRooms, rowPlan, curtain, vault, gable, grid } from '../impact-parts.js';

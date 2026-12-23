@@ -1,10 +1,10 @@
 // อิมแพ็ค ชาเลนเจอร์ 1-3: ลานจอดในร่มใต้ฮอลล์ ฮอลล์ไร้เสา 3 ฮอลล์บนชั้น 2 โถงตะวันออก กันสาดโค้ง บอลรูม และ Sky Kitchen
-import { structure } from '../../struct.js';
+import { structure } from '3d-engine/struct.js';
 import { MATS } from '../impact-mats.js';
 import { bridge } from '../impact-arena/model.js';
 import { R, fireStair, fireHole, rowRooms, rowPlan, curtain, vault, gable, parking, grid } from '../impact-parts.js';
 import { stand, booths, pavilion, hang, thai } from '../impact-fair.js';
-import { showroom, annex, wash } from '../../assets/booth.js';
+import { showroom, annex, wash } from '3d-engine/assets/booth.js';
 import { look, parseCars, EXPO_CARS, SHOW_CARS } from '../impact-brands.js';
 import { EXPO, EXPO_ZONES, XP } from '../impact-motorexpo.js';
 import { SPEC as S } from './spec.js';

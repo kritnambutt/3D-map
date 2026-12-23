@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { SPEC as S } from './spec.js';
-import { kit } from '../../kit.js'; // ตัวต่อผิว: kit({ wall: [0xe8e4da, {}, 'concrete'] }) ช่องที่สามคือชื่อผิวใน src/assets/skins.js
-// ผิว ต้นไม้ ตึก และของริมทาง หยิบจาก src/assets/ (วิธีใช้ docs/assets.md) ขาดชิ้นไหนให้เพิ่มในคลัง ตัวอย่างการใช้: src/places/pool-huamark/model.js
+import { kit } from '3d-engine/kit.js'; // ตัวต่อผิว: kit({ wall: [0xe8e4da, {}, 'concrete'] }) ช่องที่สามคือชื่อผิวใน src/assets/skins.js
+// ผิว ต้นไม้ ตึก และของริมทาง หยิบจาก 3d-engine/assets/ (วิธีใช้ ../3D-engine/docs/assets.md) ขาดชิ้นไหนให้เพิ่มในคลัง ตัวอย่างการใช้: src/places/pool-huamark/model.js
 // {{NAME}}  แกนใน three.js: x = u, y = z, z = -v
 
 // ตัวโมเดลในแกนของสถานที่เอง (main.js เป็นคนวางตำแหน่งและหมุน)

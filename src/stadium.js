@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { SPEC as S } from './spec.js';
-import { Mesher } from './mesher.js';
+import { Mesher } from '3d-engine/mesher.js';
 import * as B from './bowl.js';
+import { seatGeometry } from '3d-engine/kit.js';
 const { RAD, BAY, inner, rimR, colR, rOf, dOf, dRim, zLine, soffit, zRim, archTop, inBlock, isWest, adiff } = B;
 const P = (r, th, y) => [r * Math.cos(th), y, -r * Math.sin(th)];
 const D2 = THREE.DoubleSide;
-import { skin } from './assets/skins.js';
+import { skin } from '3d-engine/assets/skins.js';
 export const COLORS = { concrete: 0xc4c1b7, fin: 0x9fb0bd, white: 0xe9e7df, soffit: 0xc9c4b6, roof: 0xc4c9cb, roofUnder: 0x8f969b, steel: 0x8b9299, seat: [0xd8533c, 0xe6b63a, 0xf0efe9, 0x4fa3cf] };
 
 function canvasTex(w, h, draw, srgb = true) { if (typeof document === 'undefined') return null; const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
@@ -137,5 +138,3 @@ export function buildStadium({ seatsData } = {}) {
   root.add(seats); root.userData = { materials: M, seats: data };
   return root;
 }
-// เก้าอี้พับ: เบาะ + พนัก หันหน้าไปทาง +x
-export function seatGeometry() { const m = new Mesher(); const box = (x0, x1, y0, y1, w, tilt = 0) => { const h = w / 2, a = [[x0, y0], [x1, y0], [x1 - tilt, y1], [x0 - tilt, y1]]; m.quad([a[3][0], a[3][1], h], [a[2][0], a[2][1], h], [a[2][0], a[2][1], -h], [a[3][0], a[3][1], -h]); m.quad([a[1][0], a[1][1], h], [a[1][0], a[1][1], -h], [a[2][0], a[2][1], -h], [a[2][0], a[2][1], h]); m.quad([a[0][0], a[0][1], -h], [a[0][0], a[0][1], h], [a[3][0], a[3][1], h], [a[3][0], a[3][1], -h]); for (const s of [1, -1]) { const q = a.map(p => [p[0], p[1], s * h]); s > 0 ? m.quad(q[0], q[1], q[2], q[3]) : m.quad(q[3], q[2], q[1], q[0]); } }; box(-.14, .24, .36, .43, .44); box(-.2, -.14, .3, .82, .44, .08); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(m.p, 3)); { const c = []; for (let i = 0; i < m.p.length; i += 3) { const y = m.p[i + 1], v = y > .5 ? 1 : y > .4 ? (m.p[i] < -.1 ? .55 : .95) : .35; c.push(v, v, v); } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); } g.computeVertexNormals(); return g; }

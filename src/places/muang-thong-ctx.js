@@ -1,9 +1,9 @@
 // กฎเฉพาะของย่านเมืองทองธานี: เขตตึกที่ปั้นแล้ว ทางด่วน รถไฟฟ้า ทางเดินลอยฟ้า สวนหน้าอารีน่า คอนโดและบ้านรอบๆ
 import * as THREE from 'three';
 import { inPoly } from '../context.js';
-import { skin, plain } from '../assets/skins.js';
-import { Mesher } from '../mesher.js';
-import { scatter } from '../assets/props.js';
+import { skin, plain } from '3d-engine/assets/skins.js';
+import { Mesher } from '3d-engine/mesher.js';
+import { scatter } from '3d-engine/assets/props.js';
 const A = 20.5 * Math.PI / 180, CA = Math.cos(A), SA = Math.sin(A);
 // ตึกทั้งย่านเอียงเท่ากัน 20.5° จึงใช้แกนเดียวกันได้: s = [u ตะวันออก, v เหนือ] ของแนวตึก
 export const site = (u, v) => [u * CA + v * SA, -u * SA + v * CA], unsite = (x, y) => [x * CA - y * SA, x * SA + y * CA];

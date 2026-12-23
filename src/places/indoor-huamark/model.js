@@ -1,8 +1,8 @@
 // อินดอร์สเตเดียม หัวหมาก: โถงกลม หลังคาพับจีบ กลีบตาข่ายรอบอาคาร และอัฒจันทร์ภายใน
 import * as THREE from 'three';
 import { SPEC as S } from './spec.js';
-import { skin } from '../../assets/skins.js';
-import { kit, canvasTex, plane, seatGroup, P, RAD, TAU, adiff } from '../../kit.js';
+import { skin } from '3d-engine/assets/skins.js';
+import { kit, canvasTex, plane, seatGroup, P, RAD, TAU, adiff } from '3d-engine/kit.js';
 const { lower: L, upper: U, cross: X, drum: D, roof: R } = S, SEG = 192, DA = TAU / SEG;
 const near = (th, list, half) => list.some(a => Math.abs(adiff(th, a * RAD)) < half * RAD);
 const tunnel = th => near(th, S.tunnels, S.tunnelHalf), vom = th => near(th, S.voms, S.vomHalf);

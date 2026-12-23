@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { buildContext } from './context.js';
 import { AREAS } from './areas.js';
-import { real } from './look/surface.js';
-import { mirrorPatch } from './look/mirror.js';
+import { real } from '3d-engine/look/surface.js';
+import { mirrorPatch } from '3d-engine/look/mirror.js';
 // เส้นไฟ: เรืองแสงตามสีที่ย้อม
 const GLOW = { key: 'glow', patch: s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance *= vColor.rgb;\n#endif'); } };
 const dress = root => root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.isMeshStandardMaterial && !m.userData.surface) real(m, null, m.userData.glow ? GLOW : m.userData.mirror ? mirrorPatch(m.userData.mirror) : undefined); }); // วัสดุที่ไม่ได้เลือกผิวก็ยังรับแสงฟ้าและแสงสะท้อน

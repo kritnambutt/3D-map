@@ -1,7 +1,7 @@
 // อิมแพ็ค อารีน่า: อัฒจันทร์รูปตัวยูสามชั้น ใต้หลังคาโค้งทางเดียว เสากลมสูงสองแถว
 import { SPEC as S } from './spec.js';
-import { structure } from '../../struct.js';
-import { seatGroup } from '../../kit.js';
+import { structure } from '3d-engine/struct.js';
+import { seatGroup } from '3d-engine/kit.js';
 import { MATS, wc } from '../impact-mats.js';
 import { FAC, at, lim as limN, locate, GATES, LOWER_AISLE, UPPER_AISLE, CUT, VH, ZONES, PORTABLE, FLOOR, VIP_SEATS, VIP_TOTAL, bowlSeats, describe, mid, layout, total } from './seating.js';
 const F = S.floor, L = S.lower, U = S.upper, Z3 = S.level3.z, Z4 = S.level4.z, BK = S.back, RAD = Math.PI / 180, TAU = Math.PI * 2;

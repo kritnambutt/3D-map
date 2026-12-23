@@ -1,5 +1,5 @@
 // อาคารจอดรถ P3: โครงเหล็กขาวเปิดโล่ง 7 ชั้น เดินขึ้นได้ทุกชั้น มีสะพานไปอารีน่า
-import { structure } from '../../struct.js';
+import { structure } from '3d-engine/struct.js';
 import { MATS } from '../impact-mats.js';
 import { R, garage, grid } from '../impact-parts.js';
 import { SPEC as S } from './spec.js';

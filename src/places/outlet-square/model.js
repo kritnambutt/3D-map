@@ -1,5 +1,5 @@
 // Outlet Square: โรงยาวชั้นเดียว ชายคาลอนมน ร้านสองฝั่งทางเดินกลาง  และ Cosmo Walk: อาคาร 2 ชั้นกรอบขาวช่องเฉียง
-import { structure } from '../../struct.js';
+import { structure } from '3d-engine/struct.js';
 import { MATS } from '../impact-mats.js';
 import { R, curtain, rowRooms, rowPlan, shopFit, tent, grid, fireStair, fireHole } from '../impact-parts.js';
 import { bridge } from '../impact-arena/model.js';

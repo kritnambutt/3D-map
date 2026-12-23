@@ -1,6 +1,6 @@
 {
   "name": "3d-map",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +10,7 @@
     "bake:impact": "node tools/bake.mjs muang-thong"
   },
   "dependencies": {
+    "3d-engine": "file:../3D-engine",
     "three": "^0.180.0"
   },
   "devDependencies": {

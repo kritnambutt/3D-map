@@ -1,8 +1,9 @@
 // คำนวณแสงฟ้าและแสงสะท้อนล่วงหน้า → data/<ย่าน>.light.bin (ต้องมี Python ที่ลง embreex numpy)
 //   node tools/bake.mjs hua-mak [python]
+import { oneThree } from '3d-engine/bundle';
 import { build } from 'esbuild'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { pathToFileURL } from 'node:url';
 const area = process.argv[2] || 'hua-mak', py = process.argv[3] || 'python3', tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bake-'));
-await build({ stdin: { contents: `export { buildArea } from './src/area.js'; export { sunDir, SUN } from './src/look/light.js'; export { LIGHT } from './src/look/surface.js'; export * as THREE from 'three';`, resolveDir: process.cwd() }, bundle: true, format: 'esm', outfile: tmp + '/s.mjs', loader: { '.json': 'json', '.webp': 'empty', '.bin': 'empty' }, define: { 'globalThis.__BAKE__': 'true' } });
+await build({ stdin: { contents: `export { buildArea } from './src/area.js'; export { sunDir, SUN } from '3d-engine/look/light.js'; export { LIGHT } from '3d-engine/look/surface.js'; export * as THREE from 'three';`, resolveDir: process.cwd() }, bundle: true, plugins: [oneThree], format: 'esm', outfile: tmp + '/s.mjs', loader: { '.json': 'json', '.webp': 'empty', '.bin': 'empty' }, define: { 'globalThis.__BAKE__': 'true' } });
 const { buildArea, sunDir, SUN, THREE } = await import(pathToFileURL(tmp + '/s.mjs')); const { root, lamps } = buildArea(area); root.updateMatrixWorld(true);
 const X = JSON.parse(fs.readFileSync(`data/${area}.extra.json`)); let n = 0; const tri = [], col = []; const v = new THREE.Vector3(), im = new THREE.Matrix4(), c = new THREE.Color(), chunks = [];
 root.traverse(o => { if (!o.isMesh || o.userData.noBake) return; const g = o.geometry, p = g.attributes.position, ix = g.index, N = ix ? ix.count : p.count, mats = Array.isArray(o.material) ? o.material : [o.material], groups = Array.isArray(o.material) ? g.groups : [{ start: 0, count: N, materialIndex: 0 }];

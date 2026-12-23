@@ -1,6 +1,6 @@
 // ห้องในโถงของ 3 สถานที่หัวหมาก: ห้องน้ำ ร้านค้า ห้องนักกีฬา  รายการเดียวใช้ทั้งปั้นห้อง เดินชน และวาดแปลน
 // ยังไม่พบแปลนอาคารจริงของทั้งสามที่ ตำแหน่งและขนาดห้องจึงเป็นการประมาณทั้งหมด (b: 'estimate')
-import { structure } from '../struct.js';
+import { structure } from '3d-engine/struct.js';
 import { MATS, wc } from './impact-mats.js';
 import { SPEC as S } from '../spec.js';
 import { SPEC as I } from './indoor-huamark/spec.js';

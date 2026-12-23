@@ -1,8 +1,8 @@
 // อาคารและลานรอบๆ ในศูนย์กีฬาหัวหมากที่ไม่ใช่จุดเข้าไปดูข้างใน (ระดับรายละเอียดปานกลาง)
 import * as THREE from 'three';
 import X from '../../data/hua-mak.extra.json';
-import { skin } from '../assets/skins.js';
-import { kit, canvasTex, RAD } from '../kit.js';
+import { skin } from '3d-engine/assets/skins.js';
+import { kit, canvasTex, RAD } from '3d-engine/kit.js';
 const mid = p => [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length];
 const grow = (p, k) => { const [x, y] = mid(p); return p.map(q => { const l = Math.hypot(q[0] - x, q[1] - y); return [x + (q[0] - x) * (l + k) / l, y + (q[1] - y) * (l + k) / l]; }); };
 export const REPLACED = [191924853, 28503954, 1232602731]; // อาคารจาก OSM ที่มีโมเดลละเอียดแทนแล้ว

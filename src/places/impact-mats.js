@@ -1,4 +1,4 @@
-import { mirrorPatch } from '../look/mirror.js';
+import { mirrorPatch } from '3d-engine/look/mirror.js';
 // วัสดุที่ตึกในอิมแพ็คใช้ร่วมกัน (สีดูจาก Street View ผิวจากคลัง src/assets/skins.js)
 export const MATS = () => ({
   floor: [0x9fa09b, { roughness: .32 }, 'terrazzo', { stain: .7 }], conc: [0xb5b2a8, {}, 'concrete'], tan: [0xb9a88c, {}, 'concrete', { streak: .8 }], colc: [0xc9c7c1, { roughness: .55 }, 'concrete', { streak: .25, macro: .15, stain: 0, vary: .3 }],
