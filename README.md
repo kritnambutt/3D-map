@@ -37,14 +37,29 @@ Buildings with a medium level of detail: the athletes' dormitory, velodrome, ind
 
 The code on GitHub does not include `dist/`, so build it once first. You need Node.js 20 or later and [pnpm](https://pnpm.io/installation). If you don't have pnpm, run `npm install -g pnpm` once.
 
-The shared assets (surfaces, trees, buildings, cars, and lighting) live in a separate repository, [3D-engine](https://github.com/kritnambutt/3D-engine). Keep the two folders side by side:
+The shared assets (surfaces, trees, buildings, cars, and lighting) live in a separate repository, [3D-engine](https://github.com/kritnambutt/3D-engine). `pnpm install` downloads it from GitHub at the version pinned in `package.json`, so you only clone this repository:
 
 ```
-git clone https://github.com/kritnambutt/3D-engine
 git clone https://github.com/kritnambutt/3D-map
-cd 3D-engine && pnpm install
-cd ../3D-map && pnpm install && pnpm run build
+cd 3D-map && pnpm install && pnpm run build
 ```
+
+To move to another engine version, run this and commit `package.json` and `pnpm-lock.yaml`:
+
+```
+pnpm add github:kritnambutt/3D-engine#<commit>
+```
+
+To edit the engine and see the change here before releasing it, clone it next to this folder and link it:
+
+```
+git clone https://github.com/kritnambutt/3D-engine ../3D-engine
+(cd ../3D-engine && pnpm install)
+pnpm link ../3D-engine     # use the local folder
+pnpm unlink 3d-engine      # go back to the pinned version
+```
+
+Linking adds an `overrides` entry to `pnpm-workspace.yaml`. Unlink before you commit.
 
 Then double-click `dist/index.html`. It works on phones and computers and needs no server. Click a pin to choose a place.
 
@@ -91,12 +106,16 @@ The drone always moves forward horizontally. Its height changes only with the up
 | `src/minimap.js` | The minimap for walking and flying. `whereIn` tells which floor, room, and zone you are in |
 | `src/landing.js`, `data/map/` | The opening map, where a place must be chosen from the list first. Rebuild the area images with `node tools/landing.cjs` |
 | `src/pad.js` | On-screen joystick and buttons |
-| `../3D-engine/` | The shared library, in its own repository: assets, textures, vehicles, lighting, and the multi-floor building kit. Imported as `3d-engine/...` |
+| `3d-engine` (package) | The shared library, in its own repository: assets, textures, vehicles, lighting, and the multi-floor building kit. Imported as `3d-engine/...` |
 | `data/<area>.light.bin` | Precomputed sky light and bounce light |
 | `data/<area>.osm.json` | Building and road outlines from OpenStreetMap |
 | `data/hua-mak.extra.json` | Extra outlines measured from aerial images |
 | `plans/` | Survey notes and dimensions of each place |
 | `refs/` | Boards comparing real photos with the models (local only) |
+
+## Deployment
+
+The site runs at https://3d-map.yoplayground.com. Every push to `main` is deployed to the Raspberry Pi by GitHub Actions. See [deploy/README.md](deploy/README.md).
 
 ### Tests
 

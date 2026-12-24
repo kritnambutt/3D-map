@@ -1,0 +1,7 @@
+.git
+node_modules
+dist
+refs
+.transfer
+.claude
+export/**/*.glb

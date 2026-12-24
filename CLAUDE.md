@@ -18,7 +18,7 @@
 | `src/places/<slug>/spec.js` | ตัวเลขทั้งหมดและที่มา |
 | `src/places/<slug>/model.js` | รูปทรง พื้นที่เดิน จุดชม |
 | `src/places.js` | หมุดทั้งหมดบนแผนที่ |
-| `../3D-engine/` | คลังกลางที่แผนที่และเกมใช้ร่วมกัน อยู่คนละ repo: ผิว ต้นไม้ ตึก ของริมทาง บูธ รถ แสง และตัวก่ออาคาร เรียกด้วย `3d-engine/...` (วิธีใช้ `../3D-engine/docs/assets.md`) |
+| `3d-engine` (แพ็กเกจ) | คลังกลางที่แผนที่และเกมใช้ร่วมกัน อยู่คนละ repo (`../3D-engine` เมื่อ link): ผิว ต้นไม้ ตึก ของริมทาง บูธ รถ แสง และตัวก่ออาคาร เรียกด้วย `3d-engine/...` (วิธีใช้ `../3D-engine/docs/assets.md`) |
 | `src/places/impact-brands.js` | หน้าตาบูธและรายชื่อรถของแต่ละยี่ห้อ |
 | `src/areas.js` | รายชื่อย่าน (ผัง OSM แสง กฎเฉพาะของย่าน สถานที่) |
 | `src/places/<ย่าน>-ctx.js` | กฎเฉพาะของย่าน: เขตห้ามวางของ สวน เกาะกลางถนน |
@@ -48,5 +48,8 @@
 - ผู้ใช้เปิดจากมือถือด้วย ทุกโหมดต้องใช้ได้ทั้งนิ้วและคีย์บอร์ด
 - `README.md` เขียนเป็นภาษาอังกฤษเสมอ ชื่อปุ่มในเว็บใส่ภาษาไทยไว้ได้
 
+## Deploy
+push เข้า `main` แล้ว GitHub Actions อัปเดต https://3d-map.yoplayground.com บน Raspberry Pi เอง ห้ามใส่ trigger `pull_request` ใน workflow (repo สาธารณะ) ดู `deploy/README.md`
+
 ## คำสั่ง
-ใช้ pnpm ไม่ใช้ npm (ไม่สร้าง `package-lock.json` และ `3d-engine` ต้องเป็น `link:` ไม่ใช่ `file:`) · `pnpm install` ครั้งแรก ทั้งใน `../3D-engine` และที่นี่ (สองโฟลเดอร์ต้องอยู่ข้างกัน) · `node tools/bake.mjs <ย่าน> <python>` คำนวณแสง (Python ต้องมี `embreex numpy` ราว 4 นาที) · `pnpm run build` สร้างเว็บ · `pnpm start` เปิดที่ localhost:5173 · `node tools/check-place.mjs <slug> survey|model|done` ตรวจแต่ละขั้น · `node tools/check-plan.mjs` ตรวจว่าทุกจุดในแปลนยืนได้
+ใช้ pnpm ไม่ใช้ npm (ไม่สร้าง `package-lock.json`) · `3d-engine` ติดตั้งจาก GitHub ตามเวอร์ชันที่ปักไว้ เปลี่ยนเวอร์ชันด้วย `pnpm add github:kritnambutt/3D-engine#<commit>` · จะแก้คลัง: clone ไว้ที่ `../3D-engine` แล้ว `pnpm link ../3D-engine` เสร็จแล้ว `pnpm unlink 3d-engine` ก่อน commit (push คลังก่อน แล้วปัก commit ใหม่ที่นี่ เว็บจริงจึงได้ของใหม่) · `pnpm install` ครั้งแรก · `node tools/bake.mjs <ย่าน> <python>` คำนวณแสง (Python ต้องมี `embreex numpy` ราว 4 นาที) · `pnpm run build` สร้างเว็บ · `pnpm start` เปิดที่ localhost:5173 · `node tools/check-place.mjs <slug> survey|model|done` ตรวจแต่ละขั้น · `node tools/check-plan.mjs` ตรวจว่าทุกจุดในแปลนยืนได้

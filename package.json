@@ -11,7 +11,7 @@
     "bake:impact": "node tools/bake.mjs muang-thong"
   },
   "dependencies": {
-    "3d-engine": "link:../3D-engine",
+    "3d-engine": "github:kritnambutt/3D-engine#e4f30c9b30f5c8f628e16a928d37a662d899482a",
     "three": "^0.180.0"
   },
   "devDependencies": {
