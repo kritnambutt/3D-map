@@ -2,7 +2,7 @@
 
 A 3D map of real places in Thailand that runs in the browser. Pick a place, walk around inside it, or fly through it with a drone.
 
-v0.7.3 covers two areas. The app opens on a map: choose an area from the list first, then the building or spot you want to enter. The app's interface is in Thai, so this README gives the Thai button names in brackets where they help.
+v0.7.4 covers two areas. The app opens on a map: choose an area from the list first, then the building or spot you want to enter. The app's interface is in Thai, so this README gives the Thai button names in brackets where they help.
 
 ## Rajamangala National Stadium and surroundings (Hua Mak, Bangkok)
 
@@ -47,7 +47,7 @@ cd 3D-map && pnpm install && pnpm run build
 To move to another engine version, run this and commit `package.json` and `pnpm-lock.yaml`:
 
 ```
-pnpm add github:kritnambutt/3D-engine#<commit>
+pnpm add github:kritnambutt/3D-engine#v<version>
 ```
 
 To edit the engine and see the change here before releasing it, clone it next to this folder and link it:

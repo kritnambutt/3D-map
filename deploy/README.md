@@ -37,5 +37,5 @@ A pull request from a stranger must never run on the Pi.
 The engine version is pinned, so a push to `3D-engine` changes nothing here until you move the pin and push:
 
 ```
-pnpm add github:kritnambutt/3D-engine#<commit>
+pnpm add github:kritnambutt/3D-engine#v<version>
 ```

@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       3d-engine:
-        specifier: github:kritnambutt/3D-engine#e4f30c9b30f5c8f628e16a928d37a662d899482a
-        version: https://codeload.github.com/kritnambutt/3D-engine/tar.gz/e4f30c9b30f5c8f628e16a928d37a662d899482a(three@0.180.0)
+        specifier: github:kritnambutt/3D-engine#v0.5.0
+        version: https://codeload.github.com/kritnambutt/3D-engine/tar.gz/45ce16b6c1dfb35660ffd8d1d38819ab193cde26(three@0.180.0)
       three:
         specifier: ^0.180.0
         version: 0.180.0
@@ -198,9 +198,9 @@ importers:
 
 packages:
 
-  3d-engine@https://codeload.github.com/kritnambutt/3D-engine/tar.gz/e4f30c9b30f5c8f628e16a928d37a662d899482a:
-    resolution: {gitHosted: true, integrity: sha512-VSjYvRceJ5qfVrB1Hd+tHBtzTUmTjSutfJHm6uGXaJmAL8CKlAKtof1y68rEcIheFApPRndlQxPeIivNxJqF5g==, tarball: https://codeload.github.com/kritnambutt/3D-engine/tar.gz/e4f30c9b30f5c8f628e16a928d37a662d899482a}
-    version: 0.4.0
+  3d-engine@https://codeload.github.com/kritnambutt/3D-engine/tar.gz/45ce16b6c1dfb35660ffd8d1d38819ab193cde26:
+    resolution: {gitHosted: true, integrity: sha512-WOqEhGVvZNjmk8IxWSImfKp6FkhXkgAC6lrB4WEtFbTQI0ufFzjVjLLkVOFXEVvKEpGrG4b5Sfjt5tbIxAQdhw==, tarball: https://codeload.github.com/kritnambutt/3D-engine/tar.gz/45ce16b6c1dfb35660ffd8d1d38819ab193cde26}
+    version: 0.5.0
     peerDependencies:
       three: ^0.180.0
 
@@ -370,7 +370,7 @@ packages:
 
 snapshots:
 
-  3d-engine@https://codeload.github.com/kritnambutt/3D-engine/tar.gz/e4f30c9b30f5c8f628e16a928d37a662d899482a(three@0.180.0):
+  3d-engine@https://codeload.github.com/kritnambutt/3D-engine/tar.gz/45ce16b6c1dfb35660ffd8d1d38819ab193cde26(three@0.180.0):
     dependencies:
       esbuild: 0.25.12
       three: 0.180.0
