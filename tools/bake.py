@@ -50,6 +50,13 @@ if __name__ == '__main__':
     with Pool(4, init) as p:
         A = np.stack(p.map(sky, range(len(GA[2])), 4)); np.save(D + '/A.npy', A); print('ฟ้า', A.shape, 'เฉลี่ย', A[..., 0].mean(), flush=True)
         for i in range(2): B = np.stack(p.map(bounce, [(k, i) for k in range(len(GB[2]))], 4)); np.save(D + '/B.npy', B); print('สะท้อน', i + 1, B[..., :3].mean((0, 1, 2)), B[..., 3].max(), flush=True)
+    if J.get('fill'):  # ช่องที่อยู่ในเนื้ออาคารมืดสนิท ยืมค่าจากช่องข้างๆ ผนังบางจะไม่เป็นปื้นดำ
+        ok = (A[..., 0] > .02) | (B.sum(-1) > .05)
+        for _ in range(3):
+            n = np.zeros(ok.shape, np.float32); sa, sb = np.zeros_like(A), np.zeros_like(B)
+            for ax in range(3):
+                for s in (1, -1): m = np.roll(ok, s, ax); n += m; sa += np.roll(A, s, ax) * m[..., None]; sb += np.roll(B, s, ax) * m[..., None]
+            f = ~ok & (n > 0); A[f] = sa[f] / n[f][:, None]; B[f] = sb[f] / n[f][:, None]; ok = ok | f
     a = np.concatenate([A[..., :1], A[..., 1:] * .5 + .5], -1); b = np.sqrt(np.clip(B / np.array([2, 2, 2, 4]), 0, 1)); q = lambda v: np.clip(np.round(v * 255), 0, 255).astype(np.uint8)
     enc = lambda V: b''.join(np.diff(V[..., c].ravel().astype(np.int16), prepend=0).astype(np.uint8).tobytes() for c in range(4)); qa, qb = q(a) & 0xFE, q(b) & 0xFE
     H = json.dumps({'a': [len(GA[0]), len(GA[1]), len(GA[2])], 'b': [len(GB[0]), len(GB[1]), len(GB[2])], 'min': [float(LO[0]), float(LO[1] - STEP_A / 2), float(LO[2])], 'size': [float(len(g) * STEP_A) for g in GA]}).encode(); H += b' ' * (-len(H) % 4)

@@ -14,14 +14,14 @@
 | `refs/<slug>/survey-board.jpg` | กระดานรวมภาพสำรวจ |
 | `refs/<slug>/compare-board.jpg` | ภาพจริงเทียบโมเดล |
 | `data/<ย่าน>.osm.json` | ผังตึกและถนนของย่าน |
-| `data/<ย่าน>.light.bin` | แสงที่คำนวณไว้ล่วงหน้า สร้างด้วย `tools/bake.mjs` ไม่แก้ด้วยมือ |
+| `data/<ย่าน>.light.bin` | แสงที่คำนวณไว้ล่วงหน้า สร้างด้วย `tools/bake.mjs` ไม่แก้ด้วยมือ ย่านยาวแยกรายสถานที่เป็น `<ย่าน>.<slug>.light.bin` (กรอบอยู่ใน `extra.json` ช่อง `lightZones`) build คัดลอกไป `dist/map/` แล้วเว็บโหลดเมื่อเข้าใกล้ จึงไม่กินโควตาของ `index.html` |
 | `src/places/<slug>/spec.js` | ตัวเลขทั้งหมดและที่มา |
 | `src/places/<slug>/model.js` | รูปทรง พื้นที่เดิน จุดชม |
 | `src/places.js` | หมุดทั้งหมดบนแผนที่ |
 | `3d-engine` (แพ็กเกจ) | คลังกลางที่แผนที่และเกมใช้ร่วมกัน อยู่คนละ repo (`../3D-engine` เมื่อ link): ผิว ต้นไม้ ตึก ของริมทาง บูธ รถ แสง และตัวก่ออาคาร เรียกด้วย `3d-engine/...` (วิธีใช้ `../3D-engine/docs/assets.md`) |
 | `src/places/impact-brands.js` | หน้าตาบูธและรายชื่อรถของแต่ละยี่ห้อ |
 | `src/areas.js` | รายชื่อย่าน (ผัง OSM แสง กฎเฉพาะของย่าน สถานที่) |
-| `src/places/<ย่าน>-ctx.js` | กฎเฉพาะของย่าน: เขตห้ามวางของ สวน เกาะกลางถนน |
+| `src/places/<ย่าน>-ctx.js` | กฎเฉพาะของย่าน: เขตห้ามวางของ สวน เกาะกลางถนน แม่น้ำ (`wet` = เดินลงไม่ได้) |
 | `src/area.js` | ประกอบทั้งย่าน ใช้ทั้งในเว็บและตอนคำนวณแสง |
 | `docs/` | ขั้นตอนทำงาน |
 | `export/<slug>*.glb` | ไฟล์สำหรับ Blender หรือเกม |
@@ -44,7 +44,7 @@
 - ในงานแสดงไม่ต้องมีคน แต่ของต้องขยับได้: ธง ป้ายผ้า ใบไม้ ใช้ `cloth`/`sway` จาก `3d-engine/assets/wind.js` กล้องตอนเดินและวิ่งต้องนิ่ง ไม่โยก
 - แตะรถในงาน = เปิดหรือปิดประตูเท่านั้น ไม่มีการ์ดหรือปุ่มอื่น
 - รถทุกคันสร้างจาก `3d-engine/vehicles/` ห้ามปั้นเฉพาะเปลือกนอก ขนาดรถใส่ที่มา `b: 's'` หรือ `'e'` (ประมาณ) ใน `models.js`
-- `dist/index.html` ห้ามเกิน 16.77 MB (ตอนนี้ 16.3)
+- `dist/index.html` ห้ามเกิน 16.77 MB (ตอนนี้ 16.6 เหลือที่ราว 0.2 ย่านใหม่ให้เก็บแสงแบบ `lightZones`)
 - ผู้ใช้เปิดจากมือถือด้วย ทุกโหมดต้องใช้ได้ทั้งนิ้วและคีย์บอร์ด
 - `README.md` เขียนเป็นภาษาอังกฤษเสมอ ชื่อปุ่มในเว็บใส่ภาษาไทยไว้ได้
 
@@ -52,4 +52,4 @@
 push เข้า `main` แล้ว GitHub Actions อัปเดต https://3d-map.yoplayground.com บน Raspberry Pi เอง ห้ามใส่ trigger `pull_request` ใน workflow (repo สาธารณะ) ดู `deploy/README.md`
 
 ## คำสั่ง
-ใช้ pnpm ไม่ใช้ npm (ไม่สร้าง `package-lock.json`) · `3d-engine` ติดตั้งจาก GitHub ตามเวอร์ชันที่ปักไว้ เปลี่ยนเวอร์ชันด้วย `pnpm add github:kritnambutt/3D-engine#v<version>` · จะแก้คลัง: clone ไว้ที่ `../3D-engine` แล้ว `pnpm link ../3D-engine` เสร็จแล้ว `pnpm unlink 3d-engine` ก่อน commit (push คลังก่อน พร้อม tag เวอร์ชัน แล้วปัก tag ใหม่ที่นี่ เว็บจริงจึงได้ของใหม่) · `pnpm install` ครั้งแรก · `node tools/bake.mjs <ย่าน> <python>` คำนวณแสง (Python ต้องมี `embreex numpy` ราว 4 นาที) · `pnpm run build` สร้างเว็บ · `pnpm start` เปิดที่ localhost:5173 · `node tools/check-place.mjs <slug> survey|model|done` ตรวจแต่ละขั้น · `node tools/check-plan.mjs` ตรวจว่าทุกจุดในแปลนยืนได้
+ใช้ pnpm ไม่ใช้ npm (ไม่สร้าง `package-lock.json`) · `3d-engine` ติดตั้งจาก GitHub ตามเวอร์ชันที่ปักไว้ เปลี่ยนเวอร์ชันด้วย `pnpm add github:kritnambutt/3D-engine#v<version>` · จะแก้คลัง: clone ไว้ที่ `../3D-engine` แล้ว `pnpm link ../3D-engine` เสร็จแล้ว `pnpm unlink 3d-engine` ก่อน commit (push คลังก่อน พร้อม tag เวอร์ชัน แล้วปัก tag ใหม่ที่นี่ เว็บจริงจึงได้ของใหม่) · `pnpm install` ครั้งแรก · `node tools/bake.mjs <ย่าน> <python> [slug]` คำนวณแสง (Python ต้องมี `embreex numpy` ราว 4 นาที) · `pnpm run build` สร้างเว็บ · `pnpm start` เปิดที่ localhost:5173 · `node tools/check-place.mjs <slug> survey|model|done` ตรวจแต่ละขั้น · `node tools/check-plan.mjs` ตรวจว่าทุกจุดในแปลนยืนได้
