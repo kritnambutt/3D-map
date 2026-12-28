@@ -86,4 +86,7 @@ export const SPOTS = [
   { id: 'ubosot', name: 'ในพระอุโบสถ', mode: 'walk', inside: true, uv: [-53, 97.3, 1.7], to: [-71, 97.3, 4.2] },
   { id: 'yaksha', name: 'ยักษ์วัดแจ้ง', mode: 'walk', uv: [-7.4, 79, 0], to: [-7.4, 92, 4] },
   { id: 'river', name: 'บินจากกลางแม่น้ำ', mode: 'drone', uv: [185, 40, 24], to: [0, 0, 24] },
+  { id: 'terrace', name: 'ฝั่งท่าเตียน ลานริมน้ำ', mode: 'walk', uv: [273.6, 24.4, 0], to: [0, 0, 48] },
+  { id: 'lane', name: 'ฝั่งท่าเตียน ซอยร้านค้า', mode: 'walk', uv: [305.1, 32.7, 0], to: [0, 6, 40] },
+  { id: 'sky', name: 'มุมสูงเหนือแม่น้ำ', mode: 'drone', uv: [330, -170, 120], to: [0, 10, 62] },
 ];
