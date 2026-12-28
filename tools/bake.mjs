@@ -1,5 +1,6 @@
 // คำนวณแสงฟ้าและแสงสะท้อนล่วงหน้า → data/<ย่าน>.light.bin (ต้องมี Python ที่ลง embreex numpy)
 //   node tools/bake.mjs hua-mak [python]
+//   ย่านที่มี lightZones ใน extra.json ได้ไฟล์แยกรายสถานที่ data/<ย่าน>.<สถานที่>.light.bin   ทำทีละที่: node tools/bake.mjs chao-phraya python3 wat-arun
 import { oneThree } from '3d-engine/bundle';
 import { build } from 'esbuild'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { pathToFileURL } from 'node:url';
 const area = process.argv[2] || 'hua-mak', py = process.argv[3] || 'python3', tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bake-'));
@@ -13,5 +14,6 @@ root.traverse(o => { if (!o.isMesh || o.userData.noBake) return; const g = o.geo
       for (let t = 0; t < T; t++) { for (let k = 0; k < 3; k++) { const q = gr.start + t * 3 + k, id = ix ? ix.getX(q) : q; v.fromBufferAttribute(p, id).applyMatrix4(im); P.set([v.x, v.y, v.z], (i * T + t) * 9 + k * 3); } K.set([Math.min(.92, alb.r * c.r), Math.min(.92, alb.g * c.g), Math.min(.92, alb.b * c.b), kind], (i * T + t) * 4); } }
     tri.push(Buffer.from(P.buffer)); col.push(Buffer.from(K.buffer)); n += inst * T; } });
 fs.writeFileSync(tmp + '/tri.f32', Buffer.concat(tri)); fs.writeFileSync(tmp + '/col.f32', Buffer.concat(col));
-fs.writeFileSync(tmp + '/job.json', JSON.stringify({ sun: sunDir().toArray(), sunE: SUN.E, lamps, ...(X.lightStep ? { step: X.lightStep } : {}), box: X.lightBox || [[-175, .8, -365], [265, 62.8, 170]], out: `data/${area}.light.bin` })); console.log('สามเหลี่ยม', n);
-const r = spawnSync(py, ['tools/bake.py', tmp], { stdio: 'inherit' }); fs.rmSync(tmp, { recursive: true }); process.exit(r.status);
+console.log('สามเหลี่ยม', n); const only = process.argv[4], jobs = X.lightZones ? Object.entries(X.lightZones).filter(([k]) => !only || k === only).map(([k, q]) => ({ step: q.step, box: q.box, fill: true, voids: q.voids || [], out: `data/${area}.${k}.light.bin` })) : [{ ...(X.lightStep ? { step: X.lightStep } : {}), box: X.lightBox || [[-175, .8, -365], [265, 62.8, 170]], out: `data/${area}.light.bin` }]; let status = 0;
+for (const j of jobs) { fs.writeFileSync(tmp + '/job.json', JSON.stringify({ sun: sunDir().toArray(), sunE: SUN.E, lamps, ...j })); status ||= spawnSync(py, ['tools/bake.py', tmp], { stdio: 'inherit' }).status; }
+fs.rmSync(tmp, { recursive: true }); process.exit(status);

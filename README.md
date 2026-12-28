@@ -2,7 +2,7 @@
 
 A 3D map of real places in Thailand that runs in the browser. Pick a place, walk around inside it, or fly through it with a drone.
 
-v0.7.4 covers two areas. The app opens on a map: choose an area from the list first, then the building or spot you want to enter. The app's interface is in Thai, so this README gives the Thai button names in brackets where they help.
+v0.8.0 covers three areas. The app opens on a map: choose an area from the list first, then the building or spot you want to enter. The app's interface is in Thai, so this README gives the Thai button names in brackets where they help.
 
 ## Rajamangala National Stadium and surroundings (Hua Mak, Bangkok)
 
@@ -23,7 +23,15 @@ Buildings with a medium level of detail: the athletes' dormitory, velodrome, ind
 7. **Outlet Square and Cosmo Walk**
 8. **P3 parking building and P5 parking lot**
 
-**Floor plans** (แปลน): every place in both areas has a plan for each floor, showing rooms, toilets, fire stairs, escalators, and entrances. Tap a room to go and stand there. Dashed outlines mark estimates. Halls that host events have buttons to switch the event layout.
+## Chao Phraya riverside (Rama VIII Bridge to Khlong San, Bangkok)
+
+About 5.5 km of the river with both banks, other bridges, the Gold Line, piers, and boats.
+
+1. **Wat Arun**: the central prang with its four corner prangs and mondops, walkable up to the second terrace, plus the ordination hall and its cloister, the giants' gate, the riverside pavilions, and the pier
+2. **Rama VIII Bridge**: the inverted-Y pylon with all 84 stay cables. Walk up from the stair towers onto the footpaths, or stroll through the park below
+3. **ICONSIAM**: the mall with its lens-shaped roof, the glass wall along the river, both residential towers, ICS, and the river park. Three floors inside can be walked
+
+**Floor plans** (แปลน): every place in all areas has a plan for each floor, showing rooms, toilets, fire stairs, escalators, and entrances. Tap a room to go and stand there. Dashed outlines mark estimates. Halls that host events have buttons to switch the event layout.
 
 **Walking into an event**: tap an event name, such as Motor Expo 2026 or บ้านและสวนแฟร์ (Baan Lae Suan Fair), to go straight into the hall. What is inside changes with the event. If you are already standing in the hall, you stay where you are and only the event changes.
 
@@ -82,11 +90,11 @@ The drone always moves forward horizontally. Its height changes only with the up
 
 ## Files
 
-`<slug>` is the name of a place, such as `impact-arena`. `<area>` is `hua-mak` or `muang-thong`.
+`<slug>` is the name of a place, such as `impact-arena`. `<area>` is `hua-mak`, `muang-thong`, or `chao-phraya`.
 
 | Path | What it is |
 |---|---|
-| `dist/index.html` + `dist/map/` | The finished web page. Keep the two together (`map/` holds the images for the opening map) |
+| `dist/index.html` + `dist/map/` | The finished web page. Keep the two together (`map/` holds the images for the opening map and the light files of the riverside) |
 | `export/*.glb` | A model of each place for Blender or a game engine (seats use the EXT_mesh_gpu_instancing extension) |
 | `export/seats.json` | Rajamangala seating: 51,437 seats with zone, row, number, and coordinates |
 | `export/arena-seats.json` | The two IMPACT Arena seating layouts: zones, counts, rows, entrances, and coordinates for every seat, ready for a future booking system. Rebuild with `node tools/arena-seats.mjs` |
@@ -107,8 +115,9 @@ The drone always moves forward horizontally. Its height changes only with the up
 | `src/landing.js`, `data/map/` | The opening map, where a place must be chosen from the list first. Rebuild the area images with `node tools/landing.cjs` |
 | `src/pad.js` | On-screen joystick and buttons |
 | `3d-engine` (package) | The shared library, in its own repository: assets, textures, vehicles, lighting, and the multi-floor building kit. Imported as `3d-engine/...` |
-| `data/<area>.light.bin` | Precomputed sky light and bounce light |
-| `data/<area>.osm.json` | Building and road outlines from OpenStreetMap |
+| `src/places/chao-phraya-ctx.js`, `src/places/river-parts.js` | The river, banks, other bridges, boats, and far city, and the Thai temple parts shared along the river |
+| `data/<area>.light.bin` | Precomputed sky light and bounce light. The riverside is too long for one file, so it has one per place (`<area>.<slug>.light.bin`), loaded when you get close |
+| `data/<area>.osm.json` | Building and road outlines from OpenStreetMap. The riverside file is packed; `src/osm-pack.js` unpacks it |
 | `data/hua-mak.extra.json` | Extra outlines measured from aerial images |
 | `plans/` | Survey notes and dimensions of each place |
 | `refs/` | Boards comparing real photos with the models (local only) |
@@ -134,7 +143,7 @@ The site runs at https://3d-map.yoplayground.com. Every push to `main` is deploy
 
 Run `pnpm install`, then `pnpm run build`. For the GLB files, run `node tools/export.mjs [slug ...]`, which needs Playwright. Assets and cars are exported from 3D-engine.
 
-After moving or adding a building, recompute the light before building: `node tools/bake.mjs <area> <python>`. Python needs `embreex` and `numpy`, and it takes about 4 minutes. Otherwise the soft shadows and bounce light stay in the old positions.
+After moving or adding a building, recompute the light before building: `node tools/bake.mjs <area> <python>`. For one place on the riverside, add its slug: `node tools/bake.mjs chao-phraya <python> wat-arun`. Python needs `embreex` and `numpy`, and it takes about 4 minutes. Otherwise the soft shadows and bounce light stay in the old positions.
 
 ## Accuracy
 
@@ -164,7 +173,16 @@ After moving or adding a building, recompute the light before building: `node to
 - Swimming pool: the 50 × 25 m, 10-lane competition pool comes from a plan in a 2023 news report. The pool position, number of seating rows (2,620 seats, while the news report says 3,000), and diving pool size are estimates.
 - The wings of the athletes' dormitory are arranged approximately.
 
-### Both areas
+### Chao Phraya riverside
+
+- Outlines of the river, roads, and buildings were traced from OpenStreetMap map images, to about ±1 m. Parts of the area have no traced buildings and are filled with random boxes.
+- Wat Arun's height does not match the official figure. The model's prang is 57.5 m above the courtyard. Three photos, fitted to the positions of the corner prangs and mondops in OSM, give 55.4, 56.6 and 58.5 m separately. The official height is 81.85 m, and Wikipedia reports sources from 66.8 to 86 m without saying how they were measured. None of these fit the real width of the base.
+- Rama VIII Bridge: total length, main span, pylon height, deck width, and number of cables come from published figures. The pylon's shape was measured from photos. Deck levels, piers on land, and the stair towers are estimates.
+- ICONSIAM: tower heights and the riverside glass wall come from published figures. The mall's height (72 m, 93 m at the top of the roof) was measured from one river photo, to about ±3 m. The depth of the gold recesses on the towers is an estimate. The interior is entirely our own arrangement in the style of the real atrium, and shop names are generic.
+- Interiors of the temple halls are estimates. The other temples, the palace, and the other bridges are simplified shapes with estimated heights.
+- Street View was checked in only one direction at each point used. See section 2 of the survey notes.
+
+### All areas
 
 - Most surrounding building heights are estimated from the building type. Their appearance is chosen from the OSM type and does not copy each real facade.
 - Trees, cars, lamp posts, signs, and food stalls are placed by rule, not at their real individual positions.
@@ -177,6 +195,7 @@ After moving or adding a building, recompute the light before building: `node to
 - **Opening map satellite image**: contains modified Copernicus Sentinel data 2025
 - **Surface textures**: [Meshy free texture library](https://www.meshy.ai/textures), sourced from ambientCG and others, CC0 1.0
 - **Building and road outlines**: © OpenStreetMap contributors (ODbL 1.0)
+- **Riverside reference photos**, used only to measure and compare: "Wat Arun from Chao Phraya River" by Diliff (CC BY-SA 3.0), "Bangkok - Rama VIII Bridge at sunrise Jan 2024" by Dominic Nelson (CC BY-SA 4.0), and "Approaching Iconsiam from Chao Phraya River, Bangkok" by Slyronit (CC BY-SA 4.0), all from Wikimedia Commons
 - **Reference photos**: Wikimedia Commons, credited in `refs/compare-board.jpg`, plus "Outside view of Hua Mak Indoor Stadium (2026)", "Indoor Stadium Huamark on July 2, 2023", and "Dormitory in Sports Authority of Thailand Complex Bangkok (2026)"
 - **Facility guides, plans, and booth layouts**: impact.co.th, autolifethailand.tv, baanlaesuan.com, and thaifex-anuga.com, used only to read sizes and positions
 - **Vehicle structure and field names**: based on [Vehicle Fundamentals](https://vehicle-fundamentals.prototypeeverything.com/) (code under MIT-0). All geometry here is our own
