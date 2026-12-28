@@ -37,6 +37,12 @@ About 5.5 km of the river with both banks, other bridges, the Gold Line, piers, 
 
 **Cars you can open** (Motor Expo 2026 and Motor Show 2026): 202 car models and 6 motorcycle shapes. Each car is built from the inside out: frame, suspension, engine or motors, battery, axles, and cabin first, then a body skin that can be swapped. Tap a car to open its doors, and tap it again to close them. To see the skeleton or change the skin, use the library page in [3D-engine](https://github.com/kritnambutt/3D-engine). There are no people in the halls.
 
+**Night** (กลางคืน): every area lights up: windows, street and car park lamps, moving headlights, floodlit landmarks, and reflections on the river. New places get this automatically.
+
+**Night shows** (ดูโชว์กลางคืน): Wat Arun, Rama VIII Bridge, and ICONSIAM each have three shows: Vijit Chao Phraya, New Year fireworks, and a golden show for King Rama X. They use fireworks, drones, light beams, and a waterfall of sparks from the bridge. Tap a show in the place's panel to start it, เปลี่ยนมุม to move to the next viewpoint, and หยุด to stop.
+
+**Tha Tien lane**: across the river from Wat Arun is a lane of shops with lit signs and a riverside deck, with the prang straight ahead.
+
 **Movement**: the camera stays steady while you walk and run. Flags, banners, and leaves move in the wind.
 
 **Minimap**: while you walk or fly the drone, a small map stays in the top right corner. The red arrow shows where you are and which way you face, and the text below it names the zone or room. Tap the map, or press M, to open the full-screen plan, then tap a booth to go and stand there. Outdoors it shows the streets, and tapping it zooms in or out.
@@ -110,6 +116,9 @@ The drone always moves forward horizontally. Its height changes only with the up
 | `src/places/impact-arena/seating.js` | Arena zone names, rows, and seat positions (does not depend on Three.js) |
 | `src/places/impact-motorexpo.js` | Motor Expo 2026 booth layout |
 | `src/places/impact-brands.js` | Booth style and car list of each brand at both motor shows |
+| `src/night.js`, `src/places/nights.js` | Night lighting for every area, and the settings of each place |
+| `src/show.js`, `src/places/shows.js` | The night show player, and the programme of each show |
+| `src/places/tha-tien.js` | The shop lane across the river from Wat Arun |
 | `src/plan.js` | The floor plan screen |
 | `src/minimap.js` | The minimap for walking and flying. `whereIn` tells which floor, room, and zone you are in |
 | `src/landing.js`, `data/map/` | The opening map, where a place must be chosen from the list first. Rebuild the area images with `node tools/landing.cjs` |
@@ -132,6 +141,7 @@ The site runs at https://3d-map.yoplayground.com. Every push to `main` is deploy
 |---|---|
 | `tools/ui.cjs` | Buttons and viewpoints |
 | `tools/touch.cjs` | Finger controls on a phone |
+| `tools/shows.cjs` | Starts every night show, steps through its viewpoints, and stops it, by finger or keyboard |
 | `tools/list.cjs` | The lists of areas and buildings, floor plans, and event layouts |
 | `tools/check-plan.mjs` | Every spot on the floor plans can be stood on |
 | `tools/walkplace.mjs` | Which parts can be reached on foot |
@@ -179,6 +189,7 @@ After moving or adding a building, recompute the light before building: `node to
 - Wat Arun's height does not match the official figure. The model's prang is 57.5 m above the courtyard. Three photos, fitted to the positions of the corner prangs and mondops in OSM, give 55.4, 56.6 and 58.5 m separately. The official height is 81.85 m, and Wikipedia reports sources from 66.8 to 86 m without saying how they were measured. None of these fit the real width of the base.
 - Rama VIII Bridge: total length, main span, pylon height, deck width, and number of cables come from published figures. The pylon's shape was measured from photos. Deck levels, piers on land, and the stair towers are estimates.
 - ICONSIAM: tower heights and the riverside glass wall come from published figures. The mall's height (72 m, 93 m at the top of the roof) was measured from one river photo, to about ±3 m. The depth of the gold recesses on the towers is an estimate. The interior is entirely our own arrangement in the style of the real atrium, and shop names are generic.
+- Tha Tien lane: its line and the river edge come from OpenStreetMap, and its look from Street View. The shops, their order, and their names are invented.
 - Interiors of the temple halls are estimates. The other temples, the palace, and the other bridges are simplified shapes with estimated heights.
 - Street View was checked in only one direction at each point used. See section 2 of the survey notes.
 
@@ -187,6 +198,8 @@ After moving or adding a building, recompute the light before building: `node to
 - Most surrounding building heights are estimated from the building type. Their appearance is chosen from the OSM type and does not copy each real facade.
 - Trees, cars, lamp posts, signs, and food stalls are placed by rule, not at their real individual positions.
 - Buildings beyond about 500 m are random boxes that fill the skyline, not real buildings.
+- Night lamps along roads and in car parks are placed by rule. Floodlight colours were judged from photos. Which windows are lit is random.
+- The night shows are simulations. Vijit Chao Phraya 2026 and the ICONSIAM countdown are real events, but the drone shapes, colours, timing, and launch points here are invented. The show for King Rama X does not copy any real event.
 - The sun is set to about 9:30 in the morning.
 - Emblems on signs are simplified circles, not copies of the real ones.
 

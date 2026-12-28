@@ -6,7 +6,7 @@ const { deck: D, pylon: P, main: MS, anchor: AN } = S, lerp = (T, x) => { if (x 
 // ระดับผิวพื้นสะพาน: ลบมุมหักด้วยค่าเฉลี่ยช่วง 40 ม.
 export const deckZ = u => { let s = 0; for (let k = -2; k <= 2; k++) s += lerp(D.z, u + k * 10); return s / 5; };
 const U0 = D.z[0][0], U1 = D.z.at(-1)[0], OCT = [[1, .414], [.414, 1]];
-const mats = () => { const T = THAI(); return { conc: [0xb9b3a6, {}, 'panel', { joint: [2.6, 4.2, .035, .22], jointColor: 0x7c776c, streak: .5 }], girder: [0xb3a68f, {}, 'concrete', { joint: [6, 7.5, .03, .14], streak: .1 }], edge: [0xdcdcd6, {}, 'paint', { streak: .5 }], asphalt: [0x55585b, {}, 'asphalt'], walk: [0x5e5652, {}, 'asphalt'], stay: [0xe0a93a, { roughness: .42, metalness: .15, envMapIntensity: 1.2 }], pipe: [0xb4bdc2, { roughness: .4, metalness: .4 }], gold: [0xe2ad2e, { roughness: .38, metalness: .4, envMapIntensity: 1.3 }], bronze: [0xc08a3a, { roughness: .4, metalness: .5 }], steel: [0x8b9aa6, { roughness: .5, metalness: .2 }], line: [0xeceae2], yellow: [0xe6b73a], dark: [0x2c2a28], white: T.white, floor: T.floor, step: T.step, tileO: T.tileO, tileR: T.tileR, tileG: T.tileG, red: T.red, pave: [0xb7ada0, {}, 'paving'], stone: [0x8f8a80, {}, 'concrete'], lawn: [0x62793f, {}, 'lawn'], statue: [0x4d3a26, { roughness: .35, metalness: .6 }], pont: [0x55504a] }; };
+const mats = () => { const T = THAI(); return { conc: [0xb9b3a6, {}, 'panel', { joint: [2.6, 4.2, .035, .22], jointColor: 0x7c776c, streak: .5 }], girder: [0xb3a68f, {}, 'concrete', { joint: [6, 7.5, .03, .14], streak: .1 }], edge: [0xdcdcd6, {}, 'paint', { streak: .5 }], asphalt: [0x55585b, {}, 'asphalt'], walk: [0x5e5652, {}, 'asphalt'], stay: [0xe0a93a, { roughness: .42, metalness: .15, envMapIntensity: 1.2, userData: { nightKind: 'cable' } }], pipe: [0xb4bdc2, { roughness: .4, metalness: .4 }], gold: [0xe2ad2e, { roughness: .38, metalness: .4, envMapIntensity: 1.3 }], bronze: [0xc08a3a, { roughness: .4, metalness: .5 }], steel: [0x8b9aa6, { roughness: .5, metalness: .2 }], line: [0xeceae2], yellow: [0xe6b73a], dark: [0x2c2a28], white: T.white, floor: T.floor, step: T.step, tileO: T.tileO, tileR: T.tileR, tileG: T.tileG, red: T.red, pave: [0xb7ada0, {}, 'paving'], stone: [0x8f8a80, {}, 'concrete'], lawn: [0x62793f, {}, 'lawn'], statue: [0x4d3a26, { roughness: .35, metalness: .6 }], pont: [0x55504a] }; };
 
 function main(b) {
   // ---- พื้นสะพาน ----
@@ -61,4 +61,5 @@ export const SPOTS = [
   { id: 'statue', name: 'ลานพระบรมราชานุสาวรีย์', mode: 'walk', uv: [3, -172, .15], to: [-12, -172, 6.4] },
   { id: 'lotus', name: 'บินดูบัวทองยอดเสา', mode: 'drone', uv: [42, -44, 158], to: [0, 0, 146] },
   { id: 'river', name: 'บินจากกลางแม่น้ำ', mode: 'drone', uv: [150, -250, 26], to: [70, 0, 58] },
+  { id: 'bank', name: 'ริมน้ำฝั่งธนบุรี มองทั้งสะพาน', mode: 'walk', uv: [18, -234, 0], to: [110, 0, 52] },
 ];
