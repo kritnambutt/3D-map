@@ -10,5 +10,5 @@ import { CTX as CHAO_PHRAYA_CTX, OSM as chaoPhrayaOsm } from './places/chao-phra
 export const AREAS = [
   { id: 'hua-mak', name: 'ราชมังคลากีฬาสถาน', sub: 'หัวหมาก บางกะปิ กรุงเทพฯ', osm: huaMakOsm, places: HUA_MAK, ctx: HUA_MAK_CTX, home: [75, -85, 1080, 640], sun: [45, -95, 330], center: [0, 0], reach: 1100 },
   { id: 'muang-thong', name: 'อิมแพ็ค เมืองทองธานี', sub: 'ปากเกร็ด นนทบุรี', osm: muangThongOsm, places: MUANG_THONG, ctx: MUANG_THONG_CTX, home: [85, -90, 1500, 900], sun: [85, -110, 520], center: [80, -100], reach: 1200 },
-  { id: 'chao-phraya', name: 'ริมแม่น้ำเจ้าพระยา', sub: 'พระราม 8 ถึง คลองสาน กรุงเทพฯ', osm: chaoPhrayaOsm, places: CHAO_PHRAYA, ctx: CHAO_PHRAYA_CTX, home: [-60, 120, 4700, 3500], shot: [[.42, .42, .81], 4750, [100, 900], 1.9], sun: [-1145, 420, 420], center: [50, 0], reach: 3300, pan: .9, wide: true, zones: ['wat-arun', 'rama8-bridge', 'iconsiam'] },
+  { id: 'chao-phraya', name: 'ริมแม่น้ำเจ้าพระยา', sub: 'พระราม 8 ถึง คลองสาน กรุงเทพฯ', osm: chaoPhrayaOsm, places: CHAO_PHRAYA, ctx: CHAO_PHRAYA_CTX, home: [-100, 600, 6500, 6000], shot: [[.42, .42, .81], 4750, [100, 900], 1.9], sun: [-1145, 420, 420], center: [50, 0], reach: 3300, pan: .9, wide: true, zones: ['wat-arun', 'rama8-bridge', 'iconsiam'] },
 ];

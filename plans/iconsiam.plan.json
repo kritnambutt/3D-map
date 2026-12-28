@@ -110,13 +110,16 @@
    "roof": 72,
    "floors": [
     24,
-    32,
-    40,
-    48,
-    56,
-    64,
+    30,
+    36,
+    41.5,
+    47,
+    52,
+    58.5,
+    65.2,
     72
-   ]
+   ],
+   "deck": 5
   },
   "wing": {
    "u0": -93.5,
@@ -272,18 +275,123 @@
     -2
    ],
    "a": 59,
-   "b": 26.5,
+   "b": 27.5,
    "base": 72,
-   "crest": [
-    87,
-    93
+   "eave": [
+    [
+     -62,
+     83
+    ],
+    [
+     -30,
+     87
+    ],
+    [
+     4,
+     90
+    ],
+    [
+     20,
+     92
+    ],
+    [
+     45,
+     92.8
+    ],
+    [
+     56,
+     93.5
+    ]
    ],
    "front": {
-    "u": 50,
-    "half": 23,
-    "z": 62
+    "u": 46,
+    "side": 36,
+    "tip": 54,
+    "half": 17.5,
+    "tri": 10.5,
+    "z": 65.2,
+    "notch": 23
    }
   },
+  "pavilion": {
+   "u": [
+    76,
+    94
+   ],
+   "v": [
+    -24,
+    11
+   ],
+   "z": [
+    24,
+    34.5
+   ]
+  },
+  "screens": [
+   [
+    -64,
+    -37,
+    "scr",
+    12,
+    20.4
+   ],
+   [
+    -64,
+    -34,
+    "tri",
+    20.4,
+    23.6
+   ],
+   [
+    -28,
+    -15,
+    "tri",
+    2,
+    23.4
+   ],
+   [
+    -15,
+    8,
+    "scrL",
+    13,
+    22.4
+   ],
+   [
+    -15,
+    -10,
+    "scrL",
+    4,
+    13
+   ],
+   [
+    3,
+    8,
+    "scrL",
+    4,
+    13
+   ],
+   [
+    -10,
+    3,
+    "tri",
+    5.2,
+    13
+   ],
+   [
+    8,
+    30,
+    "mesh",
+    3,
+    22.6
+   ],
+   [
+    45,
+    81,
+    "meshD",
+    3,
+    21.6
+   ]
+  ],
   "magnolias": {
    "h": 299,
    "top": 317.95,
@@ -344,7 +452,8 @@
      99.7
     ],
     "from": 0.42,
-    "to": 0.9
+    "to": 0.78,
+    "deep": 6
    }
   },
   "mandarin": {
@@ -399,7 +508,8 @@
      155.9
     ],
     "from": 0.8,
-    "to": 0.97
+    "to": 0.94,
+    "deep": 3
    }
   },
   "podium": {
@@ -719,7 +829,7 @@
   },
   "hall": {
    "basis": "measured",
-   "from": "ผังจาก OSM way 680735864 (ห้าง) 680736465 (แมกโนเลียส์) 680739268 (แมนดาริน โอเรียนเต็ล) 723505090 (ICS) ความสูงวัดจากภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit ที่รู้ตำแหน่งกล้อง เทียบตึก 272 ม. (±5 ม.)"
+   "from": "ผังจาก OSM way 680735864 (ห้าง) 680736465 (แมกโนเลียส์) 680739268 (แมนดาริน โอเรียนเต็ล) 723505090 (ICS) ความสูงหาตำแหน่งกล้องของภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit จากมุมห้าง ขอบตึกแมกโนเลียส์ และแนวกระจกใน OSM (คลาดเคลื่อนราว 3 พิกเซล) แล้ววัดความสูงจากภาพ (±3 ม.)"
   },
   "wing": {
    "basis": "estimate",
@@ -731,7 +841,7 @@
   },
   "glassTop": {
    "basis": "source",
-   "from": "Arup: ผนังกระจกริมน้ำยาวราว 300 ม. สูงถึง 24 ม. และวัดจากภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit ที่รู้ตำแหน่งกล้อง เทียบตึก 272 ม. (±5 ม.)"
+   "from": "Arup: ผนังกระจกริมน้ำยาวราว 300 ม. สูงถึง 24 ม. และหาตำแหน่งกล้องของภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit จากมุมห้าง ขอบตึกแมกโนเลียส์ และแนวกระจกใน OSM (คลาดเคลื่อนราว 3 พิกเซล) แล้ววัดความสูงจากภาพ (±3 ม.)"
   },
   "upper": {
    "basis": "estimate",
@@ -739,7 +849,15 @@
   },
   "lens": {
    "basis": "measured",
-   "from": "วัดจากภาพมุมบน Google Maps (±3 ม.) ความสูงวัดจากภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit ที่รู้ตำแหน่งกล้อง เทียบตึก 272 ม. (±5 ม.)"
+   "from": "วัดจากภาพมุมบน Google Maps (±3 ม.) ความสูงหาตำแหน่งกล้องของภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit จากมุมห้าง ขอบตึกแมกโนเลียส์ และแนวกระจกใน OSM (คลาดเคลื่อนราว 3 พิกเซล) แล้ววัดความสูงจากภาพ (±3 ม.)"
+  },
+  "pavilion": {
+   "basis": "measured",
+   "from": "หาตำแหน่งกล้องของภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit จากมุมห้าง ขอบตึกแมกโนเลียส์ และแนวกระจกใน OSM (คลาดเคลื่อนราว 3 พิกเซล) แล้ววัดความสูงจากภาพ (±3 ม.)"
+  },
+  "screens": {
+   "basis": "measured",
+   "from": "หาตำแหน่งกล้องของภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit จากมุมห้าง ขอบตึกแมกโนเลียส์ และแนวกระจกใน OSM (คลาดเคลื่อนราว 3 พิกเซล) แล้ววัดความสูงจากภาพ (±3 ม.) ตำแหน่งและสีของฉากดูจากภาพ ไม่ใส่ชื่อร้านจริง"
   },
   "magnolias": {
    "basis": "source",
@@ -751,7 +869,7 @@
   },
   "podium": {
    "basis": "estimate",
-   "from": "วัดจากภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit ที่รู้ตำแหน่งกล้อง เทียบตึก 272 ม. (±5 ม.)"
+   "from": "หาตำแหน่งกล้องของภาพ Commons \"Approaching Iconsiam from Chao Phraya River\" โดย Slyronit จากมุมห้าง ขอบตึกแมกโนเลียส์ และแนวกระจกใน OSM (คลาดเคลื่อนราว 3 พิกเซล) แล้ววัดความสูงจากภาพ (±3 ม.)"
   },
   "ics": {
    "basis": "measured",

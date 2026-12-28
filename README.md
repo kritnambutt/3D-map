@@ -176,9 +176,9 @@ After moving or adding a building, recompute the light before building: `node to
 ### Chao Phraya riverside
 
 - Outlines of the river, roads, and buildings were traced from OpenStreetMap map images, to about ±1 m. Parts of the area have no traced buildings and are filled with random boxes.
-- Wat Arun's height does not match the official figure. The model's prang is about 56 m above the courtyard. Two river photos, fitted to the positions of the four corner prangs in OSM, both give 53 to 56 m. The official height is 81.85 m, which would not fit the real width of the base.
+- Wat Arun's height does not match the official figure. The model's prang is 57.5 m above the courtyard. Three photos, fitted to the positions of the corner prangs and mondops in OSM, give 55.4, 56.6 and 58.5 m separately. The official height is 81.85 m, and Wikipedia reports sources from 66.8 to 86 m without saying how they were measured. None of these fit the real width of the base.
 - Rama VIII Bridge: total length, main span, pylon height, deck width, and number of cables come from published figures. The pylon's shape was measured from photos. Deck levels, piers on land, and the stair towers are estimates.
-- ICONSIAM: tower heights and the riverside glass wall come from published figures. The mall's height (72 m, 93 m at the top of the roof) was measured from one river photo, to about ±5 m. The interior is entirely our own arrangement in the style of the real atrium, and shop names are generic.
+- ICONSIAM: tower heights and the riverside glass wall come from published figures. The mall's height (72 m, 93 m at the top of the roof) was measured from one river photo, to about ±3 m. The depth of the gold recesses on the towers is an estimate. The interior is entirely our own arrangement in the style of the real atrium, and shop names are generic.
 - Interiors of the temple halls are estimates. The other temples, the palace, and the other bridges are simplified shapes with estimated heights.
 - Street View was checked in only one direction at each point used. See section 2 of the survey notes.
 
