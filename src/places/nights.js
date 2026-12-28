@@ -4,6 +4,7 @@
 //   สีและทิศทางไฟดูจากภาพถ่ายกลางคืน ตำแหน่งโคมจริงเป็นค่าประมาณ
 import { deckZ } from './rama8-bridge/model.js';
 import { SPEC as R8 } from './rama8-bridge/spec.js';
+import { INGLOW } from './iconsiam/inside.js';
 import { SPEC as WAT } from './wat-arun/spec.js';
 const GOLD = 0xffb23e, AMBER = 0xffa040, WHITE = 0xfff0d8, list = (a, b, s, f) => { const L = []; for (let x = a; x <= b; x += s) L.push(...[f(x)].flat()); return L; };
 const CR = WAT.corner.r, salas = WAT.salas;
@@ -21,13 +22,13 @@ export const NIGHTS = {
     water: [...list(-14, 330, 17, u => ({ at: [u, 0, deckZ(u) + 5], w: 1.8, k: u > 215 && u < 290 ? 3.4 : 1.5, c: u > 180 ? 0xd2dc4a : 0xffd08a })), ...[14, 34, 60, 90, 120, 150].map(z => ({ at: [0, 0, z], w: z < 50 ? 8 : 3, k: 2.8, c: 0xffbd78 })), ...[60, 85, 105].map(z => ({ at: [-8, 0, z], w: 3, k: 2.2, c: 0x4a3cff })), ...list(40, 300, 40, u => ({ at: [u, 0, deckZ(u) + 24 + (300 - u) * .1], w: 9, k: 1.4, c: 0xe8d23c }))] },
   iconsiam: {
     wash: [{ at: [122, -29, .9], ring: 1, r: 26, h: 9, k: .8, c: 0xffd890, top: .3, soft: .9 }, { at: [125, 28, .9], ring: 1, r: 24, h: 9, k: .8, c: 0xffd890, top: .3, soft: .9 }, { at: [-10, 0, 1], ring: 105, r: 150, h: 80, k: .42, c: 0xffe0b4, top: .6, soft: .5 }, { id: 'roof', at: [0, 0, 64], ring: 40, r: 70, h: 36, k: 3.2, c: 0xffc238, top: 1, soft: .6 }, { at: [45, 120, 20], ring: 60, r: 62, h: 300, k: .22, c: 0xffe2bc, top: .6, soft: .5 }],
-    glow: { lamp: [0xffe8c0, 4], led: [0xffb64a, 2.6], lit: [0xffdca8, 1.5], win: [0xffc98a, .9], gold: [0xffa82a, .5], goldM: [0xffb84a, .5], goldD: [0xffb84a, .25], tri: [0xffcf8a, .5], rib: [0xfff0d6, .3], ceil: [0xffe2b8, .25], front: [0xffe0b0, .06], clear: [0xffe0b0, .05] },
+    glow: { ...INGLOW, lamp: [0xffe8c0, 4], led: [0xffb64a, 2.6], lit: [0xffdca8, 1.5], win: [0xffc98a, .9], gold: [0xffa82a, .5], goldM: [0xffb84a, .5], goldD: [0xffb84a, .25], tri: [0xffcf8a, .5], rib: [0xfff0d6, .3], ceil: [0xffe2b8, .25], front: [0xffe0b0, .06], clear: [0xffe0b0, .05] },
     spots: [...list(-80, 130, 18, v => [{ at: [128, v, .9], r: 16, k: 1.2, c: 0xffe6c0 }, { at: [150, v, .9], r: 14, k: 1, c: 0xffd9a0 }]), ...list(-55, 145, 20, v => ({ at: [-104, v, 0], r: 15, k: 1.4, c: 0xfff0d8 }))],
     lights: list(-80, 132, 12, v => ({ at: [158, v, 3.6], c: 0xffe2b0, k: 1.2, s: 1.6 })),
     water: [...list(-60, 80, 14, v => ({ at: [118, v, 13], w: 6, k: 3.6, c: v % 28 ? 0xffd09a : 0xffe8cc })), ...list(-80, 132, 17, v => ({ at: [158, v, 3.6], w: .8, k: 1.8, c: 0xffe2b0 })), ...[-20, 0, 20].map(v => ({ at: [50, v, 90], w: 9, k: 3.4, c: 0xffc238 })), ...[60, 120, 180, 240].map(z => ({ at: [50, 110, z], w: 9, k: 1.2, c: 0xffe2bc }))] },
   // เมืองทองธานี: ไฟส่องผนังฮอลล์ กระจกโถงสว่างจากข้างใน แถบและป้ายสีน้ำเงินเรือง (สีไฟเป็นค่าประมาณ)
   ...Object.fromEntries([['impact-arena', 0xffdcae, 2.6], ['impact-challenger', 0xd4e2ff, 2], ['impact-exhibition', 0xffdcae, 2.2], ['impact-forum', 0xffd0a0, 2.4], ['the-portal', 0xd8d0ff, 2.6], ['cosmo-bazaar', 0xffd8a4, 2.4], ['outlet-square', 0xffe2bc, 2.4]].map(([id, c, k]) => [id, { auto: { c, k, soft: .5, top: .45 }, glow: { glass: [0xffd59a, .5], glassS: [0xffd59a, .35], blue: [0x3aa0ff, 1.6], blueW: [0x3a74ff, .7], lampW: [0xfff1dc, 5], soffit: [0xffdca8, .22], mull: [0xffe6c4, .2] } }])),
-  rajamangala: { wash: [{ at: [0, 0, .5], ring: 150, r: 168, h: 60, k: .8, c: 0xfff0d8, soft: .35 }], glow: { lamp: [0xfff3d6, 9], gold: [0xffb030, .5] } },
-  'indoor-huamark': { wash: [{ at: [0, 0, .5], ring: 80, r: 92, h: 34, k: .9, c: 0xffe0b0, soft: .35 }] },
-  'pool-huamark': { wash: [{ at: [0, 0, .5], ring: 70, r: 85, h: 24, k: .8, c: 0xe6f2ff, soft: .35 }] },
+  rajamangala: { spots: list(0, 354, 7.5, a => [158, 188, 216].map((d, i) => ({ at: [d * Math.cos(a * Math.PI / 180), d * Math.sin(a * Math.PI / 180), 0], r: 24, k: [1.7, 1.3, 1][i], c: 0xffe6c4 }))), wash: [{ at: [0, 0, .5], ring: 150, r: 168, h: 60, k: .8, c: 0xfff0d8, soft: .35 }], glow: { lamp: [0xfff3d6, 9], gold: [0xffb030, .5] } },
+  'indoor-huamark': { spots: list(0, 345, 15, a => ({ at: [92 * Math.cos(a * Math.PI / 180), 92 * Math.sin(a * Math.PI / 180), 0], r: 24, k: 1.3, c: 0xffdcae })), wash: [{ at: [0, 0, .5], ring: 80, r: 92, h: 34, k: .9, c: 0xffe0b0, soft: .35 }] },
+  'pool-huamark': { spots: list(0, 345, 15, a => ({ at: [84 * Math.cos(a * Math.PI / 180), 84 * Math.sin(a * Math.PI / 180), 0], r: 22, k: 1.2, c: 0xf0f4ff })), wash: [{ at: [0, 0, .5], ring: 70, r: 85, h: 24, k: .8, c: 0xe6f2ff, soft: .35 }] },
 };
