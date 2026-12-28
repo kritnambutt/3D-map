@@ -29,7 +29,7 @@ About 5.5 km of the river with both banks, other bridges, the Gold Line, piers, 
 
 1. **Wat Arun**: the central prang with its four corner prangs and mondops, walkable up to the second terrace, plus the ordination hall and its cloister, the giants' gate, the riverside pavilions, and the pier
 2. **Rama VIII Bridge**: the inverted-Y pylon with all 84 stay cables. Walk up from the stair towers onto the footpaths, or stroll through the park below
-3. **ICONSIAM**: the mall with its lens-shaped roof, the glass wall along the river, both residential towers, ICS, and the river park. Three floors inside can be walked
+3. **ICONSIAM**: the mall with its lens-shaped roof, the glass wall along the river, both residential towers, ICS, and the river park. Three floors inside can be walked: an atrium with a flower carpet and tree-shaped columns, a brand street with a dark glossy floor, and the SookSiam market around a pool with boats
 
 **Floor plans** (แปลน): every place in all areas has a plan for each floor, showing rooms, toilets, fire stairs, escalators, and entrances. Tap a room to go and stand there. Dashed outlines mark estimates. Halls that host events have buttons to switch the event layout.
 
@@ -188,7 +188,7 @@ After moving or adding a building, recompute the light before building: `node to
 - Outlines of the river, roads, and buildings were traced from OpenStreetMap map images, to about ±1 m. Parts of the area have no traced buildings and are filled with random boxes.
 - Wat Arun's height does not match the official figure. The model's prang is 57.5 m above the courtyard. Three photos, fitted to the positions of the corner prangs and mondops in OSM, give 55.4, 56.6 and 58.5 m separately. The official height is 81.85 m, and Wikipedia reports sources from 66.8 to 86 m without saying how they were measured. None of these fit the real width of the base.
 - Rama VIII Bridge: total length, main span, pylon height, deck width, and number of cables come from published figures. The pylon's shape was measured from photos. Deck levels, piers on land, and the stair towers are estimates.
-- ICONSIAM: tower heights and the riverside glass wall come from published figures. The mall's height (72 m, 93 m at the top of the roof) was measured from one river photo, to about ±3 m. The depth of the gold recesses on the towers is an estimate. The interior is entirely our own arrangement in the style of the real atrium, and shop names are generic.
+- ICONSIAM: tower heights and the riverside glass wall come from published figures. The mall's height (72 m, 93 m at the top of the roof) was measured from one river photo, to about ±3 m. The depth of the gold recesses on the towers is an estimate. The interior is our own arrangement in the style of photos of the real atrium, brand street, and SookSiam. Positions, sizes, and shop names are invented.
 - Tha Tien lane: its line and the river edge come from OpenStreetMap, and its look from Street View. The shops, their order, and their names are invented.
 - Interiors of the temple halls are estimates. The other temples, the palace, and the other bridges are simplified shapes with estimated heights.
 - Street View was checked in only one direction at each point used. See section 2 of the survey notes.
