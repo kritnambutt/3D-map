@@ -52,6 +52,9 @@ if __name__ == '__main__':
         for i in range(2): B = np.stack(p.map(bounce, [(k, i) for k in range(len(GB[2]))], 4)); np.save(D + '/B.npy', B); print('สะท้อน', i + 1, B[..., :3].mean((0, 1, 2)), B[..., 3].max(), flush=True)
     if J.get('fill'):  # ช่องที่อยู่ในเนื้ออาคารมืดสนิท ยืมค่าจากช่องข้างๆ ผนังบางจะไม่เป็นปื้นดำ
         ok = (A[..., 0] > .02) | (B.sum(-1) > .05)
+        Z, Y, X = np.meshgrid(GA[2], GA[1], GA[0], indexing='ij')
+        for v in J.get('voids', []):
+            t = np.radians(v['tilt']); dx, dy = X - v['c'][0], -Z - v['c'][1]; u, w = dx * np.cos(t) + dy * np.sin(t), dy * np.cos(t) - dx * np.sin(t); b = v['box']; ok &= ~((u > b[0]) & (u < b[1]) & (w > b[2]) & (w < b[3]) & (Y > b[4]) & (Y < b[5]))
         for _ in range(3):
             n = np.zeros(ok.shape, np.float32); sa, sb = np.zeros_like(A), np.zeros_like(B)
             for ax in range(3):

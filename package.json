@@ -8,7 +8,8 @@
     "build": "node tools/build.mjs",
     "start": "node tools/serve.mjs",
     "bake": "node tools/bake.mjs hua-mak",
-    "bake:impact": "node tools/bake.mjs muang-thong"
+    "bake:impact": "node tools/bake.mjs muang-thong",
+    "bake:river": "node tools/bake.mjs chao-phraya"
   },
   "dependencies": {
     "3d-engine": "github:kritnambutt/3D-engine#v0.5.0",
