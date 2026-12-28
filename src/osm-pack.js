@@ -1,0 +1,2 @@
+// ผังย่านใหญ่: ตึกเล็กๆ หลายพันหลังเก็บเป็นส่วนต่างหน่วยครึ่งเมตรในแถวเดียว (pack) ไฟล์จึงเล็ก   คลายกลับเป็นรูปแบบเดียวกับผังย่านอื่น
+export const unpack = osm => osm.pack ? { ...osm, buildings: [...osm.buildings, ...osm.pack.map((z, i) => { let x = z[0], y = z[1]; const p = [[x / 2, y / 2]]; for (let k = 2; k < z.length; k += 2) { x += z[k]; y += z[k + 1]; p.push([x / 2, y / 2]); } return { id: i + 1, k: 'yes', p }; })] } : osm;

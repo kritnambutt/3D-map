@@ -1,0 +1,13 @@
+// สะพานพระราม 8: ตัวเลขทั้งหมดที่ใช้สร้างโมเดล (เมตร, องศา) แกน u ชี้จากเสาสะพานฝั่งธนบุรีไปฝั่งพระนคร v ไปทางเหนือน้ำ ระดับ 0 = พื้นตลิ่ง
+export const SPEC = {
+  id: 'rama8-bridge', center: { e: -394.6, n: 2451.6 }, tiltDeg: -28.5,
+  deck: { half: 14.6, road: 9.1, thick: 2.6, z: [[-330, .2], [-250, 2.2], [-150, 5.6], [-60, 8.2], [0, 9.6], [90, 11.6], [160, 12.2], [230, 11.4], [300, 9.6], [360, 6.8], [430, 2.8], [480, .2]] },
+  pylon: { foot: 20, split: 58, neck: 80, shaft: 148.5, top: 160, u: [4.1, 3.6, 3.3], out: [23.2, 7.2, 3.1, 2.7], band: [39.5, 45.5], strip: [76, 147] },
+  main: { n: 28, u0: 20, u1: 285, z0: 78, z1: 143.5, v: 9.75 }, anchor: { n: 28, u0: -30, u1: -141, z0: 74, z1: 142.5 },
+  piers: [-300, -262, -226, -190, -150, -112, -74, 304, 352, 400, 444], plaza: { r: 13.5 }, towers: [[-38, 17.6], [-38, -17.6], [314, 17.6], [314, -17.6]], statue: { u: -12, v: -172, r: 19 }, pier: { u: 34, v: 26 },
+  trees: [],
+};
+{ const T = SPEC.trees, id = ['rain-tree-young', 'padauk', 'black-afara', 'golden-shower', 'bungur', 'rain-tree-young']; for (let i = 0; i < 46; i++) { const u = -146 + (i * 37 % 100) * 1.05, v = -50 - (i * 53 % 70), k = i % 6; if (u > -62 && v < -62 && v > -112) continue; T.push([u, v, id[k], .75 + (i % 5) * .08]); } for (let i = 0; i < 11; i++) T.push([-4 - (i % 2), -58 - i * 8, 'black-afara', .85]); for (let i = 0; i < 8; i++) T.push([-36 + i * 7, -198 - (i % 3) * 4, 'royal-palm', .85]); for (const [u, v] of [[-26, 40], [-6, 44], [-52, 30], [-78, 27], [330, 30], [350, -28], [372, 30]]) T.push([u, v, 'rain-tree-young', .9]); }
+const wiki = 'Wikipedia "Rama VIII Bridge": ยาวรวม 475 ม. ช่วงกลาง 300 ม. เสาสูง 160 ม. ช่องลอด 10.4 ม.', rb = 'Roads & Bridges: สายเคเบิล 84 เส้น (56 เส้นสองระนาบฝั่งแม่น้ำ 28 เส้นระนาบเดียวฝั่งธนบุรี) พื้นกว้าง 29.2 ม. ทางเท้าข้างละ 5.3 ม.', fit = 'วัดจากภาพ Commons "Rama VIII Bridge at sunrise Jan 2024" โดย Dominic Nelson เทียบเสาสูง 160 ม. (±3 ม.)', air = 'วัดจากภาพมุมบน Google Maps (±2 ม.)';
+const m = from => ({ basis: 'measured', from }), s = from => ({ basis: 'source', from }), g = from => ({ basis: 'estimate', from });
+export const SOURCES = { center: m(air), tiltDeg: m('OSM way 965040447'), deck: s(rb + ' ความสูงพื้น' + wiki + ' และ' + fit), pylon: s(wiki + ' สัดส่วนขา คอ และแถบทอง' + fit), main: s(rb + ' ปลายสายไกลสุด' + fit), anchor: s(rb + ' ปลายสายไกลสุด' + fit + ' และภาพ 360° บนสะพาน'), piers: g('ตำแหน่งตอม่อฝั่งถนนประมาณตามช่วงพาดทั่วไป'), plaza: m(air), towers: g('เห็นหอบัวทองในภาพถ่ายสองฝั่ง ตำแหน่งประมาณ'), statue: m(air), pier: m(air), trees: g('แนวต้นไม้ในสวนหลวงพระราม 8 ตามภาพมุมบน ไม่ได้สำรวจทีละต้น') };

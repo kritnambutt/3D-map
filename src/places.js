@@ -23,6 +23,12 @@ import * as exhib from './places/impact-exhibition/model.js';
 import { SPEC as EXHIB } from './places/impact-exhibition/spec.js';
 import * as chal from './places/impact-challenger/model.js';
 import { SPEC as CHAL } from './places/impact-challenger/spec.js';
+import * as wat from './places/wat-arun/model.js';
+import { SPEC as WAT } from './places/wat-arun/spec.js';
+import * as rama8 from './places/rama8-bridge/model.js';
+import { SPEC as RAMA8 } from './places/rama8-bridge/spec.js';
+import * as icon from './places/iconsiam/model.js';
+import { SPEC as ICON } from './places/iconsiam/spec.js';
 import * as rooms from './places/hua-mak-rooms.js';
 // ห้องในโถงเติมเข้าไปในโมเดลเดิม: รวมรูปทรงและพื้นที่ชน
 const withRooms = (build, solids, R) => ({ build: () => { const g = build(), r = R.build(); r.name = 'rooms'; g.add(r); return g; }, solids: (u, v) => { const a = solids(u, v), b = R.solids(u, v); return b.length ? [...a, ...b] : a; } });
@@ -59,4 +65,10 @@ export const MUANG_THONG = [
   imp(cosmo, COSMO, { name: 'คอสโม บาซาร์', reach: 100, pin: 36, view: [[-150, -110, 74], [0, 0, 10]], facts: () => [['ที่จอดรถ', '2,200 คัน'], ['ชั้นในโมเดล', '7 (ประมาณ)']] }),
   imp(outlet, OUTLET, { name: 'เอาต์เล็ต สแควร์ และ คอสโม วอล์ก', reach: 200, pin: 18, view: [[120, -150, 74], [-10, 30, 3]], facts: () => [['ความยาวเอาต์เล็ต', '257 ม.'], ['ร้านในโมเดล', '45 (ประมาณ)']] }),
   imp(p3, P3, { name: 'อาคารจอดรถ P3 และลาน P5', reach: 60, pin: 30, view: [[-90, -80, 56], [0, 0, 8]], facts: () => [['P3', '1,330 คัน'], ['P5', '510 คัน']] }),
+];
+// ---------- ริมแม่น้ำเจ้าพระยา ----------
+export const CHAO_PHRAYA = [
+  imp(wat, WAT, { name: 'วัดอรุณราชวราราม', sub: 'ริมแม่น้ำเจ้าพระยา บางกอกใหญ่ กรุงเทพฯ', reach: 165, pin: 64, view: [[165, 70, 58], [0, 0, 20]], facts: () => [['ยอดพระปรางค์ในโมเดล', '≈ 56 ม.'], ['ข้อมูลทางการ', '81.85 ม.'], ['เส้นรอบฐาน', '234 ม.'], ['ปรางค์ทิศ', '4 องค์ ≈ 24 ม.']] }),
+  imp(rama8, RAMA8, { name: 'สะพานพระราม 8', sub: 'บางยี่ขัน ถึง วัดสามพระยา กรุงเทพฯ', reach: 490, pin: 172, view: [[60, -330, 120], [40, 0, 62]], facts: () => [['ความยาวรวม', '475 ม.'], ['ช่วงกลาง', '300 ม.'], ['เสาสะพาน', '160 ม.'], ['สายเคเบิล', '84 เส้น'], ['เปิดใช้งาน', '7 พ.ค. 2545']] }),
+  imp(icon, ICON, { name: 'ไอคอนสยาม', sub: 'เจริญนคร คลองสาน กรุงเทพฯ', reach: 255, pin: 330, view: [[400, -190, 190], [10, 30, 90]], facts: () => [['ตึกสูงสุด', '317.95 ม. 70 ชั้น'], ['ตึกที่สอง', '272.2 ม. 52 ชั้น'], ['ผนังกระจกริมน้ำ', '≈ 300 ม.'], ['เปิดใช้งาน', '9 พ.ย. 2561']] }),
 ];
