@@ -2,7 +2,7 @@
 
 A 3D map of real places in Thailand that runs in the browser. Pick a place, walk around inside it, or fly through it with a drone.
 
-v0.8.0 covers three areas. The app opens on a map: choose an area from the list first, then the building or spot you want to enter. The app's interface is in Thai, so this README gives the Thai button names in brackets where they help.
+v0.9.0 covers four areas. The app opens on a map: choose an area from the list first, then the building or spot you want to enter. The app's interface is in Thai, so this README gives the Thai button names in brackets where they help.
 
 ## Rajamangala National Stadium and surroundings (Hua Mak, Bangkok)
 
@@ -23,13 +23,19 @@ Buildings with a medium level of detail: the athletes' dormitory, velodrome, ind
 7. **Outlet Square and Cosmo Walk**
 8. **P3 parking building and P5 parking lot**
 
-## Chao Phraya riverside (Rama VIII Bridge to Khlong San, Bangkok)
+## Chao Phraya riverside and the old town (Rama VIII Bridge to Khlong San, Bangkok)
 
-About 5.5 km of the river with both banks, other bridges, the Gold Line, piers, and boats.
+About 5.5 km of the river with both banks, other bridges, the Gold Line, piers, and boats, plus the old town around Sanam Luang and Ratchadamnoen Klang Avenue.
 
 1. **Wat Arun**: the central prang with its four corner prangs and mondops, walkable up to the second terrace, plus the ordination hall and its cloister, the giants' gate, the riverside pavilions, and the pier
 2. **Rama VIII Bridge**: the inverted-Y pylon with all 84 stay cables. Walk up from the stair towers onto the footpaths, or stroll through the park below
 3. **ICONSIAM**: the mall with its lens-shaped roof, the glass wall along the river, both residential towers, ICS, and the river park. Three floors inside can be walked: an atrium with stacked curved balconies, tree-shaped columns, and a flower carpet; a two-storey brand hall with a dark glossy floor; and the SookSiam market, with rows of stalls, flags, and lanterns around a pool with boats. The two balconies above floor 2 can be seen but not walked
+4. **Sanam Luang**: the royal ceremonial ground as it stood in mid-December 2026, with the royal crematorium, the Song Tham hall, the pavilions, the lotus garden, and the tamarind rows around the oval. South of it are the white wall, forts, and gates of the Grand Palace, and the spires of Wat Phra Kaew (seen from outside only)
+5. **Democracy Monument**: the four 24 m wings on their relief bases, the turret with its golden bowls, 75 small cannons, and about 500 m of Ratchadamnoen Klang Avenue with its cream buildings, lamp posts, and flower beds
+
+## Asiatique The Riverfront (Charoen Krung, Bangkok)
+
+The riverside warehouses with their arched brick gables, the 60 m Ferris wheel, the 135 m red swing tower, the hexagonal garden dome with a long-necked dinosaur skeleton, a dinosaur hall, the boardwalk, the pier, and the sailing ship. You can walk through the warehouses and the dome. The dinosaur hall has a plain sign and a real species (Tyrannosaurus) modelled from scratch, not the branded attraction, and its inside is not modelled.
 
 **Floor plans** (แปลน): every place in all areas has a plan for each floor, showing rooms, toilets, fire stairs, escalators, and entrances. Tap a room to go and stand there. Dashed outlines mark estimates. Halls that host events have buttons to switch the event layout.
 
@@ -39,7 +45,7 @@ About 5.5 km of the river with both banks, other bridges, the Gold Line, piers, 
 
 **Night** (กลางคืน): every area lights up: windows, street and car park lamps, moving headlights, floodlit landmarks, and reflections on the river. New places get this automatically.
 
-**Night shows** (ดูโชว์กลางคืน): Wat Arun, Rama VIII Bridge, and ICONSIAM each have three shows: Vijit Chao Phraya, New Year fireworks, and a golden show for King Rama X. They use fireworks, drones, light beams, and a waterfall of sparks from the bridge. Tap a show in the place's panel to start it, เปลี่ยนมุม to move to the next viewpoint, and หยุด to stop.
+**Night shows** (ดูโชว์กลางคืน): Wat Arun, Rama VIII Bridge, and ICONSIAM each have three shows: Vijit Chao Phraya, New Year fireworks, and a golden show for King Rama X. Asiatique has a light show on the Ferris wheel and New Year fireworks, and the Democracy Monument has a light show and New Year fireworks (all four are simulated). Sanam Luang has floodlights only, out of respect for the ceremony. They use fireworks, drones, light beams, and a waterfall of sparks from the bridge. Tap a show in the place's panel to start it, เปลี่ยนมุม to move to the next viewpoint, and หยุด to stop.
 
 **Tha Tien lane**: across the river from Wat Arun is a lane of shops with lit signs and a riverside deck, with the prang straight ahead.
 
@@ -96,11 +102,11 @@ The drone always moves forward horizontally. Its height changes only with the up
 
 ## Files
 
-`<slug>` is the name of a place, such as `impact-arena`. `<area>` is `hua-mak`, `muang-thong`, or `chao-phraya`.
+`<slug>` is the name of a place, such as `impact-arena`. `<area>` is `hua-mak`, `muang-thong`, `chao-phraya`, or `asiatique`.
 
 | Path | What it is |
 |---|---|
-| `dist/index.html` + `dist/map/` | The finished web page. Keep the two together (`map/` holds the images for the opening map and the light files of the riverside) |
+| `dist/index.html` + `dist/map/` | The finished web page. Keep the two together (`map/` holds the images for the opening map and the light files that load when you come near a place) |
 | `export/*.glb` | A model of each place for Blender or a game engine (seats use the EXT_mesh_gpu_instancing extension) |
 | `export/seats.json` | Rajamangala seating: 51,437 seats with zone, row, number, and coordinates |
 | `export/arena-seats.json` | The two IMPACT Arena seating layouts: zones, counts, rows, entrances, and coordinates for every seat, ready for a future booking system. Rebuild with `node tools/arena-seats.mjs` |
@@ -112,6 +118,7 @@ The drone always moves forward horizontally. Its height changes only with the up
 | `src/spec.js`, `src/bowl.js`, `src/stadium.js` | Rajamangala National Stadium |
 | `src/places/hua-mak-rooms.js` | Rooms and floor plans of the three Hua Mak places |
 | `src/places/hua-mak-around.js`, `src/context.js` | Surrounding buildings, plazas, roads, and trees |
+| `src/places/river-town.js`, `src/places/river-parts.js` | City and river parts shared by the riverside areas (banks, boats, distant buildings), and Thai architecture parts |
 | `src/places/impact-mats.js`, `src/places/impact-parts.js` | Materials and parts shared by the IMPACT buildings |
 | `src/places/impact-arena/seating.js` | Arena zone names, rows, and seat positions (does not depend on Three.js) |
 | `src/places/impact-motorexpo.js` | Motor Expo 2026 booth layout |

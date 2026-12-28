@@ -1,7 +1,7 @@
 // ใช้โดย tools/export.mjs: แปลงสถานที่เป็น GLB พร้อมภาพผิวและ UV ตามขนาดจริง
 import * as THREE from 'three'; import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'; import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { PHOTOS } from '3d-engine/look/photos.js'; import { images, ready } from '3d-engine/look/surface.js'; import { HUA_MAK, MUANG_THONG, CHAO_PHRAYA } from './places.js'; import { plainCopy } from '3d-engine/assets/export.js';
-images(PHOTOS); const PLACES = [...HUA_MAK, ...MUANG_THONG, ...CHAO_PHRAYA];
+import { PHOTOS } from '3d-engine/look/photos.js'; import { images, ready } from '3d-engine/look/surface.js'; import { HUA_MAK, MUANG_THONG, CHAO_PHRAYA, ASIATIQUE } from './places.js'; import { plainCopy } from '3d-engine/assets/export.js';
+images(PHOTOS); const PLACES = [...HUA_MAK, ...MUANG_THONG, ...CHAO_PHRAYA, ...ASIATIQUE];
 window.exportGLB = async (id, withSeats) => { const P = PLACES.find(p => p.id === id), st = P.build(), seats = st.getObjectByName('seats'); if (P.events) st.userData.setEvent?.(P.event); if (seats) st.remove(seats); await ready(); const out = plainCopy(st, true); out.name = id;
   out.traverse(o => { if (o.isMesh && !o.isInstancedMesh) o.geometry = mergeVertices(o.geometry, 1e-3); });
   if (withSeats && seats) { seats.traverse(o => { o.userData = {}; if (o.isMesh) o.material = new THREE.MeshStandardMaterial({ name: 'seat', roughness: .45, vertexColors: true }); }); out.add(seats); }
