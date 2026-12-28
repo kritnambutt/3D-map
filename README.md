@@ -43,7 +43,7 @@ The riverside warehouses with their arched brick gables, the 60 m Ferris wheel, 
 
 **Cars you can open** (Motor Expo 2026 and Motor Show 2026): 202 car models and 6 motorcycle shapes. Each car is built from the inside out: frame, suspension, engine or motors, battery, axles, and cabin first, then a body skin that can be swapped. Tap a car to open its doors, and tap it again to close them. To see the skeleton or change the skin, use the library page in [3D-engine](https://github.com/kritnambutt/3D-engine). There are no people in the halls.
 
-**Night** (กลางคืน): every area lights up: windows, street and car park lamps, moving headlights, floodlit landmarks, and reflections on the river. New places get this automatically.
+**Night** (กลางคืน): every area lights up: a deep blue sky, windows, street and car park lamps, cars with their lights on, floodlit landmarks, and reflections on the river. New places get this automatically.
 
 **Night shows** (ดูโชว์กลางคืน): Wat Arun, Rama VIII Bridge, and ICONSIAM each have three shows: Vijit Chao Phraya, New Year fireworks, and a golden show for King Rama X. Asiatique has a light show on the Ferris wheel and New Year fireworks, and the Democracy Monument has a light show and New Year fireworks (all four are simulated). Sanam Luang has floodlights only, out of respect for the ceremony. They use fireworks, drones, light beams, and a waterfall of sparks from the bridge. Tap a show in the place's panel to start it, เปลี่ยนมุม to move to the next viewpoint, and หยุด to stop.
 
