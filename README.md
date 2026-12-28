@@ -29,7 +29,7 @@ About 5.5 km of the river with both banks, other bridges, the Gold Line, piers, 
 
 1. **Wat Arun**: the central prang with its four corner prangs and mondops, walkable up to the second terrace, plus the ordination hall and its cloister, the giants' gate, the riverside pavilions, and the pier
 2. **Rama VIII Bridge**: the inverted-Y pylon with all 84 stay cables. Walk up from the stair towers onto the footpaths, or stroll through the park below
-3. **ICONSIAM**: the mall with its lens-shaped roof, the glass wall along the river, both residential towers, ICS, and the river park. Three floors inside can be walked: an atrium with a flower carpet and tree-shaped columns, a brand street with a dark glossy floor, and the SookSiam market around a pool with boats
+3. **ICONSIAM**: the mall with its lens-shaped roof, the glass wall along the river, both residential towers, ICS, and the river park. Three floors inside can be walked: an atrium with stacked curved balconies, tree-shaped columns, and a flower carpet; a two-storey brand hall with a dark glossy floor; and the SookSiam market, with rows of stalls, flags, and lanterns around a pool with boats. The two balconies above floor 2 can be seen but not walked
 
 **Floor plans** (แปลน): every place in all areas has a plan for each floor, showing rooms, toilets, fire stairs, escalators, and entrances. Tap a room to go and stand there. Dashed outlines mark estimates. Halls that host events have buttons to switch the event layout.
 
