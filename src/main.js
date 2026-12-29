@@ -7,7 +7,6 @@ import { images, ready, LIGHT } from '3d-engine/look/surface.js';
 import { createSky, skyEnv } from '3d-engine/look/sky.js';
 import { createSun, sunDir, SUN, loadLight, lightAt } from '3d-engine/look/light.js';
 import huaMakLight from '../data/hua-mak.light.bin';
-import muangThongLight from '../data/muang-thong.light.bin';
 import { buildArea } from './area.js';
 import { AREAS } from './areas.js';
 import { createLanding } from './landing.js';
@@ -26,7 +25,7 @@ import { WIND } from '3d-engine/assets/wind.js';
 import { createLive } from '3d-engine/vehicles/live.js';
 import carCode from 'worker:3d-engine/vehicles/worker.js';
 useWorker(carCode);
-const LIGHTS = { 'hua-mak': huaMakLight, 'muang-thong': muangThongLight };
+const LIGHTS = { 'hua-mak': huaMakLight }; // ย่านแรกฝังในไฟล์หลัก ย่านอื่นโหลดจาก map/ (ดู stepLight)
 
 const RAD = Math.PI / 180, $ = s => document.querySelector(s), canvas = $('#c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -42,7 +41,8 @@ const free = o => o.traverse(x => { if (x.isMesh) { x.geometry.dispose(); if (x.
 // ย่านใหญ่: ไฟล์แสงแยกรายสถานที่ วางข้าง index.html ใน map/ โหลดด้วย <script> จึงใช้ได้แม้เปิดไฟล์ด้วยดับเบิลคลิก  ไฟล์มี window.__light['ย่าน.สถานที่'] = ข้อความ
 const wideLight = {}; let zone = null, lightJob = null; window.__light = {};
 function useLight(b) { LIGHT.uVolA.value?.dispose(); LIGHT.uVolB.value?.dispose(); LIGHT.uVolA.value = LIGHT.uVolB.value = null; if (b) loadLight(b); else LIGHT.uVolOn.value = 0; }
-function stepLight() { if (!area.zones) return; let p = null, D = 1e9; for (const q of PLACES) { const d = Math.hypot(camera.position.x - q.center.e, camera.position.z + q.center.n); if (d < D) { D = d; p = q; } } if (D > 900 || p.id === zone) return; const k = area.id + '.' + p.id; zone = p.id; if (window.__light[k]) return useLight(window.__light[k]); if (wideLight[k]) return; const s = wideLight[k] = document.createElement('script'); s.src = `map/${k}.light.js`; lightJob = new Promise(ok => { s.onload = () => { if (area.zones && zone === p.id) useLight(window.__light[k]); ok(); }; s.onerror = () => { wideLight[k] = null; ok(); }; }); document.head.append(s); }
+function stepLight() { if (area.light) return zone === area.id ? undefined : sideLight(area.id, area.id); if (!area.zones) return; let p = null, D = 1e9; for (const q of PLACES) { const d = Math.hypot(camera.position.x - q.center.e, camera.position.z + q.center.n); if (d < D) { D = d; p = q; } } if (D > 900 || p.id === zone) return; sideLight(area.id + '.' + p.id, p.id); }
+function sideLight(k, id) { zone = id; if (window.__light[k]) return useLight(window.__light[k]); if (wideLight[k]) return; const s = wideLight[k] = document.createElement('script'); s.src = `map/${k}.light.js`; lightJob = new Promise(ok => { s.onload = () => { if (zone === id && k.startsWith(area.id)) useLight(window.__light[k]); ok(); }; s.onerror = () => { wideLight[k] = null; ok(); }; }); document.head.append(s); }
 // เงาไกลของย่านใหญ่: ขยับและขยายตามกล้อง
 let clear = 1; function fogTo() { const y = camera.position.y, w = area.wide ? 1 : 0; scene.fog.near = 260 + w * 240 + y * 1.5; scene.fog.far = scene.fog.near + (night ? 2100 : 2500) + w * (500 + y * 1.6); if (clear !== 1) { scene.fog.near *= clear; scene.fog.far *= clear; } }
 const sunAt = new THREE.Vector3(); let sunHalf = 0; function stepSun() { if (!area.wide) return; const h = camera.position.y, half = h > 1500 ? 2700 : h > 500 ? 1100 : 420, t = mode === 'map' || mode === 'orbit' ? orbit.target : camera.position, g = half / 5, x = Math.round(t.x / g) * g, z = Math.round(t.z / g) * g; if (sunHalf === half && sunAt.x === x && sunAt.z === z) return; sunHalf = half; sunAt.set(x, 0, z); const c = sun.far.shadow.camera; Object.assign(c, { left: -half, right: half, top: half, bottom: -half, near: -half, far: 1100 + half }); c.updateProjectionMatrix(); sun.far.shadow.bias = -.55 / (1100 + 2 * half); sun.far.shadow.normalBias = half > 500 ? half / 900 : .3; sun.setDir(night ? MOON : sunDir()); }
@@ -81,7 +81,7 @@ const DAY = { up: LIGHT.uSkyUp.value.clone(), side: LIGHT.uSkySide.value.clone()
 let play = null; function stopShow() { play?.dispose(); play = null; $('#showbar').hidden = true; document.body.classList.remove('show'); showEvents(); }
 function startShow(p, id) { const s = p.shows.find(q => q.id === id); stopShow(); if (place !== p) choose(p); if (!night) setNight(true); play = createShow(scene, p, s, nite, { lite: COARSE, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, water: area.ctx.level }); play.view = 0; $('#showname').textContent = s.name; $('#showbar').hidden = false; document.body.classList.add('show'); showEvents(); closePanel(); goSpot(s.views[0]); }
 function nextView() { const V = play.show.views; play.view = (play.view + 1) % V.length; if (place !== play.place) choose(play.place); goSpot(V[play.view]); }
-let night = false; function setNight(v) { night = v; if (!v && play) stopShow(); sun.setDir(v ? MOON : sunDir()); for (const l of [sun.far, sun.near]) { l.color.set(v ? 0x9fb6e8 : 0xffeccc); l.intensity = v ? .16 : SUN.E; } nite?.set(v); LIGHT.uSkyUp.value.copy(DAY.up).multiplyScalar(v ? .03 : 1); LIGHT.uSkySide.value.copy(DAY.side).multiplyScalar(v ? .03 : 1); LIGHT.uBounce.value = v ? .05 : 1; scene.environmentIntensity = v ? .06 : 1; sky.u.uNight.value = v ? 1 : 0; spots.forEach(l => { l.visible = v; l.intensity = v ? 2.2 : 0; }); scene.fog = new THREE.Fog(0, 260, v ? 1500 : 2700); scene.fog.color.setRGB(...(v ? [.0072, .0054, .0060] : [.73, .816, .902])); $('#night').setAttribute('aria-pressed', v); $('#night span').textContent = v ? 'กลางคืน' : 'กลางวัน'; }
+let night = false; function setNight(v) { night = v; if (!v && play) stopShow(); sun.setDir(v ? MOON : sunDir()); for (const l of [sun.far, sun.near]) { l.color.set(v ? 0x9fb6e8 : 0xffeccc); l.intensity = v ? .16 : SUN.E; } nite?.set(v); LIGHT.uSkyUp.value.copy(DAY.up).multiplyScalar(v ? .03 : 1); LIGHT.uSkySide.value.copy(DAY.side).multiplyScalar(v ? .03 : 1); LIGHT.uBounce.value = v ? .05 : 1; scene.environmentIntensity = v ? .06 : 1; sky.u.uNight.value = v ? 1 : 0; spots.forEach(l => { l.visible = v; l.intensity = v ? 2.2 : 0; }); scene.fog = new THREE.Fog(0, 260, v ? 1500 : 2700); scene.fog.color.setRGB(...(v ? [.0094, .0083, .0124] : [.73, .816, .902])); $('#night').setAttribute('aria-pressed', v); $('#night span').textContent = v ? 'กลางคืน' : 'กลางวัน'; }
 // ปรับรับแสงเหมือนตาคน: เข้าที่ร่มแล้วค่อยๆ สว่างขึ้น
 let expo = .82; const wantExpo = () => { if (inFair()) return HALL; const l = LIGHT.uVolOn.value ? lightAt(camera.position) : 1; return night ? 1.05 : Math.min(2.5, .82 / Math.max(.05, Math.min(1, l)) ** .5); };
 

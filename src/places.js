@@ -23,12 +23,18 @@ import * as exhib from './places/impact-exhibition/model.js';
 import { SPEC as EXHIB } from './places/impact-exhibition/spec.js';
 import * as chal from './places/impact-challenger/model.js';
 import { SPEC as CHAL } from './places/impact-challenger/spec.js';
+import * as sanam from './places/sanam-luang/model.js';
+import { SPEC as SANAM } from './places/sanam-luang/spec.js';
+import * as demo from './places/democracy-monument/model.js';
+import { SPEC as DEMO } from './places/democracy-monument/spec.js';
 import * as wat from './places/wat-arun/model.js';
 import { SPEC as WAT } from './places/wat-arun/spec.js';
 import * as rama8 from './places/rama8-bridge/model.js';
 import { SPEC as RAMA8 } from './places/rama8-bridge/spec.js';
 import * as icon from './places/iconsiam/model.js';
 import { SPEC as ICON } from './places/iconsiam/spec.js';
+import * as asia from './places/asiatique/model.js';
+import { SPEC as ASIA } from './places/asiatique/spec.js';
 import * as rooms from './places/hua-mak-rooms.js';
 // ห้องในโถงเติมเข้าไปในโมเดลเดิม: รวมรูปทรงและพื้นที่ชน
 const withRooms = (build, solids, R) => ({ build: () => { const g = build(), r = R.build(); r.name = 'rooms'; g.add(r); return g; }, solids: (u, v) => { const a = solids(u, v), b = R.solids(u, v); return b.length ? [...a, ...b] : a; } });
@@ -71,4 +77,10 @@ export const CHAO_PHRAYA = [
   imp(wat, WAT, { name: 'วัดอรุณราชวราราม', sub: 'ริมแม่น้ำเจ้าพระยา บางกอกใหญ่ กรุงเทพฯ', reach: 165, pin: 64, view: [[165, 70, 58], [0, 0, 20]], facts: () => [['ยอดพระปรางค์ในโมเดล', '≈ 57 ม.'], ['ข้อมูลทางการ', '81.85 ม.'], ['เส้นรอบฐาน', '234 ม.'], ['ปรางค์ทิศ', '4 องค์ ≈ 24 ม.']] }),
   imp(rama8, RAMA8, { name: 'สะพานพระราม 8', sub: 'บางยี่ขัน ถึง วัดสามพระยา กรุงเทพฯ', reach: 490, pin: 172, view: [[60, -330, 120], [40, 0, 62]], facts: () => [['ความยาวรวม', '475 ม.'], ['ช่วงกลาง', '300 ม.'], ['เสาสะพาน', '160 ม.'], ['สายเคเบิล', '84 เส้น'], ['เปิดใช้งาน', '7 พ.ค. 2545']] }),
   imp(icon, ICON, { gloss: icon.GLOSS, name: 'ไอคอนสยาม', sub: 'เจริญนคร คลองสาน กรุงเทพฯ', reach: 255, pin: 330, view: [[400, -190, 190], [10, 30, 90]], facts: () => [['ตึกสูงสุด', '317.95 ม. 70 ชั้น'], ['ตึกที่สอง', '272.2 ม. 52 ชั้น'], ['ผนังกระจกริมน้ำ', '≈ 300 ม.'], ['เปิดใช้งาน', '9 พ.ย. 2561']] }),
+  imp(sanam, SANAM, { name: 'สนามหลวง', sub: 'พระบรมมหาราชวัง พระนคร กรุงเทพฯ', reach: 420, pin: 58, view: [[-120, 210, 130], [0, -110, 6]], facts: () => [['พระเมรุมาศสูง', '41.14 ม.'], ['ขนาดฐาน', '47.30 × 50.07 ม.'], ['พระที่นั่งทรงธรรม', '125.50 × 51 ม.'], ['แสดงตามภาพ', 'กลาง ธ.ค. 2569']] }),
+  imp(demo, DEMO, { name: 'อนุสาวรีย์ประชาธิปไตย', sub: 'ถนนราชดำเนินกลาง พระนคร กรุงเทพฯ', reach: 265, pin: 44, view: [[-92, -84, 52], [0, 0, 7]], facts: () => [['ปีกสูง', '24 ม. สี่ด้าน'], ['ปืนใหญ่เล็กรอบวง', '75 กระบอก'], ['ลานวงกลม', '≈ 60 ม.'], ['เปิด', '24 มิ.ย. พ.ศ. 2483']] }),
+];
+// ---------- เอเชียทีค ----------
+export const ASIATIQUE = [
+  imp(asia, ASIA, { name: 'เอเชียทีค เดอะ ริเวอร์ฟรอนท์', sub: 'ริมแม่น้ำเจ้าพระยา บางคอแหลม กรุงเทพฯ', reach: 235, pin: 66, view: [[-150, 260, 105], [10, 10, 14]], facts: () => [['ชิงช้าสวรรค์', '≈ 60 ม. 42 กระเช้า'], ['หอชิงช้าแดง', '135 ม.'], ['โดมหกเหลี่ยม', '≈ 50 ม.'], ['โกดังริมน้ำ', '3 หลัง เดินเข้าได้'], ['เปิดใช้งาน', '27 เม.ย. 2555']] }),
 ];
