@@ -33,6 +33,13 @@ About 5.5 km of the river with both banks, other bridges, the Gold Line, piers, 
 4. **Sanam Luang**: the royal ceremonial ground as it stood in mid-December 2026, with the royal crematorium, the Song Tham hall, the pavilions, the lotus garden, and the tamarind rows around the oval
 5. **Grand Palace and Wat Phra Kaew**: walk in through the palace gates, across the lawn, and into the cloister. Inside are the golden chedi (about 53 m, measured from a photo), the Phra Mondop, the Royal Pantheon, the Angkor model, the eight coloured prangs, twelve pavilions, and pairs of giants. You can enter the ordination hall of the Emerald Buddha and several smaller halls, then walk on to the Dusit throne hall and up the front stairs of the Chakri throne hall to its front hall, both reception galleries, and the central throne room (frames hold plain panels, not portraits; the front hall and gallery sizes are estimates). The inner court is only outlined, as it is closed to visitors. Murals and interior fittings are invented
 6. **Democracy Monument**: the four 24 m wings on their relief bases, the turret with its golden bowls, 75 small cannons, and about 500 m of Ratchadamnoen Klang Avenue with its cream buildings, lamp posts, and flower beds
+7. **Golden Mount (Wat Saket)**: walk up the two-turn ramp past the row of bells to the terrace around the golden chedi, 77 m to the tip, with the ordination hall and its cloister below
+8. **Loha Prasat (Wat Ratchanatdaram)**: 37 golden spires on three tiers. Walk under the arches and climb to both balconies, then visit the ordination hall, the pavilion lawn, and Mahakan Fort
+9. **Wat Suthat and the Giant Swing**: the great hall on its double terrace with 28 Chinese stone pagodas, the cloister with its rows of Buddhas, the long ordination hall, and the red swing out front
+10. **Wat Pho**: the 46 m reclining Buddha indoors, the four great tiled chedis, the ordination hall inside its double cloister, and the four corner halls
+11. **Wat Mahathat**: two halls side by side behind the mondop, inside one cloister with lawns and corner chedis
+12. **Wat Rakhang**: the prang, the ordination hall, the yard of bells, the library, and the riverside garden with its pier
+13. **Wat Kalayanamit**: the tall riverside hall with its 15.4 m seated Buddha, the white bell tower, and the two smaller halls
 
 ## Asiatique The Riverfront (Charoen Krung, Bangkok)
 
@@ -46,7 +53,7 @@ The riverside warehouses with their arched brick gables, the 60 m Ferris wheel, 
 
 **Night** (กลางคืน): every area lights up: a deep blue sky, windows, street and car park lamps, cars with their lights on, floodlit landmarks, and reflections on the river. New places get this automatically.
 
-**Night shows** (ดูโชว์กลางคืน): Wat Arun, Rama VIII Bridge, and ICONSIAM each have three shows: Vijit Chao Phraya, New Year fireworks, and a golden show for King Rama X. Asiatique has a light show on the Ferris wheel and New Year fireworks, and the Democracy Monument has a light show and New Year fireworks (all four are simulated). The Grand Palace has one calm golden show without fireworks (simulated), and Sanam Luang has floodlights only, out of respect for the ceremony. They use fireworks, drones, light beams, and a waterfall of sparks from the bridge. Tap a show in the place's panel to start it, เปลี่ยนมุม to move to the next viewpoint, and หยุด to stop.
+**Night shows** (ดูโชว์กลางคืน): Wat Arun, Rama VIII Bridge, and ICONSIAM each have three shows: Vijit Chao Phraya, New Year fireworks, and a golden show for King Rama X. Asiatique has a light show on the Ferris wheel and New Year fireworks, and the Democracy Monument has a light show and New Year fireworks (all four are simulated). The Grand Palace has one calm golden show without fireworks (simulated), the Golden Mount has a temple-fair light show and New Year fireworks, Loha Prasat and the Giant Swing each have a colour show, and Wat Pho, Wat Rakhang, and Wat Kalayanamit have calm golden shows (all simulated). Sanam Luang and Wat Mahathat have floodlights only. They use fireworks, drones, light beams, and a waterfall of sparks from the bridge. Tap a show in the place's panel to start it, เปลี่ยนมุม to move to the next viewpoint, and หยุด to stop.
 
 **Tha Tien lane**: across the river from Wat Arun is a lane of shops with lit signs and a riverside deck, with the prang straight ahead.
 

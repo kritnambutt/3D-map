@@ -27,6 +27,20 @@ import * as sanam from './places/sanam-luang/model.js';
 import { SPEC as SANAM } from './places/sanam-luang/spec.js';
 import * as palace from './places/grand-palace/model.js';
 import { SPEC as PALACE } from './places/grand-palace/spec.js';
+import * as mount from './places/golden-mount/model.js';
+import { SPEC as MOUNT } from './places/golden-mount/spec.js';
+import * as loha from './places/loha-prasat/model.js';
+import { SPEC as LOHA } from './places/loha-prasat/spec.js';
+import * as suthat from './places/wat-suthat/model.js';
+import { SPEC as SUTHAT } from './places/wat-suthat/spec.js';
+import * as pho from './places/wat-pho/model.js';
+import { SPEC as PHO } from './places/wat-pho/spec.js';
+import * as mahathat from './places/wat-mahathat/model.js';
+import { SPEC as MAHATHAT } from './places/wat-mahathat/spec.js';
+import * as rakhang from './places/wat-rakhang/model.js';
+import { SPEC as RAKHANG } from './places/wat-rakhang/spec.js';
+import * as kalaya from './places/wat-kalayanamit/model.js';
+import { SPEC as KALAYA } from './places/wat-kalayanamit/spec.js';
 import * as demo from './places/democracy-monument/model.js';
 import { SPEC as DEMO } from './places/democracy-monument/spec.js';
 import * as wat from './places/wat-arun/model.js';
@@ -81,6 +95,13 @@ export const CHAO_PHRAYA = [
   imp(icon, ICON, { gloss: icon.GLOSS, name: 'ไอคอนสยาม', sub: 'เจริญนคร คลองสาน กรุงเทพฯ', reach: 255, pin: 330, view: [[400, -190, 190], [10, 30, 90]], facts: () => [['ตึกสูงสุด', '317.95 ม. 70 ชั้น'], ['ตึกที่สอง', '272.2 ม. 52 ชั้น'], ['ผนังกระจกริมน้ำ', '≈ 300 ม.'], ['เปิดใช้งาน', '9 พ.ย. 2561']] }),
   imp(sanam, SANAM, { name: 'สนามหลวง', sub: 'ท้องสนามหลวง พระนคร กรุงเทพฯ', reach: 420, pin: 58, view: [[-120, 210, 130], [0, -110, 6]], facts: () => [['พระเมรุมาศสูง', '41.14 ม.'], ['ขนาดฐาน', '47.30 × 50.07 ม.'], ['พระที่นั่งทรงธรรม', '125.50 × 51 ม.'], ['แสดงตามภาพ', 'กลาง ธ.ค. 2569']] }),
   imp(palace, PALACE, { name: 'พระบรมมหาราชวังและวัดพระแก้ว', sub: 'ถนนหน้าพระลาน พระนคร กรุงเทพฯ', reach: 560, pin: 52, view: [[-150, 150, 96], [-10, -40, 6]], facts: () => [['พระศรีรัตนเจดีย์', '≈ 53 ม. (วัดจากภาพ)'], ['ปรางค์แปดองค์', 'หน้าวัด เรียงเหนือใต้'], ['พระแก้วมรกตสูง', '66 ซม.'], ['เข้าได้', 'พระอุโบสถ พระมณฑป จักรี ดุสิต อมรินทร์'], ['แนวกำแพงรอบ', '≈ 1.9 กม.']] }),
+  imp(mount, MOUNT, { name: 'ภูเขาทอง วัดสระเกศ', sub: 'ป้อมปราบศัตรูพ่าย กรุงเทพฯ', reach: 230, pin: 84, view: [[-120, -110, 72], [0, 0, 34]], facts: () => [['สูงรวมเจดีย์', '77 ม. (ตามบทความ Kapook)'], ['ทางขึ้น', '344 ขั้น'], ['ทางเดินวน', '2 รอบ (ประมาณ)'], ['เข้าได้', 'ลานเจดีย์ วิหาร พระอุโบสถ']] }),
+  imp(loha, LOHA, { name: 'โลหะปราสาท วัดราชนัดดาราม', sub: 'ถนนมหาไชย พระนคร กรุงเทพฯ', reach: 170, pin: 46, view: [[-62, 66, 46], [0, 0, 14]], facts: () => [['ยอดปราสาท', '37 ยอด (24 / 12 / 1)'], ['สูง', '36 ม.'], ['เดินได้', 'ใต้ซุ้ม ระเบียงชั้น 2 และ 3']] }),
+  imp(suthat, SUTHAT, { name: 'วัดสุทัศน์และเสาชิงช้า', sub: 'ถนนบำรุงเมือง พระนคร กรุงเทพฯ', reach: 190, pin: 42, view: [[-110, 130, 78], [4, 0, 6]], facts: () => [['พระศรีศากยมุนี', 'สูงราว 8 ม.'], ['ถะหินจีน', '28 องค์'], ['เสาชิงช้าสูง', '≈ 21 ม.'], ['เข้าได้', 'พระวิหารหลวง พระอุโบสถ']] }),
+  imp(pho, PHO, { name: 'วัดโพธิ์', sub: 'วัดพระเชตุพนวิมลมังคลาราม พระนคร กรุงเทพฯ', reach: 250, pin: 54, view: [[-150, -150, 90], [-40, 0, 6]], facts: () => [['พระพุทธไสยาส', 'ยาว 46 ม.'], ['พระมหาเจดีย์สี่รัชกาล', '≈ 42 ม.'], ['เข้าได้', 'วิหารพระนอน พระอุโบสถ วิหารทิศ']] }),
+  imp(mahathat, MAHATHAT, { name: 'วัดมหาธาตุ', sub: 'ข้างสนามหลวง พระนคร กรุงเทพฯ', reach: 150, pin: 36, view: [[110, -84, 60], [0, 0, 6]], facts: () => [['พระวิหารและพระอุโบสถ', 'ขนานกันในพระระเบียงเดียว'], ['เข้าได้', 'พระวิหาร พระอุโบสถ พระมณฑป']] }),
+  imp(rakhang, RAKHANG, { name: 'วัดระฆังโฆสิตาราม', sub: 'ริมแม่น้ำเจ้าพระยา บางกอกน้อย กรุงเทพฯ', reach: 170, pin: 44, view: [[140, 60, 54], [20, 0, 6]], facts: () => [['พระปรางค์', '≈ 31 ม. (ประมาณ)'], ['ลานระฆัง', '14 ใบ (ประมาณ)'], ['เข้าได้', 'พระอุโบสถ วิหารริมน้ำ ศาลาการเปรียญ']] }),
+  imp(kalaya, KALAYA, { name: 'วัดกัลยาณมิตร', sub: 'ริมแม่น้ำเจ้าพระยา ธนบุรี กรุงเทพฯ', reach: 190, pin: 58, view: [[70, 160, 74], [0, 0, 12]], facts: () => [['หลวงพ่อโต หน้าตัก', '11.75 ม.'], ['สูง', '15.44 ม.'], ['เข้าได้', 'พระวิหารหลวง วิหารน้อย พระอุโบสถ']] }),
   imp(demo, DEMO, { name: 'อนุสาวรีย์ประชาธิปไตย', sub: 'ถนนราชดำเนินกลาง พระนคร กรุงเทพฯ', reach: 265, pin: 44, view: [[-92, -84, 52], [0, 0, 7]], facts: () => [['ปีกสูง', '24 ม. สี่ด้าน'], ['ปืนใหญ่เล็กรอบวง', '75 กระบอก'], ['ลานวงกลม', '≈ 60 ม.'], ['เปิด', '24 มิ.ย. พ.ศ. 2483']] }),
 ];
 // ---------- เอเชียทีค ----------
