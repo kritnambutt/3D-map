@@ -42,6 +42,8 @@ import { SPEC as RAKHANG } from './places/wat-rakhang/spec.js';
 import * as kalaya from './places/wat-kalayanamit/model.js';
 import { SPEC as KALAYA } from './places/wat-kalayanamit/spec.js';
 import * as demo from './places/democracy-monument/model.js';
+import * as yaowarat from './places/yaowarat/model.js';
+import { SPEC as YAOWARAT } from './places/yaowarat/spec.js';
 import { SPEC as DEMO } from './places/democracy-monument/spec.js';
 import * as wat from './places/wat-arun/model.js';
 import { SPEC as WAT } from './places/wat-arun/spec.js';
@@ -102,6 +104,7 @@ export const CHAO_PHRAYA = [
   imp(mahathat, MAHATHAT, { name: 'วัดมหาธาตุ', sub: 'ข้างสนามหลวง พระนคร กรุงเทพฯ', reach: 150, pin: 36, view: [[110, -84, 60], [0, 0, 6]], facts: () => [['พระวิหารและพระอุโบสถ', 'ขนานกันในพระระเบียงเดียว'], ['เข้าได้', 'พระวิหาร พระอุโบสถ พระมณฑป']] }),
   imp(rakhang, RAKHANG, { name: 'วัดระฆังโฆสิตาราม', sub: 'ริมแม่น้ำเจ้าพระยา บางกอกน้อย กรุงเทพฯ', reach: 170, pin: 44, view: [[140, 60, 54], [20, 0, 6]], facts: () => [['พระปรางค์', '≈ 31 ม. (ประมาณ)'], ['ลานระฆัง', '14 ใบ (ประมาณ)'], ['เข้าได้', 'พระอุโบสถ วิหารริมน้ำ ศาลาการเปรียญ']] }),
   imp(kalaya, KALAYA, { name: 'วัดกัลยาณมิตร', sub: 'ริมแม่น้ำเจ้าพระยา ธนบุรี กรุงเทพฯ', reach: 190, pin: 58, view: [[70, 160, 74], [0, 0, 12]], facts: () => [['หลวงพ่อโต หน้าตัก', '11.75 ม.'], ['สูง', '15.44 ม.'], ['เข้าได้', 'พระวิหารหลวง วิหารน้อย พระอุโบสถ']] }),
+  imp(yaowarat, YAOWARAT, { name: 'ถนนเยาวราช', sub: 'ไชน่าทาวน์ สัมพันธวงศ์ กรุงเทพฯ', reach: 480, pin: 40, view: [[-190, -90, 74], [20, 0, 6]], facts: () => [['ถนนกว้าง', '20 ม. (Wikipedia)'], ['ช่วงที่เดินได้', '≈ 800 ม. จากแยกราชวงศ์'], ['ป้ายไฟ', `${yaowarat.SIGNS.length} ป้าย (ชื่อร้านแต่งขึ้น)`], ['แผงอาหาร', `${yaowarat.STALLS.length} แผง`]] }),
   imp(demo, DEMO, { name: 'อนุสาวรีย์ประชาธิปไตย', sub: 'ถนนราชดำเนินกลาง พระนคร กรุงเทพฯ', reach: 265, pin: 44, view: [[-92, -84, 52], [0, 0, 7]], facts: () => [['ปีกสูง', '24 ม. สี่ด้าน'], ['ปืนใหญ่เล็กรอบวง', '75 กระบอก'], ['ลานวงกลม', '≈ 60 ม.'], ['เปิด', '24 มิ.ย. พ.ศ. 2483']] }),
 ];
 // ---------- เอเชียทีค ----------

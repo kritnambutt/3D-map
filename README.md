@@ -40,6 +40,7 @@ About 5.5 km of the river with both banks, other bridges, the Gold Line, piers, 
 11. **Wat Mahathat**: two halls side by side behind the mondop, inside one cloister with lawns and corner chedis
 12. **Wat Rakhang**: the prang, the ordination hall, the yard of bells, the library, and the riverside garden with its pier
 13. **Wat Kalayanamit**: the tall riverside hall with its 15.4 m seated Buddha, the white bell tower, and the two smaller halls
+14. **Yaowarat Road**: about 800 m of Chinatown from Ratchawong junction to the Odeon circle and its gate, under layers of hanging signs that light up at night, with gold shops, food stalls, lantern strings, tuk-tuks, and streaks of car light. Shop names are invented
 
 ## Asiatique The Riverfront (Charoen Krung, Bangkok)
 
@@ -53,7 +54,7 @@ The riverside warehouses with their arched brick gables, the 60 m Ferris wheel, 
 
 **Night** (กลางคืน): every area lights up: a deep blue sky, windows, street and car park lamps, cars with their lights on, floodlit landmarks, and reflections on the river. New places get this automatically.
 
-**Night shows** (ดูโชว์กลางคืน): Wat Arun, Rama VIII Bridge, and ICONSIAM each have three shows: Vijit Chao Phraya, New Year fireworks, and a golden show for King Rama X. Asiatique has a light show on the Ferris wheel and New Year fireworks, and the Democracy Monument has a light show and New Year fireworks (all four are simulated). The Grand Palace has one calm golden show without fireworks (simulated), the Golden Mount has a temple-fair light show and New Year fireworks, Loha Prasat and the Giant Swing each have a colour show, and Wat Pho, Wat Rakhang, and Wat Kalayanamit have calm golden shows (all simulated). Sanam Luang and Wat Mahathat have floodlights only. They use fireworks, drones, light beams, and a waterfall of sparks from the bridge. Tap a show in the place's panel to start it, เปลี่ยนมุม to move to the next viewpoint, and หยุด to stop.
+**Night shows** (ดูโชว์กลางคืน): Wat Arun, Rama VIII Bridge, and ICONSIAM each have three shows: Vijit Chao Phraya, New Year fireworks, and a golden show for King Rama X. Asiatique has a light show on the Ferris wheel and New Year fireworks, and the Democracy Monument has a light show and New Year fireworks (all four are simulated). The Grand Palace has one calm golden show without fireworks (simulated), the Golden Mount has a temple-fair light show and New Year fireworks, Loha Prasat and the Giant Swing each have a colour show, Yaowarat has a Chinese New Year show and a flashing neon show, and Wat Pho, Wat Rakhang, and Wat Kalayanamit have calm golden shows (all simulated). Sanam Luang and Wat Mahathat have floodlights only. They use fireworks, drones, light beams, and a waterfall of sparks from the bridge. Tap a show in the place's panel to start it, เปลี่ยนมุม to move to the next viewpoint, and หยุด to stop.
 
 **Tha Tien lane**: across the river from Wat Arun is a lane of shops with lit signs and a riverside deck, with the prang straight ahead.
 

@@ -15,6 +15,7 @@ import { SPEC as PO } from './wat-pho/spec.js';
 import { SPEC as MH } from './wat-mahathat/spec.js';
 import { SPEC as RK } from './wat-rakhang/spec.js';
 import { SPEC as KL } from './wat-kalayanamit/spec.js';
+import { SPEC as YW } from './yaowarat/spec.js';
 import { SPEC as DM } from './democracy-monument/spec.js';
 import { skin } from '3d-engine/assets/skins.js';
 import { kit } from '3d-engine/kit.js';
@@ -37,6 +38,9 @@ const inDemo = (x, y) => { const [u, v] = uvD(x, y); return Math.hypot(u, v) < 4
 const rect = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], disc = r => Array.from({ length: 24 }, (_, i) => [r * Math.cos(i * .2618), r * Math.sin(i * .2618)]);
 const WATS = [[GM, disc(58), rect(92, 124, -53, 1), rect(138, 206, -52, 0)], [LP, LP.yard], [SU, SU.wall.pts, SU.plaza], [PO, PO.wall.pts], [MH, MH.court], [RK, RK.yard], [KL, KL.yard, KL.front]].map(([q, ...P]) => ({ c: q.center, uv: local(q), P, r: Math.max(...P.flat().map(p => Math.hypot(...p))) + 2 }));
 const inTemple = (x, y) => WATS.some(w => Math.hypot(x - w.c.e, y - w.c.n) < w.r && w.P.some(p => inPoly(...w.uv(x, y), p)));
+// เยาวราช: ถนนกับทางเท้าและตึกแถวสองฝั่งมีโมเดลแทนแล้ว  offYao = [ห่างจากกลางถนน, ระยะตามถนน]
+const uvY = local(YW), offYao = (x, y) => { const [u, v] = uvY(x, y); if (Math.abs(u) > 520 || Math.abs(v) > 130) return [1e9, 0]; let m = 1e9, s = 0, d = 0; for (let i = 0; i < YW.line.length - 1; i++) { const [a, b] = YW.line[i], [c, e] = YW.line[i + 1], l = Math.hypot(c - a, e - b), t = Math.max(0, Math.min(1, ((u - a) * (c - a) + (v - b) * (e - b)) / l / l)), q = Math.hypot(u - a - (c - a) * t, v - b - (e - b) * t); if (q < m) { m = q; s = d + l * t; } d += l; } return [m, s]; };
+const onYao = (x, y) => offYao(x, y)[0] < YW.road.half + YW.road.walk + .4, ownYao = b => { const c = mid(b.p), [m, s] = offYao(...c), K = YW.road.half + YW.road.walk; return s > YW.detail[0] + 6 && s < YW.detail[1] + 4 && (m < K + YW.shop.depth * .8 || b.p.some(q => offYao(...q)[0] < K + 5)) || b.p.some(q => offYao(...q)[0] < K - .5) || m < K + 2; };
 const NEAR = [[WAT.center, 235], [R8.center, 230], [ICON.center, 250], [SL.center, 250], [GP.center, 240], [DM.center, 230]], zone = (x, y, k = 1, m = 0) => NEAR.some(([c, r]) => Math.hypot(x - c.e, y - c.n) < r * k - m);
 const wet = wetGrid(RIVER, -1700, -3300);
 const cover = (x, y) => OSM.cover.some(([a, b, c, d]) => x > a && x < b && y > c && y < d);
@@ -45,7 +49,7 @@ const box = (a, b) => { const p = LL(...a), q = LL(...b); return [p[0], q[0], p[
 // ตึกสูงที่รู้ความสูง [ละติจูด, ลองจิจูด, สูง ม., สี]
 const TALL = [[13.72872, 100.51098, 123, 0xe9e6de, 'hilton'], [13.72922, 100.51385, 101, 0xe4ddcf], [13.7263, 100.5150, 132, 0x7fa9a6], [13.7228, 100.5112, 152, 0x93a5a8], [13.7216, 100.5141, 96, 0xe8dfcf], [13.7238, 100.5144, 62, 0xe9e4d8], [13.7580, 100.4858, 78, 0xe6e8e6], [13.7566, 100.4853, 52, 0xdfe4e6], [13.7728, 100.4940, 62, 0xe9e7e0]];
 const HI = matchTall(TALL, OSM.buildings, LL);
-const gone = [], light = []; for (const b of OSM.buildings) { const [x, y] = mid(b.p); if (inWat(x, y) || inR8(x, y) || inIcon(x, y) || inLane(x, y) || ownSanam(x, y) || inPalace(x, y) || inTemple(x, y) || b.p.filter(q => inTemple(...q)).length >= b.p.length * .4 || ownDemo(x, y, b.id)) gone.push(b); else if (HI.has(b.id) || thai(x, y) || kuti(x, y) || !zone(x, y)) light.push(b); }
+const gone = [], light = []; for (const b of OSM.buildings) { const [x, y] = mid(b.p); if (inWat(x, y) || inR8(x, y) || inIcon(x, y) || inLane(x, y) || ownSanam(x, y) || inPalace(x, y) || inTemple(x, y) || b.p.filter(q => inTemple(...q)).length >= b.p.length * .4 || ownDemo(x, y, b.id) || ownYao(b)) gone.push(b); else if (HI.has(b.id) || thai(x, y) || kuti(x, y) || !zone(x, y)) light.push(b); }
 const HIDE = new Set([...gone, ...light].map(b => b.id));
 
 // ยอดเจดีย์และอาคารเด่นริมน้ำ ทรงย่อ ตำแหน่งจากแผนที่ ความสูงจากข้อมูลทั่วไป (ประมาณ)
@@ -81,7 +85,7 @@ function around() { const g = new THREE.Group(), solid = [], trees = []; g.name 
 const WAT_TREES = [[69, 20, 'padauk', .8], [44, 50, 'rain-tree-young', .9], [52, 62, 'golden-shower', .9], [47, 76, 'padauk', 1], [54, 88, 'rain-tree', .55], [44, 104, 'rain-tree-young', 1], [30, 104, 'mango', 1], [18, 92, 'padauk', .9], [12, 70, 'rain-tree-young', 1], [24, 50, 'bungur', .9], [-20, 48, 'bodhi', .5], [-22, 78, 'mango', .9], [66, -18, 'mango', .9], [74, -14, 'padauk', .8], [82, -30, 'rain-tree-young', .9], [38, -22, 'golden-shower', .8], [66, 92, 'golden-shower', .7], [70, 58, 'coconut', .8], [79, 24, 'rain-tree-young', .75], [72, 36, 'shrub-ixora', 1], [60, 44, 'shrub-ixora', 1], [86, 2, 'shrub-ixora', 1], [88, -8, 'shrub-ixora', 1.1], [-38, 28, 'padauk', .8], [-40, -10, 'mango', .8]];
 export const CTX = {
   name: 'chao-phraya', land: true, level: LEVEL, isWet: (x, y) => wet(x, y), half: 3300, cx: 0, cy: 0, near: 3000, far: 0, wet: RIVER, hot: gone.filter(b => !inLane(...mid(b.p))).map(b => b.id), replaced: { includes: id => HIDE.has(id) || id >= 9e8 && false }, around, ground,
-  inside: (x, y, m = 0) => zone(x, y, 1.25, m), front: () => false, built: (x, y) => wet(x, y) || inWat(x, y) || inR8(x, y) || inIcon(x, y) || inLane(x, y) || inSanam(x, y) || inPalace(x, y) || inTemple(x, y) || inDemo(x, y), cut: (x, y) => inWat(x, y) || inIcon(x, y) || inLane(x, y) || inSanam(x, y) || inWall(x, y) || inTemple(x, y) || inDemo(x, y) || wet(x, y), extras({ put }) { for (const q of this.lane) put(...q);
+  inside: (x, y, m = 0) => zone(x, y, 1.25, m), front: () => false, built: (x, y) => wet(x, y) || inWat(x, y) || inR8(x, y) || inIcon(x, y) || inLane(x, y) || inSanam(x, y) || inPalace(x, y) || inTemple(x, y) || inDemo(x, y) || onYao(x, y), cut: (x, y) => inWat(x, y) || inIcon(x, y) || inLane(x, y) || inSanam(x, y) || inWall(x, y) || inTemple(x, y) || inDemo(x, y) || onYao(x, y) || wet(x, y), extras({ put }) { for (const q of this.lane) put(...q);
     bankLamps(RIVER, put, (x, y) => !inWat(x, y) && !inR8(x, y) && !inIcon(x, y) && !inLane(x, y)); },
   spot: r => { const near = r() < .4, z = OSM.cover[Math.floor(r() * OSM.cover.length)]; if (near) { const [c, R] = NEAR[Math.floor(r() * NEAR.length)], a = r() * 6.283, d = Math.sqrt(r()) * R * 1.3; return [c.e + Math.cos(a) * d, c.n + Math.sin(a) * d]; } return [z[0] + r() * (z[1] - z[0]), z[2] + r() * (z[3] - z[2])]; }, trees: [700, 950, 1250], tries: 16000,
   city: { n: 22000, trees: 5000, spread: 5600, tall: (x, y) => Math.hypot(x - WAT.center.e, y - WAT.center.n) > 1700 && x > -1500 || Math.hypot(x, y) > 3200, ok: (x, y) => !cover(x, y) && ![[0, 0], [42, 0], [-42, 0], [0, 42], [0, -42]].some(([a, b]) => inPoly(x + a, y + b, RIVER) || inTemple(x + a * .4, y + b * .4)) },
