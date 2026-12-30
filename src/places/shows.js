@@ -4,6 +4,7 @@
 //   views = รหัสจุดชมของสถานที่ เรียงตามที่ปุ่ม "เปลี่ยนมุม" พาไป มุมแรกคือที่พาไปเมื่อกดดู
 import { deckZ } from './rama8-bridge/model.js';
 import { KRUNG_SHOWS } from './krung-nights.js';
+import { SHOW as YAOWARAT } from './yaowarat/night.js';
 const line = (a, b, n, z) => Array.from({ length: n }, (_, i) => [a[0] + (b[0] - a[0]) * i / (n - 1), a[1] + (b[1] - a[1]) * i / (n - 1), z]);
 const fall = [], D0 = 46, D1 = 306; for (let u = D0; u < D1; u += 26) for (const s of [-1, 1]) fall.push([[u, s * 15, deckZ(u) - .4], [u + 26, s * 15, deckZ(u + 26) - .4]]);
 const deckBeams = c => Array.from({ length: 12 }, (_, i) => ({ at: [40 + i * 24, i % 2 ? 13 : -13, deckZ(40 + i * 24)], c, h: 210, sway: .16, k: .9 }));
@@ -13,7 +14,7 @@ const RIVER = [[195, -500], [220, -400], [220, -300], [252, -200], [245, -100], 
 const blue = [0x7ab8ff, 0x4a7bff], pink = [0xff5ad0, 0xb46aff];
 const WHEEL = { at: [131, -36, 33.4], right: [0, 1], ax: [1, 0], r: 25.4, half: 1.6 };
 export const SHOWS = {
-  ...KRUNG_SHOWS,
+  ...KRUNG_SHOWS, ...YAOWARAT,
   'wat-arun': [
     { id: 'vijit', name: 'วิจิตรเจ้าพระยา', note: 'งานจริงปี 2569 จัด 13 พ.ย. ถึง 13 ธ.ค. และมีโดรนแปรอักษรที่วัดอรุณ รูปโดรนและจังหวะพลุในนี้แต่งขึ้นเอง', views: ['terrace', 'lane', 'river', 'pier', 'sky'], fx: { seed: 4, start: 1, tintId: 'prang', tint: [0xff4fc8, 0x7a6bff, 0xffb23e, 0x39c6ff], tintK: 1.1, beams: watBeams([0x3a66ff, 0x5a4aff, 0xb44aff]), drones: { at: [-6, 4, 126], right: [0, 1], size: 92, seq: [{ d: 'heart', c: [0xff5a5a, 0x8ab4ff, 0x6a7dff, 0xff5a5a], t: 3, hold: 9 }, { d: 'prang', c: [0xffd070, 0xffa93a], t: 15, hold: 8 }, { d: 'lotus', c: [0xff8ad8, 0xff5ab0, 0x6affc0], t: 26, hold: 8 }, { d: 'วิจิตร\nเจ้าพระยา', c: [0x9ab8ff, 0xc07aff], t: 37, hold: 12 }, { d: 'bridge', c: [0xffc04a, 0x5ad0ff], t: 52, hold: 9 }] }, sites: [[128, -90, 74], [140, -140, 86], [118, 150, 82], [90, 200, 92]], waves: [[14, 16, 2, ['peony', 'ring'], .7], [36, 39, 3, ['peony', 'crackle'], .8], [62, 73, 3.2, ['peony', 'big', 'crackle', 'ring'], .9]], fans: [[12.5, [[104, -52], [96, 62]], 11, 62], [35, [[104, -52], [96, 62]], 11, 70], [50, [[104, -52], [96, 62]], 11, 62], [70, [[104, -52], [96, 62]], 13, 76]] } },
     { id: 'newyear', name: 'พลุปีใหม่', note: 'โชว์จำลอง: นับถอยหลังด้วยโดรนแล้วจุดพลุเหนือแม่น้ำ', views: ['terrace', 'river', 'lane', 'sky', 'pier'], fx: { seed: 12, start: 1, drones: { at: [-6, 4, 118], right: [0, 1], size: 84, seq: [['3', 2], ['2', 5.4], ['1', 8.8]].map(([d, t]) => ({ d, c: [0xffffff, 0xffd25a], t, hold: 2 })).concat([{ d: 'สวัสดี\nปีใหม่ 2570', c: [0xffd25a, 0xff6a6a], t: 13, hold: 16 }, { d: 'burst', c: blue, t: 34, hold: 8 }]) }, sites: [[135, -110, 100], [150, -170, 118], [120, 150, 110], [95, 215, 120], [140, 40, 150], [-90, -70, 140], [-80, 130, 140]], waves: [[12.5, 20, 3.4, ['peony', 'big', 'ring'], 1], [20, 44, 2.6, ['peony', 'willow', 'crackle', 'ring'], 1], [44, 60, 3.4, ['big', 'willow', 'peony'], 1.1], [60, 72, 6, ['big', 'peony', 'crackle', 'willow'], 1.2]], fans: [[12.4, [[104, -52], [96, 62]], 13, 78], [44, [[104, -52], [96, 62]], 13, 78], [66, [[104, -52], [96, 62]], 13, 88]] } },
