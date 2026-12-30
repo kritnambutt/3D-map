@@ -8,6 +8,7 @@ import { INGLOW } from './iconsiam/inside.js';
 import { SPEC as WAT } from './wat-arun/spec.js';
 import { SPEC as GP } from './grand-palace/spec.js';
 const CK = (x, y) => { const a = GP.chakri.deg * Math.PI / 180, c = Math.cos(a), k = Math.sin(a); return [GP.chakri.u + c * x - k * y, GP.chakri.v + k * x + c * y]; }; // พิกัดในพระที่นั่งจักรี → พิกัดวัง
+import { KRUNG_NIGHTS } from './krung-nights.js';
 import { SPEC as S5 } from './sanam-luang/spec.js';
 const GOLD = 0xffb23e, AMBER = 0xffa040, WHITE = 0xfff0d8, list = (a, b, s, f) => { const L = []; for (let x = a; x <= b; x += s) L.push(...[f(x)].flat()); return L; };
 const CR = WAT.corner.r, salas = WAT.salas;
@@ -61,3 +62,4 @@ export const NIGHTS = {
   'indoor-huamark': { spots: list(0, 345, 15, a => ({ at: [92 * Math.cos(a * Math.PI / 180), 92 * Math.sin(a * Math.PI / 180), 0], r: 24, k: 1.3, c: 0xffdcae })), wash: [{ at: [0, 0, .5], ring: 80, r: 92, h: 34, k: .9, c: 0xffe0b0, soft: .35 }] },
   'pool-huamark': { spots: list(0, 345, 15, a => ({ at: [84 * Math.cos(a * Math.PI / 180), 84 * Math.sin(a * Math.PI / 180), 0], r: 22, k: 1.2, c: 0xf0f4ff })), wash: [{ at: [0, 0, .5], ring: 70, r: 85, h: 24, k: .8, c: 0xe6f2ff, soft: .35 }] },
 };
+Object.defineProperties(NIGHTS, Object.getOwnPropertyDescriptors(KRUNG_NIGHTS)); // วัดรอบเกาะรัตนโกสินทร์ คำนวณตอนเปิดย่านเท่านั้น

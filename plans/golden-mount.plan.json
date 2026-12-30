@@ -1,0 +1,129 @@
+{
+ "subject": "golden-mount",
+ "units": "metres",
+ "axes": "u=ตะวันออก v=เหนือ z=สูง รอบ center",
+ "spec": {
+  "id": "golden-mount",
+  "center": {
+   "e": 785.5,
+   "n": 718
+  },
+  "tiltDeg": 5,
+  "hill": {
+   "r": 50,
+   "z": 3
+  },
+  "terrace": {
+   "half": 14,
+   "z": 49.5,
+   "h": 5.4
+  },
+  "chedi": {
+   "r": 7,
+   "h": 21.6
+  },
+  "corner": {
+   "d": 10.8,
+   "h": 7.6,
+   "r": 1.5
+  },
+  "ramp": {
+   "turns": 2,
+   "r0": 30.5,
+   "r1": 16.8,
+   "z0": 3,
+   "w": 3
+  },
+  "hall": {
+   "u": 108,
+   "v": -26,
+   "a": 19,
+   "w": 8.5
+  },
+  "ubosot": {
+   "u": 172,
+   "v": -26,
+   "a": 22,
+   "w": 10,
+   "gal": [
+    33,
+    25
+   ]
+  },
+  "foot": [
+   [
+    -6,
+    62,
+    "u",
+    13,
+    5
+   ],
+   [
+    27,
+    60,
+    "v",
+    7,
+    4.6
+   ],
+   [
+    -76,
+    -61,
+    "u",
+    9,
+    6
+   ]
+  ],
+  "bells": 24,
+  "steps": 344
+ },
+ "sources": {
+  "center": {
+   "basis": "measured",
+   "from": "วัดจากภาพมุมบนใน Google Maps 29 ธ.ค. 2026 (±1.5 ม.)"
+  },
+  "tiltDeg": {
+   "basis": "measured",
+   "from": "วัดจากภาพมุมบนใน Google Maps 29 ธ.ค. 2026 (±1.5 ม.)"
+  },
+  "hill": {
+   "basis": "source",
+   "from": "travel.kapook.com/view/152161 ลงไว้ว่าสูง 77 ม. รวมเจดีย์ สัดส่วนประมาณจากภาพกลางคืนใน Wikimedia Commons"
+  },
+  "terrace": {
+   "basis": "measured",
+   "from": "วัดจากภาพมุมบนใน Google Maps 29 ธ.ค. 2026 (±1.5 ม.) ความสูงสัดส่วนประมาณจากภาพกลางคืนใน Wikimedia Commons"
+  },
+  "chedi": {
+   "basis": "estimate",
+   "from": "สัดส่วนประมาณจากภาพกลางคืนใน Wikimedia Commons ลานกว้าง 28 ม. ต่อยอดสูงเหนือหลังคาลาน ≈ 1 : 0.76"
+  },
+  "corner": {
+   "basis": "estimate",
+   "from": "สัดส่วนประมาณจากภาพกลางคืนใน Wikimedia Commons"
+  },
+  "ramp": {
+   "basis": "estimate",
+   "from": "จำนวนรอบและความกว้างสัดส่วนประมาณจากภาพกลางคืนใน Wikimedia Commons รัศมีเทียบภาพมุมบน"
+  },
+  "hall": {
+   "basis": "measured",
+   "from": "วัดจากภาพมุมบนใน Google Maps 29 ธ.ค. 2026 (±1.5 ม.) ความสูงประมาณ"
+  },
+  "ubosot": {
+   "basis": "measured",
+   "from": "วัดจากภาพมุมบนใน Google Maps 29 ธ.ค. 2026 (±1.5 ม.) ความสูงประมาณ"
+  },
+  "foot": {
+   "basis": "measured",
+   "from": "วัดจากภาพมุมบนใน Google Maps 29 ธ.ค. 2026 (±1.5 ม.) ความสูงประมาณ"
+  },
+  "bells": {
+   "basis": "estimate",
+   "from": "จำนวนระฆังประมาณ"
+  },
+  "steps": {
+   "basis": "source",
+   "from": "ป้ายที่ทางขึ้นในภาพ Wikimedia Commons บอก 344 ขั้น"
+  }
+ }
+}
