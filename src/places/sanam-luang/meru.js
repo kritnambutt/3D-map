@@ -1,7 +1,7 @@
 // พระเมรุมาศทรงมณฑปยอดเจ็ดชั้น พระที่นั่งทรงธรรม ทิม และหอมุม ตามภาพช่วงกลางเดือนธันวาคม 2569
 import { BODY, loft, thaiRoof, rot } from '../river-parts.js';
 import { forest } from '3d-engine/assets/trees.js';
-import { spire } from './palace.js';
+import { spire } from '../krung-parts.js';
 import { SPEC as S } from './spec.js';
 const TAU = Math.PI * 2, mix = (a, c, t) => a + (c - a) * t, BL = ['tileBl', 'tileBl', 'tileBd'], PO = ['tilePo', 'tilePo', 'gold'];
 export const grow = (b, L, z = 0) => { if (b.m && L.length) b.add(forest(L.map(([u, v, id, s = 1, h = z], i) => ({ id, x: u, y: h, z: -v, s, a: i * 1.7 })))); };

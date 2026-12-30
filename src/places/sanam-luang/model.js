@@ -1,8 +1,7 @@
-// สนามหลวง: ลานพระเมรุมาศครึ่งใต้ สนามหญ้าครึ่งเหนือ ถนนและทิวมะขามรอบวง กำแพงวังกับหมู่ยอดวัดพระแก้วทางใต้
+// สนามหลวง: ลานพระเมรุมาศครึ่งใต้ สนามหญ้าครึ่งเหนือ ถนนและทิวมะขามรอบวง (กำแพงวังและวัดพระแก้วอยู่ใน grand-palace)
 import { structure } from '3d-engine/struct.js';
 import { THAI, BODY, COB, loft, thaiRoof, trident, lattice } from '../river-parts.js';
 import { SPEC as S } from './spec.js';
-import palace from './palace.js';
 import { meru, thamma, sala, tower, gatePav, grow, chat } from './meru.js';
 const TAU = Math.PI * 2, mix = (a, c, t) => a + (c - a) * t;
 const G = (c, r = .34) => [c, { roughness: r, metalness: .5, envMapIntensity: 1.4 }];
@@ -49,13 +48,13 @@ function main(b) {
   for (const [a, c, d, e] of S.thim) { const U = c - a > e - d; sala(b, (a + c) / 2, (d + e) / 2, U ? 'u' : 'v', (U ? c - a : e - d) / 2, 3.5, { z: .4, h: 3.2, rise: 2.7, tiers: 1, barge: 'white', gable: 'white' }); }
   for (const p of S.towers) tower(b, ...p); gatePav(b, ...S.gate); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { chat(b, s * 16.5 + s * i * 6, 27.6, .15, 5.6, 'gold', .6); chat(b, s * 16.5 + s * i * 6, -196.8, .15, 5.6, 'gold', .6); }
   grow(b, Array.from({ length: 14 }, (_, i) => [24 + i * 2.2, i % 2 ? 31 : 72, 'shrub-ixora', 1.2]), .14);
-  elephants(b); palace(b); shrineLM(b);
+  elephants(b); shrineLM(b);
 }
 export const { build, solids } = structure(MATS, main);
 const R = (a, c, d, e) => [[a, d], [c, d], [c, e], [a, e]], C = (u, v, r, n = 24) => Array.from({ length: n }, (_, i) => [u + r * Math.cos(i / n * TAU), v + r * Math.sin(i / n * TAU)]), T = S.thamma;
 export const PLAN = { floors: [{ id: 'G', name: 'พื้นสนาม', z: 0, shapes: [
   { n: 'ทางเดินใต้ต้นมะขาม', k: 'out', quiet: true, p: OUT, go: [68, -40] }, { n: 'สนามหญ้าฝั่งเหนือ', k: 'out', p: NORTH, go: [-16, 200] }, { n: 'ลานพระเมรุมาศ', k: 'hall', p: C(0, -83, 45), go: [-36, -83], dz: .2 }, { n: 'ฐานพระเมรุมาศ', k: 'main', p: R(-23.6, 23.6, -108, -58), go: [-21.8, -78], dz: .9 }, { n: 'พระเมรุมาศ', k: 'void', p: R(-7.5, 7.5, -90.5, -75.5) }, { n: 'พระที่นั่งทรงธรรม', k: 'room', p: R(T.u - 11, T.u + 11, -145, -21), go: [-64, -120], dz: 1.2 }, { n: 'มุขกลาง', k: 'room', p: R(-104, -52, -90.5, -75.5), go: [-80, -83], dz: 1.2 },
-  ...S.halls.map(([u, v, ax, a, w], i) => ({ n: 'ศาลาลูกขุน ' + (i + 1), k: 'room', p: ax === 'u' ? R(u - a, u + a, v - w, v + w) : R(u - w, u + w, v - a, v + a), go: [u, v], dz: .75 })), { n: 'พลับพลายก', k: 'room', p: R(29, 47, 39, 51), go: [38, 45], dz: 1.4 }, { n: 'สวนด้านเหนือ', k: 'out', p: R(-86, -18, 32, 72) }, { n: 'วัดพระแก้ว (ชมจากข้างนอก)', k: 'void', p: [[-36, -354], [70, -322], [112, -458], [6, -486]] }, { n: 'ประตูมณีนพรัตน์', k: 'void', p: R(3, 13, -321, -311) },
+  ...S.halls.map(([u, v, ax, a, w], i) => ({ n: 'ศาลาลูกขุน ' + (i + 1), k: 'room', p: ax === 'u' ? R(u - a, u + a, v - w, v + w) : R(u - w, u + w, v - a, v + a), go: [u, v], dz: .75 })), { n: 'พลับพลายก', k: 'room', p: R(29, 47, 39, 51), go: [38, 45], dz: 1.4 }, { n: 'สวนด้านเหนือ', k: 'out', p: R(-86, -18, 32, 72) },
 ] }] };
 export const SPOTS = [
   { id: 'north', name: 'ลานหน้าด้านเหนือ', mode: 'walk', uv: [0, 40, .2], to: [0, -83, 17] },
